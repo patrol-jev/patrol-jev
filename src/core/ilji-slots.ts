@@ -205,7 +205,10 @@ export function pickPhotos(
       continue;
     }
 
-    if (!pair) {
+    // 다른 란은 확인 사진이라 칸 이름이 전·후가 아니다. 그래도 Jev 가 전·후로 본 장이 있으면 그 차례(치우기 전 → 뒤)로
+    // 싣는다. 판정이 없으면(시설 점검 · 직접 적기) 종전대로 올라온 차례다. 11-01 실물: 배수구 둘이 깨끗한 장 → 낙엽 장으로 실렸다.
+    const leaning = pool.some((index) => stageScore(index, "before") > 0 || stageScore(index, "after") > 0);
+    if (!pair && (pool.length < 2 || !leaning)) {
       picks.push({ groupId, before: pool[0], after: pool[1] ?? null, caption, note, pair });
       continue;
     }

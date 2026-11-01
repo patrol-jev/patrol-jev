@@ -13,8 +13,7 @@ import {
   type Phrase,
 } from "@/core/manual";
 import { isPlate, isPlateShot } from "@/core/group";
-import { buildIljiHwpx, PHOTO_RATIO, PHOTO_TABLES_PER_PAGE } from "@/core/hwpx/ilji";
-import { slotsFromDay } from "@/core/weekly";
+import { buildIljiHwpx, PHOTO_RATIO } from "@/core/hwpx/ilji";
 import { pickDoubts, pickPhotos, readReportText, type IljiSlots } from "@/core/ilji-slots";
 import { buildReport, DEFAULT_WORDING, learnWording, type Wording } from "@/core/report";
 import {
@@ -38,11 +37,11 @@ import {
   toBase64,
 } from "@/ui/photo";
 import { DayCalendar, PastDay } from "@/ui/days";
-import { cellPhotoBytes, downloadBytes, recropJpeg, smallJpeg } from "@/ui/hwpx-photo";
+import { cellPhotoBytes, downloadBytes, smallJpeg } from "@/ui/hwpx-photo";
 import { PeriodReport } from "@/ui/period";
 import { pickedLine, type Picked } from "@/ui/pick";
 import { fillKeptForm } from "@/ui/form-bridge";
-import { deletePhotos, loadPhotos, savePhotos } from "@/ui/photo-store";
+import { deletePhotos, savePhotos } from "@/ui/photo-store";
 import { proofOf, writeShotProof } from "@/core/shot-proof";
 import { readManual, saveManual } from "@/ui/manual-pref";
 import { customPeriod, monthPeriod, weekPeriod, type SavedSpot } from "@/core/period";
@@ -67,7 +66,6 @@ import {
   readWording,
   recallLane,
   recallWork,
-  runsBetween,
   runsCsv,
   saveDay,
   summarise,
@@ -145,9 +143,8 @@ export default function PatrolApp({
   const [picked, setPicked] = useState<string | null | undefined>(undefined);
   /** 달력에서 고른 지난 날짜. 고르면 그날 일지를 본다. */
   const [pickedDay, setPickedDay] = useState<string | null>(null);
-  /** 달력 탭에서 고른 날의 일지를 파일로 낼 때. */
-  const [pastBusy, setPastBusy] = useState(false);
-  const [pastNote, setPastNote] = useState<string | null>(null);
+  /** 달력에서 고른 날의 결과 보고서를 하루치로 낼지, 그 날이 든 달로 낼지. */
+  const [pastSpan, setPastSpan] = useState<"day" | "month">("day");
   /** 맛보기 한도. limit 0 이면 한도가 없다(로컬에 받아 쓰는 경우). */
   const [quota, setQuota] = useState<{ limit: number; left: number | null }>({ limit: 0, left: null });
   const pass = useRef<string | null>(null);
@@ -222,6 +219,10 @@ export default function PatrolApp({
    * 고르기 전에는 오늘로 두고, 화면 맨 위에서 고르게 한다(`DayAsk`). 사진에 날짜가 있으면 이 값은 안 쓴다.
    */
   const [dayPick, setDayPick] = useState<string | null>(null);
+  /** 결과가 나온 뒤 바닥 안내의 걸음(`Coach`). 사진을 새로 넣을 때마다 처음부터. */
+  const [coach, setCoach] = useState<"down" | "up" | "tap" | "off">("off");
+  const reportTopRef = useRef<HTMLDivElement | null>(null);
+  const cardsRef = useRef<HTMLElement | null>(null);
   const date = shotDate || dayPick || today();
 
   const report = useMemo(
@@ -417,50 +418,6 @@ export default function PatrolApp({
     const day = `${date.slice(5, 7).replace(/^0/, "")}월 ${date.slice(8, 10).replace(/^0/, "")}일`;
     return { pick: moved, note: `올린 사진이 ${day} 것이라 기간을 그 날이 든 ${pick.kind === "month" ? "달" : pick.kind === "week" ? "주" : "날까지"}로 맞췄어요.` };
   }, [date, groups.length, phase, pick]);
-
-  /** 달력에서 고른 날을 일지 자리로. 보관한 사진 사본을 그 양식의 칸 비율로 자른다. 주간 일지가 하루를 모으는 것과 같은 코드다. */
-  const collectPast = useCallback(
-    async (ratio: number): Promise<IljiSlots> => {
-      if (!pastRecord) throw new Error("날을 먼저 고르세요.");
-      const stored = await loadPhotos(pastRecord.date);
-      const items = stored
-        ? await Promise.all(
-            stored.items.map(async (item) => ({
-              before: item.before ? await recropJpeg(item.before, ratio) : null,
-              after: item.after ? await recropJpeg(item.after, ratio) : null,
-            })),
-          )
-        : null;
-      return slotsFromDay(pastRecord, items, config.officer, config.unit, PHOTO_TABLES_PER_PAGE);
-    },
-    [config.officer, config.unit, pastRecord],
-  );
-
-  /** 달력 탭의 「이 날 순찰일지 받기」. 부서 양식이 있으면 그 양식, 없으면 기본 양식. 서버로는 아무것도 안 간다. */
-  const getPast = useCallback(
-    async (form: "office" | "basic") => {
-      if (!pastRecord) return;
-      setPastBusy(true);
-      setPastNote(null);
-      try {
-        if (form === "office") {
-          const note = await fillKeptForm(collectPast, pastRecord.date);
-          if (note !== null) {
-            setPastNote(note);
-            return;
-          }
-        }
-        const slots = await collectPast(PHOTO_RATIO);
-        downloadBytes(buildIljiHwpx(slots), `${slots.dong} 현장 순찰 일지(기본 양식) ${pastRecord.date}.hwpx`);
-        setPastNote("기본 양식으로 내려받았어요.");
-      } catch (cause) {
-        setPastNote(cause instanceof Error ? cause.message : "파일을 만들지 못했어요.");
-      } finally {
-        setPastBusy(false);
-      }
-    },
-    [collectPast, pastRecord],
-  );
 
   /** 알릴 말을 덮지 않고 잇는다. 한 회차에 알릴 것이 둘 이상일 수 있다. */
   const addNotice = useCallback((line: string) => {
@@ -739,6 +696,7 @@ export default function PatrolApp({
         }
       }
       setMadeBy(way);
+      setCoach("down");
       setStage("field");
       setPhase("prepare");
       logged.current = false;
@@ -1082,6 +1040,27 @@ export default function PatrolApp({
     });
   };
 
+  // 바닥 안내가 다음 걸음으로 가는 때. 분류 카드까지 내려가면 「위로」, 보고서 카드가 다시 보이면 「받기」.
+  const coachOn = coach !== "off" && phase === "done" && stage === "field" && pick?.want === "period" && groups.length > 0;
+  useEffect(() => {
+    if (!coachOn) return;
+    const watch = () => {
+      const cards = cardsRef.current?.getBoundingClientRect();
+      const top = reportTopRef.current?.getBoundingClientRect();
+      setCoach((step) => {
+        if (step === "down" && cards && cards.top < window.innerHeight * 0.5) return "up";
+        if (step === "up" && top && top.top > -40 && top.top < window.innerHeight * 0.5) return "tap";
+        return step;
+      });
+    };
+    window.addEventListener("scroll", watch, { passive: true });
+    return () => window.removeEventListener("scroll", watch);
+  }, [coachOn]);
+  const coachGo = () => {
+    const to = coach === "down" ? cardsRef.current : reportTopRef.current;
+    to?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   // ── 화면 ────────────────────────────────────────────
 
   const busy = phase === "prepare" || phase === "describe" || phase === "judge";
@@ -1126,7 +1105,7 @@ export default function PatrolApp({
         <>
           <section className="space-y-1 rounded-xl px-3 py-2.5" style={{ border: "1px solid var(--line)" }}>
             <p className="text-[15px] font-semibold">결과 보고서</p>
-            <p className="text-[12px] text-[var(--muted)]">아래를 눌러 순찰 사진을 넣으면 분류가 끝나는 대로 그 달 결과 보고서(.hwpx)가 나와요.</p>
+            <p className="text-[12px] text-[var(--muted)]">아래 주황 카메라를 눌러 순찰 사진을 넣으면 분류가 끝나는 대로 그 달 결과 보고서(.hwpx)가 나와요.</p>
           </section>
           <Home
             onFiles={(files) => {
@@ -1193,19 +1172,46 @@ export default function PatrolApp({
       )}
 
       {stage === "calendar" && (
-        <section className="space-y-3 rounded-xl p-3" style={{ border: "1px solid var(--line)" }}>
-          <p className="text-[12px]">
-            <b>달력</b>
-            <span className="tnum text-[11px] text-[var(--muted)]">
-              {days.length > 0 ? ` · 일지를 남긴 날 ${days.length}일 · 날을 누르면 그날 글이 보이고 일지로 받을 수 있어요` : " · 아직 일지를 남긴 날이 없어요"}
-            </span>
-          </p>
+        <section className="rounded-2xl p-3.5" style={{ border: "1px solid var(--line)" }}>
           <DayCalendar days={days} picked={pickedDay} onPick={setPickedDay} />
         </section>
       )}
 
+      {stage === "calendar" && !pastRecord && days.length > 0 && (
+        <p className="text-center text-[11.5px] text-[var(--muted)]">날을 누르면 그날 자리와 사진이 보이고, 결과 보고서를 받을 수 있어요.</p>
+      )}
+
+      {/* 고른 날의 결과 보고서. 이 날 하루치와 그 날이 든 달 가운데 고른다. 보고서 카드는 첫 화면의 것과 같다. */}
       {stage === "calendar" && pastRecord && (
         <>
+          <div className="flex items-center gap-1.5">
+            {(["day", "month"] as const).map((span) => (
+              <button
+                key={span}
+                type="button"
+                onClick={() => setPastSpan(span)}
+                className="rounded-full px-3.5 py-1.5 text-[12px]"
+                style={pastSpan === span ? { background: "var(--ink)", color: "var(--paper)" } : { background: "var(--wash)", color: "var(--ink)" }}
+              >
+                {span === "day" ? "이 날 결과 보고서" : `${Number(pastRecord.date.slice(5, 7))}월 결과 보고서`}
+              </button>
+            ))}
+          </div>
+          <PeriodReport
+            key={`${pastRecord.date}-${pastSpan}`}
+            days={days}
+            dong={dongLabel ?? config.dong}
+            unit={config.unit}
+            officer={config.officer}
+            weekForm={weeklyFormOf}
+            periodForm={periodFormOf}
+            onChanged={() => setLogVersion((n) => n + 1)}
+            preset={
+              pastSpan === "day"
+                ? { want: "period", form: officePeriodName ? "office" : "basic", kind: "custom", from: pastRecord.date, to: pastRecord.date }
+                : { want: "period", form: officePeriodName ? "office" : "basic", kind: "month", month: pastRecord.date.slice(0, 7) }
+            }
+          />
           <PastDay
             record={pastRecord}
             onCopy={() => {
@@ -1219,7 +1225,6 @@ export default function PatrolApp({
               setLogVersion((n) => n + 1);
             }}
           />
-          <DayForms date={pastRecord.date} office={officeIljiName} busy={pastBusy} note={pastNote} onGet={(form) => void getPast(form)} />
         </>
       )}
 
@@ -1228,6 +1233,7 @@ export default function PatrolApp({
           {phase === "done" && pick && pick.want !== "ilji" && groups.length > 0 && (
             <>
               {shifted.note && <p className="text-[11.5px] text-[var(--muted)]">{shifted.note}</p>}
+              <div ref={reportTopRef} className="scroll-mt-4" />
               <PeriodReport
                 key={pickedLine(shifted.pick ?? pick)}
                 days={days}
@@ -1238,6 +1244,7 @@ export default function PatrolApp({
                 periodForm={periodFormOf}
                 onChanged={() => setLogVersion((n) => n + 1)}
                 preset={shifted.pick ?? pick}
+                onMade={() => setCoach("off")}
               />
             </>
           )}
@@ -1311,7 +1318,7 @@ export default function PatrolApp({
           )}
 
           {stage === "field" && madeBy === "manual" && (
-            <section className="space-y-3">
+            <section ref={cardsRef} className="space-y-3 scroll-mt-4">
               {/* 고른 동의 도로명. 카드마다 200개씩 그리지 않으려고 한 번만 둔다. */}
               <datalist id="patrol-roads">
                 {roads.map((road) => (
@@ -1363,7 +1370,7 @@ export default function PatrolApp({
           )}
 
           {stage === "field" && madeBy !== "manual" && (
-            <section className="space-y-3">
+            <section ref={cardsRef} className="space-y-3 scroll-mt-4">
               {groups.map((group, order) => (
                 <GroupCard
                   key={group.id}
@@ -1473,6 +1480,8 @@ export default function PatrolApp({
         </>
       )}
 
+      {coach !== "off" && coachOn && !moving && <Coach step={coach} onGo={coachGo} />}
+
       <Footer runs={runs} threads={config.threads} />
     </div>
   );
@@ -1480,40 +1489,6 @@ export default function PatrolApp({
 
 // ── 조각들 ────────────────────────────────────────────
 
-/** 달력에서 고른 날을 일지 파일로. 부서 양식이 이 브라우저에 있으면 그것이 첫 단추, 기본 양식이 둘째. */
-function DayForms({ date, office, busy, note, onGet }: { date: string; office: string | null; busy: boolean; note: string | null; onGet: (form: "office" | "basic") => void }) {
-  // 그날 돌린 회차. 달력에서 연 뒤에만 그려지는 조각이라 브라우저 기록을 바로 읽어도 된다.
-  const dayRuns = runsBetween(readRuns(), date, date);
-  const dayWork = summarise(dayRuns);
-  return (
-    <section className="space-y-2 rounded-xl p-3" style={{ border: "1px solid var(--line)" }}>
-      <p className="text-[12px]">
-        <b>{date} 순찰일지 받기</b>
-        <span className="text-[11px] text-[var(--muted)]"> · 그날 글과 사진 그대로</span>
-      </p>
-      {dayRuns.length > 0 && (
-        <WorkLine
-          head="그날 도구가 한 일"
-          runs={dayRuns}
-          work={{ calls: dayWork.modelCalls, learned: dayWork.learnedLanes, unknown: dayWork.unknownLanes, edits: dayWork.edits }}
-        />
-      )}
-      <div className="flex flex-wrap items-center gap-2">
-        {office && (
-          <button type="button" onClick={() => onGet("office")} disabled={busy} className="rounded-full px-4 py-2 text-[12.5px] font-semibold" style={{ background: "var(--ink)", color: "var(--paper)", opacity: busy ? 0.5 : 1 }} title={office}>
-            <span className="iri-text">{busy ? "만드는 중" : "부서 양식"}</span>
-          </button>
-        )}
-        <button type="button" onClick={() => onGet("basic")} disabled={busy} className="rounded-full px-4 py-2 text-[12.5px] font-semibold" style={office ? { border: "1px solid var(--line)", opacity: busy ? 0.5 : 1 } : { background: "var(--ink)", color: "var(--paper)", opacity: busy ? 0.5 : 1 }}>
-          {busy && !office ? "만드는 중" : "기본 양식"}
-        </button>
-      </div>
-      {note && <p className="text-[11.5px]">{note}</p>}
-    </section>
-  );
-}
-
-/** 뽑기에서 고른 것 한 줄. 홈의 사진 자리 위에 붙는다. */
 function PickedBar({ line, hint, onOther }: { line: string; hint: string; onOther?: () => void }) {
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl px-3 py-2 text-[12px]" style={{ border: "1px solid var(--line)" }}>
@@ -1597,10 +1572,11 @@ function Header({
   mode: Mode;
   runs: number;
 }) {
-  // 결과 보고서 하나만 내는 화면이다. 일지 글(「보고서」)과 달력 탭은 두지 않는다. 그 화면의 코드는 남아 있다.
+  // 결과 보고서 하나만 내는 화면이다. 일지 글(「보고서」) 탭은 두지 않는다. 그 화면의 코드는 남아 있다.
   const tabs: Array<[Stage, string]> = [
     ["home", "결과 보고서"],
     ["field", "분류"],
+    ["calendar", "달력"],
   ];
 
   return (
@@ -1877,23 +1853,152 @@ function Home({
   );
 }
 
-/** 사진에 날짜가 없을 때 순찰한 날을 묻는 한 줄. 고르면 보고서의 달도 따라간다. */
+/** 「11. 1.(일)」. 날짜 칸과 달력이 같은 꼴로 적는다. */
+const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
+function dayLabel(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${m}. ${d}.(${WEEK[new Date(y, m - 1, d).getDay()]})`;
+}
+function isoOf(y: number, m: number, d: number): string {
+  return `${y}-${`${m}`.padStart(2, "0")}-${`${d}`.padStart(2, "0")}`;
+}
+
+/**
+ * 사진에 날짜가 없을 때 순찰한 날을 묻는 한 줄. 고르면 보고서의 달도 따라간다.
+ * 자주 고르는 날(오늘 · 어제 · 그저께)은 한 번에, 그 밖은 달력을 펴서 고른다. 오늘 뒤는 못 고른다.
+ */
 function DayAsk({ date, onDate }: { date: string; onDate: (date: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const now = today();
+  const back = (days: number) => {
+    const [y, m, d] = now.split("-").map(Number);
+    const at = new Date(y, m - 1, d - days);
+    return isoOf(at.getFullYear(), at.getMonth() + 1, at.getDate());
+  };
+  const quick: Array<[string, string]> = [
+    ["오늘", now],
+    ["어제", back(1)],
+    ["그저께", back(2)],
+  ];
+  const isQuick = quick.some(([, iso]) => iso === date);
+  const pick = (next: string) => {
+    onDate(next);
+    setOpen(false);
+  };
   return (
-    <section className="flex flex-wrap items-center gap-2 rounded-xl px-3 py-2.5 text-[12.5px]" style={{ border: "1px solid var(--ink)" }}>
-      <span>
-        <b>사진에 날짜가 없어요.</b> 순찰한 날
-      </span>
-      <input
-        type="date"
-        value={date}
-        max={today()}
-        onChange={(event) => event.target.value && onDate(event.target.value)}
-        className="tnum rounded-md px-2 py-1"
-        style={{ background: "var(--wash)", border: "1px solid var(--line)", color: "var(--ink)" }}
-      />
-      <span className="text-[11.5px] text-[var(--muted)]">고르지 않으면 오늘로 들어가요.</span>
+    <section className="space-y-2.5 rounded-2xl px-3.5 py-3" style={{ border: "1px solid var(--ink)", background: "var(--paper)" }}>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <p className="text-[12.5px]">
+          <b>사진에 날짜가 없어요.</b> <span className="text-[var(--muted)]">순찰한 날을 골라 주세요.</span>
+        </p>
+        <div className="flex flex-wrap items-center gap-1.5">
+          {quick.map(([label, iso]) => (
+            <button
+              key={label}
+              type="button"
+              onClick={() => pick(iso)}
+              className="rounded-full px-3 py-1.5 text-[12px]"
+              style={date === iso ? { background: "var(--ink)", color: "var(--paper)" } : { background: "var(--wash)", color: "var(--ink)" }}
+            >
+              {label}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            className="tnum flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px]"
+            style={isQuick ? { border: "1px solid var(--line)", color: "var(--ink)" } : { background: "var(--ink)", color: "var(--paper)" }}
+          >
+            {isQuick ? "다른 날" : dayLabel(date)}
+            <span aria-hidden className="text-[10px]">{open ? "▲" : "▼"}</span>
+          </button>
+        </div>
+      </div>
+      {open && <MonthGrid value={date} max={now} onPick={pick} />}
     </section>
+  );
+}
+
+/** 한 달 달력. 고른 날은 진하게, 오늘은 테두리, 오늘 뒤는 흐리게. 손가락으로 누르기 좋게 칸을 넉넉히 둔다. */
+function MonthGrid({ value, max, onPick }: { value: string; max: string; onPick: (date: string) => void }) {
+  const [view, setView] = useState(() => value.slice(0, 7));
+  const [y, m] = view.split("-").map(Number);
+  const first = new Date(y, m - 1, 1).getDay();
+  const length = new Date(y, m, 0).getDate();
+  const cells: Array<number | null> = [...Array<null>(first).fill(null), ...Array.from({ length }, (_, i) => i + 1)];
+  const shift = (by: number) => {
+    const at = new Date(y, m - 1 + by, 1);
+    setView(`${at.getFullYear()}-${`${at.getMonth() + 1}`.padStart(2, "0")}`);
+  };
+  const atEnd = view >= max.slice(0, 7);
+  return (
+    <div className="w-full max-w-[340px] rounded-xl p-2.5" style={{ background: "var(--wash)" }}>
+      <div className="mb-1.5 flex items-center justify-between">
+        <button type="button" onClick={() => shift(-1)} aria-label="지난 달" className="h-8 w-8 rounded-full text-[15px]">
+          ‹
+        </button>
+        <b className="tnum text-[13px]">
+          {y}년 {m}월
+        </b>
+        <button type="button" onClick={() => shift(1)} disabled={atEnd} aria-label="다음 달" className="h-8 w-8 rounded-full text-[15px]" style={{ opacity: atEnd ? 0.3 : 1 }}>
+          ›
+        </button>
+      </div>
+      <div className="grid grid-cols-7 gap-0.5 text-center">
+        {WEEK.map((w, i) => (
+          <span key={w} className="py-1 text-[10.5px]" style={{ color: i === 0 ? "#c0392b" : "var(--muted)" }}>
+            {w}
+          </span>
+        ))}
+        {cells.map((d, i) => {
+          if (d === null) return <span key={`b${i}`} />;
+          const iso = isoOf(y, m, d);
+          const picked = iso === value;
+          const isToday = iso === max;
+          const later = iso > max;
+          return (
+            <button
+              key={iso}
+              type="button"
+              disabled={later}
+              onClick={() => onPick(iso)}
+              className="tnum mx-auto flex h-9 w-9 items-center justify-center rounded-full text-[12.5px]"
+              style={{
+                background: picked ? "var(--ink)" : "transparent",
+                color: picked ? "var(--paper)" : later ? "var(--muted)" : i % 7 === 0 ? "#c0392b" : "var(--ink)",
+                border: isToday && !picked ? "1px solid var(--ink)" : "1px solid transparent",
+                opacity: later ? 0.35 : 1,
+              }}
+            >
+              {d}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * 결과가 나온 뒤 바닥에 뜨는 안내. 처음 쓰는 사람이 무엇을 할지 묻지 않게 한 걸음씩 말한다.
+ *   down  아래로 내려 분류를 확인하세요 → 분류 카드까지 내려가면
+ *   up    확인했으면 위로 올라가세요   → 보고서 카드가 다시 보이면
+ *   tap   「결과 보고서 받기」를 누르세요 → 받으면 사라진다
+ * 누르면 그 자리로 화면을 옮긴다.
+ */
+function Coach({ step, onGo }: { step: "down" | "up" | "tap"; onGo: () => void }) {
+  const text = step === "down" ? "아래로 내려 분류를 확인하세요" : step === "up" ? "확인했으면 위로 올라가세요" : "「결과 보고서 받기」를 누르세요";
+  return (
+    <button
+      type="button"
+      onClick={onGo}
+      className="coach fixed bottom-5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-[13.5px] font-semibold shadow-lg"
+      style={{ background: "var(--ink)", color: "var(--paper)" }}
+    >
+      <span aria-hidden className="coach-arrow">{step === "down" ? "↓" : "↑"}</span>
+      {text}
+    </button>
   );
 }
 

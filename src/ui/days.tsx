@@ -1,16 +1,20 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { laneLabel } from "@/core/lanes";
+import { loadPhotos } from "@/ui/photo-store";
 import type { DayRecord } from "@/ui/usage";
 
 /**
  * 지난 날짜 보기.
  *
- * 순찰은 날마다 한 번이다. 그래서 달력이 목록보다 낫다. 어느 날 일지를 안 썼는지가 한눈에 보인다.
- * 기록은 **이 컴퓨터에만** 쌓이고, 사진은 담지 않는다(글만 남긴다).
+ * 순찰은 날마다 한 번이다. 그래서 달력이 목록보다 낫다. 어느 날 기록이 없는지가 한눈에 보인다.
+ * 칸마다 그날 자리 수를 적고, 누르면 그날 자리와 사진이 아래에 펼쳐진다.
+ * 기록은 **이 컴퓨터에만** 쌓인다(글은 localStorage, 사진 작은 사본은 IndexedDB).
  */
 
 const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
+const SUNDAY = "#c0392b";
 
 export function DayCalendar({
   days,
@@ -21,109 +25,135 @@ export function DayCalendar({
   picked: string | null;
   onPick: (date: string | null) => void;
 }) {
-  const today = new Date();
-  const latest = days.length > 0 ? days[days.length - 1].date : isoDate(today);
+  const now = isoDate(new Date());
+  const latest = days.length > 0 ? days[days.length - 1].date : now;
   const [cursor, setCursor] = useState(() => (picked ?? latest).slice(0, 7));
 
   const saved = useMemo(() => new Map(days.map((day) => [day.date, day])), [days]);
   const cells = useMemo(() => monthCells(cursor), [cursor]);
+  const inMonth = days.filter((day) => day.date.startsWith(cursor));
+  const spotsInMonth = inMonth.reduce((sum, day) => sum + day.groups, 0);
+  const [year, month] = cursor.split("-").map(Number);
 
   if (days.length === 0) {
     return (
-      <p className="text-[11.5px] text-[var(--muted)]">
-        아직 남은 기록이 없습니다. 사진을 올려 일지를 한 번 만들면 그날 날짜가 여기 남습니다.
+      <p className="py-6 text-center text-[12px] text-[var(--muted)]">
+        아직 기록이 없어요. 「결과 보고서」에서 사진을 넣으면 그날이 여기 남아요.
       </p>
     );
   }
 
+  const arrow = { background: "var(--wash)", color: "var(--ink)" };
   return (
-    <div className="space-y-2">
+    <div className="space-y-3">
       <div className="flex items-center gap-2">
-        <button
-          type="button"
-          onClick={() => setCursor(shiftMonth(cursor, -1))}
-          className="rounded px-2 py-0.5 text-[12px]"
-          style={{ background: "var(--wash)", border: "1px solid var(--line)", color: "var(--ink)" }}
-        >
-          이전
+        <button type="button" onClick={() => setCursor(shiftMonth(cursor, -1))} aria-label="지난 달" className="h-9 w-9 rounded-full text-[16px]" style={arrow}>
+          ‹
         </button>
-        <span className="tnum text-[12px]">{cursor.replace("-", "년 ")}월</span>
-        <button
-          type="button"
-          onClick={() => setCursor(shiftMonth(cursor, 1))}
-          className="rounded px-2 py-0.5 text-[12px]"
-          style={{ background: "var(--wash)", border: "1px solid var(--line)", color: "var(--ink)" }}
-        >
-          다음
+        <div className="min-w-0 flex-1 text-center">
+          <p className="tnum text-[15px] font-semibold">
+            {year}년 {month}월
+          </p>
+          <p className="tnum text-[11px] text-[var(--muted)]">
+            {inMonth.length > 0 ? `순찰 ${inMonth.length}일 · 자리 ${spotsInMonth}곳` : "이 달에는 기록이 없어요"}
+          </p>
+        </div>
+        <button type="button" onClick={() => setCursor(shiftMonth(cursor, 1))} aria-label="다음 달" className="h-9 w-9 rounded-full text-[16px]" style={arrow}>
+          ›
         </button>
-
-        {picked && (
-          <button
-            type="button"
-            onClick={() => onPick(null)}
-            className="ml-auto rounded px-2 py-0.5 text-[11px]"
-            style={{ background: "var(--wash)", border: "1px solid var(--line)", color: "var(--muted)" }}
-          >
-            오늘 것 보기
-          </button>
-        )}
       </div>
 
       <div className="grid grid-cols-7 gap-1">
-        {WEEKDAYS.map((name) => (
-          <span key={name} className="text-center text-[10px] text-[var(--muted)]">
+        {WEEKDAYS.map((name, i) => (
+          <span key={name} className="pb-1 text-center text-[10.5px]" style={{ color: i === 0 ? SUNDAY : "var(--muted)" }}>
             {name}
           </span>
         ))}
 
         {cells.map((date, position) => {
           if (!date) return <span key={`blank-${position}`} />;
-
           const record = saved.get(date);
           const chosen = picked === date;
+          const isToday = date === now;
+          const sunday = position % 7 === 0;
           return (
             <button
               key={date}
               type="button"
               disabled={!record}
-              onClick={() => onPick(date)}
+              onClick={() => onPick(chosen ? null : date)}
               title={record ? `사진 ${record.photos}장 · 자리 ${record.groups}곳` : undefined}
-              className="tnum rounded py-1 text-center text-[11px]"
+              className="tnum flex h-14 flex-col items-center justify-center gap-0.5 rounded-xl text-[13px] transition-transform active:scale-95"
               style={{
                 background: chosen ? "var(--ink)" : record ? "var(--wash)" : "transparent",
-                color: chosen ? "var(--paper)" : record ? "var(--ink)" : "var(--muted)",
-                border: `1px solid ${record ? "var(--line)" : "transparent"}`,
-                opacity: record ? 1 : 0.45,
+                color: chosen ? "var(--paper)" : record ? (sunday ? SUNDAY : "var(--ink)") : "var(--muted)",
+                border: isToday && !chosen ? "1px solid var(--ink)" : "1px solid transparent",
+                opacity: record || isToday ? 1 : 0.4,
+                fontWeight: record ? 600 : 400,
               }}
             >
               {Number(date.slice(8, 10))}
+              {record && (
+                <span className="text-[9.5px] font-normal" style={{ color: chosen ? "var(--paper)" : "var(--muted)" }}>
+                  {record.groups}곳
+                </span>
+              )}
             </button>
           );
         })}
       </div>
-
     </div>
   );
 }
 
-/** 지난 날짜의 일지. 읽기만 한다. 그날 사진은 남아 있지 않다. */
+/**
+ * 고른 날의 기록. 자리마다 구분 · 위치 · 한 일과 그날 실린 사진(전 → 후)을 보여 준다.
+ * 사진은 그날 보관한 작은 사본이다. 자리 차례와 사진 차례가 같다(그날 저장할 때 같은 차례로 남긴다).
+ */
 export function PastDay({ record, onCopy, onDelete }: { record: DayRecord; onCopy: () => void; onDelete: () => void }) {
   // 지우기는 두 번 누른다. 창(confirm)을 띄우지 않고 단추 글자가 바뀐다. 잘못 눌러도 한 번으로는 안 지워진다.
   const [arming, setArming] = useState(false);
+  const [shots, setShots] = useState<{ date: string; urls: Array<{ before: string | null; after: string | null }> } | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    const made: string[] = [];
+    const url = (bytes: Uint8Array | null) => {
+      if (!bytes) return null;
+      const one = URL.createObjectURL(new Blob([bytes as BlobPart], { type: "image/jpeg" }));
+      made.push(one);
+      return one;
+    };
+    void loadPhotos(record.date).then((stored) => {
+      if (!alive) return;
+      setShots({ date: record.date, urls: (stored?.items ?? []).map((item) => ({ before: url(item.before), after: url(item.after) })) });
+    });
+    return () => {
+      alive = false;
+      for (const one of made) URL.revokeObjectURL(one);
+    };
+  }, [record.date, record.savedAt]);
+
+  const spots = (record.spots ?? []).filter((spot) => spot.lane !== "unknown" && spot.lane !== "none_of_these");
+  const urls = shots?.date === record.date ? shots.urls : [];
+  const [year, month, day] = record.date.split("-").map(Number);
+  const weekday = WEEKDAYS[new Date(year, month - 1, day).getDay()];
+  const quiet = { background: "var(--wash)", color: "var(--ink)" };
+
   return (
-    <section className="space-y-2 rounded-xl p-3" style={{ border: "1px solid var(--line)" }}>
+    <section className="space-y-3 rounded-2xl p-3.5" style={{ border: "1px solid var(--line)" }}>
       <header className="flex flex-wrap items-center gap-2">
-        <b className="text-[13px]">{record.date}</b>
-        <span className="text-[11px] text-[var(--muted)]">
-          {record.dong ? `${record.dong} · ` : ""}사진 {record.photos}장 · 자리 {record.groups}곳
-        </span>
-        <button
-          type="button"
-          onClick={onCopy}
-          className="ml-auto rounded px-2 py-1 text-[12px]"
-          style={{ background: "var(--wash)", border: "1px solid var(--line)", color: "var(--ink)" }}
-        >
-          복사
+        <div className="min-w-0 flex-1">
+          <p className="tnum text-[15px] font-semibold">
+            {month}월 {day}일 ({weekday})
+          </p>
+          <p className="tnum text-[11px] text-[var(--muted)]">
+            {record.dong ? `${record.dong} · ` : ""}사진 {record.photos}장 · 자리 {record.groups}곳
+            {record.undecided ? ` · 못 정한 자리 ${record.undecided}곳` : ""}
+          </p>
+        </div>
+        <button type="button" onClick={onCopy} className="rounded-full px-3 py-1.5 text-[12px]" style={quiet}>
+          글 복사
         </button>
         <button
           type="button"
@@ -136,20 +166,52 @@ export function PastDay({ record, onCopy, onDelete }: { record: DayRecord; onCop
             onDelete();
           }}
           onBlur={() => setArming(false)}
-          className="rounded px-2 py-1 text-[12px]"
-          style={arming ? { background: "var(--ink)", color: "var(--paper)" } : { background: "var(--wash)", border: "1px solid var(--line)", color: "var(--muted)" }}
-          title="이 날의 일지 글·자리 목록·사진 사본을 이 기기에서 지웁니다"
+          className="rounded-full px-3 py-1.5 text-[12px]"
+          style={arming ? { background: "var(--ink)", color: "var(--paper)" } : { ...quiet, color: "var(--muted)" }}
+          title="이 날의 글·자리 목록·사진 사본을 이 기기에서 지웁니다"
         >
-          {arming ? "한 번 더 누르면 지웁니다" : "이 날 지우기"}
+          {arming ? "한 번 더 누르면 지워요" : "이 날 지우기"}
         </button>
       </header>
 
-      <pre
-        className="overflow-auto whitespace-pre-wrap rounded-lg p-3 text-[12px] leading-relaxed"
-        style={{ background: "var(--wash)", color: "var(--ink)" }}
-      >
-        {record.report}
-      </pre>
+      {spots.length === 0 ? (
+        <pre className="overflow-auto whitespace-pre-wrap rounded-xl p-3 text-[12px] leading-relaxed" style={quiet}>
+          {record.report}
+        </pre>
+      ) : (
+        <ol className="space-y-2">
+          {spots.map((spot, i) => {
+            const shot = urls[(record.spots ?? []).indexOf(spot)];
+            return (
+              <li key={`${spot.address}-${i}`} className="flex gap-3 rounded-xl p-2.5" style={{ background: "var(--wash)" }}>
+                <span className="tnum w-5 shrink-0 pt-0.5 text-[11px] text-[var(--muted)]">{i + 1}</span>
+                <div className="min-w-0 flex-1 space-y-1.5">
+                  <p className="text-[12.5px]">
+                    <span className="mr-1.5 rounded-full px-2 py-0.5 text-[10.5px]" style={{ background: "var(--paper)", border: "1px solid var(--line)" }}>
+                      {laneLabel(spot.lane)}
+                    </span>
+                    <b>{spot.address || "주소 미기재"}</b>
+                    {spot.work && <span className="text-[var(--muted)]"> · {spot.work}</span>}
+                  </p>
+                  {(shot?.before || shot?.after) && (
+                    <div className="flex gap-1.5">
+                      {[shot.before, shot.after].map((src, k) =>
+                        src ? (
+                          <figure key={k} className="w-[46%] max-w-[180px]">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={src} alt="" className="aspect-[4/3] w-full rounded-lg object-cover" />
+                            <figcaption className="pt-0.5 text-center text-[10px] text-[var(--muted)]">{spot.pair ? (k === 0 ? "정비 전" : "정비 후") : "현장 확인"}</figcaption>
+                          </figure>
+                        ) : null,
+                      )}
+                    </div>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      )}
     </section>
   );
 }

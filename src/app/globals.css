@@ -1084,3 +1084,23 @@ body {
 .team-mic-ring {
   transition: transform 120ms ease-out;
 }
+
+/* 결과 뒤 바닥 안내(`Coach`). 떠오르며 나타나고, 화살표가 가리키는 쪽으로 천천히 움직인다. */
+.coach {
+  animation: coach-in 0.35s ease-out both;
+}
+.coach-arrow {
+  display: inline-block;
+  animation: coach-nudge 1.2s ease-in-out infinite;
+}
+@keyframes coach-in {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+@keyframes coach-nudge {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .coach, .coach-arrow { animation: none; }
+}

@@ -1322,6 +1322,15 @@ const shapeOf = (groups) => groups.map((g) => g.photos.join(",")).join(" / ");
   check("시각도 판정도 없으면 종전대로 차례", looseNone[0]?.before === 1 && looseNone[0]?.after === 2, JSON.stringify(looseNone[0]));
   const someTimed = pickPhotos(group([1, 2]), noPlate, score({ 1: { after: 0.6 }, 2: { before: 0.7 } }), false, (i) => i === 1);
   check("한 장이라도 시각을 모르면 차례를 믿지 않는다", someTimed[0]?.before === 2 && someTimed[0]?.after === 1, JSON.stringify(someTimed[0]));
+
+  // 11-01 실물: 계절특수(배수구) 두 자리가 깨끗한 장 → 낙엽 장 차례로 실렸다. 확인 사진 란도 전·후 판정이 있으면 그 차례로.
+  const drain = (photos) => [{ ...group(photos)[0], lane: "flood_season" }];
+  const drainFlip = pickPhotos(drain([1, 2]), noPlate, score({ 1: { after: 0.8 }, 2: { before: 0.85 } }), false, untimed);
+  check("계절특수도 시각을 모르면 「전」으로 본 장이 앞 칸", drainFlip[0]?.before === 2 && drainFlip[0]?.after === 1 && drainFlip[0]?.pair === false, JSON.stringify(drainFlip[0]));
+  const drainCheck = pickPhotos(drain([1, 2]), noPlate, none, false, untimed);
+  check("판정이 없는 확인 사진은 종전대로 올라온 차례", drainCheck[0]?.before === 1 && drainCheck[0]?.after === 2, JSON.stringify(drainCheck[0]));
+  const drainOne = pickPhotos(drain([5]), noPlate, score({ 5: { after: 0.9 } }));
+  check("확인 사진 한 장은 앞 칸에 그대로", drainOne[0]?.before === 5 && drainOne[0]?.after === null, JSON.stringify(drainOne[0]));
 }
 
 if (problems.length > 0) {

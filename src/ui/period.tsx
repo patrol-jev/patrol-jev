@@ -65,6 +65,7 @@ export function PeriodReport({
   onChanged,
   preset,
   onOther,
+  onMade,
 }: {
   days: DayRecord[];
   dong: string;
@@ -78,6 +79,8 @@ export function PeriodReport({
   preset?: Picked;
   /** 「다른 것 뽑기」. */
   onOther?: () => void;
+  /** 결과 보고서 파일을 내려받았을 때. 화면의 안내가 여기서 멈춘다. */
+  onMade?: () => void;
 }) {
   const [kind, setKind] = useState<Kind>(preset?.kind ?? "week");
   const [month, setMonth] = useState(() => preset?.month ?? today().slice(0, 7));
@@ -176,6 +179,7 @@ export function PeriodReport({
       const stem = pForm.name.replace(/\.hwpx?$/i, "");
       downloadBytes(made.bytes, `${stem} ${period.name} ${period.from}~${period.to}.hwpx`);
       setSaid(`부서 양식으로 냈습니다. ${made.note}`);
+      onMade?.();
     } catch (cause) {
       setSaid(`파일을 만들지 못했습니다. ${cause instanceof Error ? cause.message : ""}`.trim());
     } finally {
@@ -190,6 +194,7 @@ export function PeriodReport({
       const bytes = buildPeriodHwpx({ dong, unit, officer, summary, photos });
       downloadBytes(bytes, `${dong || "○○동"} 현장 순찰 결과 보고서(기본 양식) ${period.from}~${period.to}.hwpx`);
       setSaid(photos.length > 0 ? `사진 ${photos.length}자리를 실었습니다.` : "사진 없이 냈습니다.");
+      onMade?.();
     } catch (cause) {
       setSaid(`파일을 만들지 못했습니다. ${cause instanceof Error ? cause.message : ""}`.trim());
     } finally {
