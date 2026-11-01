@@ -54,6 +54,11 @@ function writeKeptPeriod(kept: KeptPeriod | null): void {
   }
 }
 
+/** 기억해 둔 결과 보고서 양식을 잊는다. 그다음부터 결과 보고서는 기본 양식으로 나간다. 다시 올리면 된다. */
+export function forgetPeriodForm(): void {
+  writeKeptPeriod(null);
+}
+
 /** 기억해 둔 결과 보고서 양식. 기간 보고서가 이 양식으로 나가려고 본다. 없으면 null. */
 export function keptPeriodForm(): { name: string; bytes: Uint8Array; map: PeriodFormMap } | null {
   const kept = readKeptPeriod();

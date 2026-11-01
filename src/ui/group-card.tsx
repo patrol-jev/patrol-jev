@@ -38,6 +38,7 @@ export function GroupCard({
   onRemove,
   pick,
   onRole,
+  flagged = false,
 }: {
   group: Group;
   order: number;
@@ -67,6 +68,8 @@ export function GroupCard({
   pick: { before: number | null; after: number | null } | null;
   /** 한 장의 쓰임을 사람이 정한다. null 이면 정한 것을 지우고 판정에 맡긴다. */
   onRole: (photoIndex: number, role: PhotoRole | null) => void;
+  /** 보고서의 「확인할 곳」에 든 자리. 연한 빨강 테두리로 짚는다. */
+  flagged?: boolean;
 }) {
   const byIndex = new Map(Object.values(judged).map((j) => [j.index, j]));
   // 지우기는 두 번 누른다(지난 날짜 지우기와 같은 결). 창을 띄우지 않고 단추 글자가 바뀐다.
@@ -91,8 +94,12 @@ export function GroupCard({
 
   return (
     <article
-      className={`rounded-xl p-3 ${undecided && !group.edited ? "iri-edge" : ""}`}
-      style={{ background: "var(--paper)", border: "1px solid var(--line)" }}
+      id={`spot-${group.id}`}
+      className={`scroll-mt-4 rounded-xl p-3 ${undecided && !group.edited && !flagged ? "iri-edge" : ""}`}
+      style={{
+        background: flagged ? "rgba(214, 69, 65, 0.04)" : "var(--paper)",
+        border: flagged ? "1.5px solid rgba(214, 69, 65, 0.55)" : "1px solid var(--line)",
+      }}
     >
       <header className="flex flex-wrap items-center gap-2">
         <span className="tnum text-[12px] text-[var(--muted)]">
@@ -298,6 +305,7 @@ export function GroupCard({
               used={pick ? (pick.before === index ? "before" : pick.after === index ? "after" : "none") : null}
               role={group.roles?.[index] ?? null}
               onRole={(role) => onRole(index, role)}
+              onZoom={setZoom}
             />
           ))}
         </div>
@@ -316,6 +324,7 @@ function PhotoRow({
   used,
   role,
   onRole,
+  onZoom,
 }: {
   photo?: PreparedPhoto;
   described?: Described;
@@ -328,6 +337,8 @@ function PhotoRow({
   /** 사람이 정해 둔 쓰임. 안 정했으면 null. */
   role: PhotoRole | null;
   onRole: (role: PhotoRole | null) => void;
+  /** 섬네일을 누르면 크게 본다. 카드 위의 섬네일 줄과 같은 전체보기다. */
+  onZoom: (url: string) => void;
 }) {
   const ROLES: Array<{ role: PhotoRole; label: string }> = [
     { role: "before", label: "전" },
@@ -337,7 +348,12 @@ function PhotoRow({
   return (
     <div className="flex gap-3 rounded-lg p-2" style={{ background: "var(--wash)" }}>
       {photo && (
-        <img src={photo.url} alt="" className="h-16 w-16 shrink-0 rounded object-cover" />
+        <button type="button" onClick={() => onZoom(photo.url)} aria-label="크게 보기" className="relative h-16 w-16 shrink-0 cursor-zoom-in overflow-hidden rounded">
+          <img src={photo.url} alt="" className="h-full w-full object-cover" />
+          <span aria-hidden className="absolute bottom-0.5 right-0.5 rounded px-1 text-[9px] leading-tight" style={{ background: "rgba(0,0,0,0.55)", color: "#fff" }}>
+            ⤢
+          </span>
+        </button>
       )}
 
       <div className="min-w-0 flex-1 space-y-1.5">

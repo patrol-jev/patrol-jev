@@ -21,7 +21,7 @@ import { downloadBytes, recropJpeg } from "@/ui/hwpx-photo";
 import { loadPhotos, savePhotos, type DayPhotos } from "@/ui/photo-store";
 import { readDays, readRuns, runsBetween, saveDay, summarise, type DayRecord } from "@/ui/usage";
 import { WorkLine } from "@/ui/work-line";
-import { keepUploadedForm } from "@/ui/form-bridge";
+import { forgetPeriodForm, keepUploadedForm } from "@/ui/form-bridge";
 import { pickedLine, type Picked } from "@/ui/pick";
 
 /**
@@ -66,6 +66,7 @@ export function PeriodReport({
   preset,
   onOther,
   onMade,
+  onCheck,
 }: {
   days: DayRecord[];
   dong: string;
@@ -81,6 +82,8 @@ export function PeriodReport({
   onOther?: () => void;
   /** 결과 보고서 파일을 내려받았을 때. 화면의 안내가 여기서 멈춘다. */
   onMade?: () => void;
+  /** 「확인할 곳」 한 줄을 눌렀을 때. 그 날과 그날 자리 차례(0부터)를 넘긴다. 화면이 그 자리로 데려간다. */
+  onCheck?: (spot: { date: string; index: number }) => void;
 }) {
   const [kind, setKind] = useState<Kind>(preset?.kind ?? "week");
   const [month, setMonth] = useState(() => preset?.month ?? today().slice(0, 7));
@@ -141,6 +144,40 @@ export function PeriodReport({
       setBusy(null);
     }
   };
+
+  /** 부서 양식을 잊고 기본 양식으로 되돌린다. 양식은 다시 올리면 된다. */
+  const backToBasic = () => {
+    forgetPeriodForm();
+    setFormVersion((n) => n + 1);
+    onChanged();
+    setSaid("기본 양식으로 되돌렸어요. 부서 양식은 다시 올리면 돼요.");
+  };
+
+  /** 「확인할 곳」 목록. 줄을 누르면 그 자리로 간다. 두 화면(간단히 · 자세히)이 같이 쓴다. */
+  const checkList = toCheck.length > 0 && (
+    <details className="rounded-xl px-3 py-2 text-[12px]" style={{ border: "1px solid rgba(214, 69, 65, 0.45)", background: "rgba(214, 69, 65, 0.05)" }}>
+      <summary className="cursor-pointer">
+        <b>확인할 {toCheck.length}곳</b>
+        {onCheck && <span className="text-[11px] text-[var(--muted)]"> · 누르면 그 자리로 가요</span>}
+      </summary>
+      <ul className="tnum mt-1.5 space-y-1">
+        {toCheck.map((line) => (
+          <li key={line.no}>
+            <button
+              type="button"
+              disabled={!onCheck}
+              onClick={() => onCheck?.({ date: line.date, index: line.index })}
+              className="w-full rounded-lg px-2 py-1 text-left"
+              style={{ background: "var(--paper)" }}
+            >
+              <span className="text-[var(--muted)]">연번 {line.no} · {Number(line.date.slice(5, 7))}. {Number(line.date.slice(8, 10))}. · </span>
+              <b>{line.address}</b> <span className="text-[var(--muted)]">·</span> {line.checks.join(", ")}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
 
   useEffect(() => {
     if (!said) return;
@@ -317,11 +354,6 @@ export function PeriodReport({
     }
   };
 
-  const chip = (on: boolean) => ({
-    background: on ? "var(--ink)" : "var(--wash)",
-    color: on ? "var(--paper)" : "var(--ink)",
-    border: "1px solid var(--line)",
-  });
   const input = { background: "var(--wash)", border: "1px solid var(--line)", color: "var(--ink)" };
   const primary = (off: boolean) => ({ background: "var(--ink)", color: "var(--paper)", opacity: off ? 0.5 : 1 });
   const secondary = (off: boolean) => ({ border: "1px solid var(--line)", color: "var(--ink)", opacity: off ? 0.5 : 1 });
@@ -332,20 +364,23 @@ export function PeriodReport({
     const wantOffice = preset.form === "office";
     const haveOffice = weeklyPick ? form !== null : pForm !== null;
     const off = busy !== null || (weeklyPick ? inWeek.length === 0 : nothing);
-    const act = weeklyPick ? (wantOffice && form ? makeWeeklyForm : makeWeekly) : wantOffice && pForm ? makePeriodForm : makeHwpx;
+    // 결과 보고서는 이 브라우저에 부서 양식이 있으면 늘 그것이 먼저다. 기본 양식은 옆 단추로 한 번만 낼 수 있고, 아예 되돌릴 수도 있다.
+    const act = weeklyPick ? (wantOffice && form ? makeWeeklyForm : makeWeekly) : pForm ? makePeriodForm : makeHwpx;
     return (
       <section className="space-y-2.5 rounded-xl p-3" style={{ border: "1px solid var(--line)" }}>
-        <p className="text-[13.5px] font-semibold">{pickedLine(preset)}</p>
-        <p className="tnum text-[12px]">
-          <b>{period.name}</b>
-          {period.kind === "week" && <span className="text-[var(--muted)]"> ({period.label})</span>}
-        </p>
+        <p className="text-[13.5px] font-semibold">{weeklyPick ? pickedLine(preset) : `결과 보고서 · ${period.name}`}</p>
+        {(weeklyPick || period.kind === "week") && (
+          <p className="tnum text-[12px]">
+            <b>{period.name}</b>
+            {period.kind === "week" && <span className="text-[var(--muted)]"> ({period.label})</span>}
+          </p>
+        )}
         <p className="tnum text-[12px] text-[var(--muted)]">
           {weeklyPick ? (
             <>{inWeek.length > 0 ? `${inWeek.length}일치` : "이 주에는 기록이 없어요"}</>
           ) : (
             <>
-              순찰 {summary.days}일 · 순찰사항 {summary.counts.patrol} · 계절특수 {summary.counts.seasonal} · 위험시설물 {summary.counts.facility}
+              순찰 {summary.days}일 · 순찰사항(일반) {summary.counts.patrol} · 계절특수 {summary.counts.seasonal} · 위험시설물 {summary.counts.facility}
               {summary.shots > 0 && <> · 사진 {summary.shots}장</>}
               {summary.logs.length > 0 && <> · 사진일지 {summary.logs.length}건</>}
             </>
@@ -354,7 +389,7 @@ export function PeriodReport({
         {periodRuns.length > 0 && <WorkLine work={work} runs={periodRuns} head="이 기간에 도구가 한 일" />}
         {days.length === 0 && <p className="text-[11.5px] text-[var(--muted)]">이 기기에는 아직 지난 일지가 없어요. 아래에 사진을 올려 일지를 먼저 만들면 여기 숫자가 차요.</p>}
         {days.length > 0 && (weeklyPick ? inWeek.length === 0 : summary.days === 0) && <p className="text-[11.5px] text-[var(--muted)]">이 기간에는 일지가 없어요. 아래에 그 기간의 사진을 올리면 일지가 만들어지고 여기 숫자가 차요.</p>}
-        {!haveOffice && (
+        {weeklyPick && !haveOffice && (
           <p className="text-[11.5px] text-[var(--muted)]">
             {wantOffice ? "부서 양식이 이 브라우저에 없어 기본 양식으로 냅니다. " : "부서 양식이 아직 없어요. "}
             <label className="cursor-pointer underline underline-offset-2" style={{ color: "var(--ink)" }}>
@@ -374,27 +409,62 @@ export function PeriodReport({
             {" "}(.hwpx · 한 번 올리면 이 브라우저에 남아 다음부터 바로 나와요)
           </p>
         )}
-        {!weeklyPick && toCheck.length > 0 && (
-          <details className="rounded-lg px-2.5 py-1.5 text-[11.5px]" style={{ border: "1px solid var(--line)" }}>
-            <summary className="cursor-pointer">
-              <b>내기 전에 볼 자리 {toCheck.length}곳</b>
-              <span className="text-[var(--muted)]"> · 그날 일지를 열어 고치면 여기에도 반영됩니다</span>
-            </summary>
-            <ul className="tnum mt-1.5 space-y-0.5">
-              {toCheck.map((line) => (
-                <li key={line.no}>
-                  <span className="text-[var(--muted)]">연번 {line.no} · {line.date.slice(5)} · </span>
-                  {line.address} <span className="text-[var(--muted)]">·</span> {line.checks.join(", ")}
-                </li>
-              ))}
-            </ul>
-          </details>
+        {!weeklyPick && (
+          // 지금 어느 양식으로 나가는지 한 줄. 부서 양식이면 Jev 빛 테두리와 파일 이름, 기본 양식이면 올리는 자리.
+          <div
+            className={`flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl px-3 py-2 text-[12px] ${pForm ? "iri-edge" : ""}`}
+            style={pForm ? { border: "1px solid transparent", background: "var(--paper)" } : { border: "1px dashed var(--line)" }}
+          >
+            {pForm ? (
+              <>
+                <b className="iri-text">부서 양식</b>
+                <span className="min-w-0 truncate text-[11.5px] text-[var(--muted)]" title={pForm.name}>
+                  {pForm.name}
+                </span>
+                <button type="button" onClick={backToBasic} disabled={busy !== null} className="ml-auto text-[11.5px] text-[var(--muted)] underline underline-offset-2">
+                  기본 양식으로 되돌리기
+                </button>
+              </>
+            ) : (
+              <>
+                <b>기본 양식</b>
+                <span className="text-[11.5px] text-[var(--muted)]">부서 양식이 있으면 올려 두세요. 다음부터 그 양식으로 나와요.</span>
+                <label className="ml-auto cursor-pointer text-[11.5px] underline underline-offset-2">
+                  {busy === "양식" ? "읽는 중" : "부서 양식 올리기 (.hwpx)"}
+                  <input
+                    type="file"
+                    accept=".hwpx"
+                    className="hidden"
+                    disabled={busy !== null}
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      e.target.value = "";
+                      if (file) void uploadForm(file);
+                    }}
+                  />
+                </label>
+              </>
+            )}
+          </div>
         )}
+        {!weeklyPick && checkList}
         <div className="flex flex-wrap items-center gap-2">
           <button type="button" onClick={() => void act()} disabled={off} className="rounded-full px-5 py-2.5 text-[13px] font-semibold" style={primary(off)}>
-            <span className={wantOffice && haveOffice ? "iri-text" : ""}>{busy ? "만드는 중" : `${pickedLine(preset)} 받기`}</span>
+            {weeklyPick ? (
+              <span className={wantOffice && haveOffice ? "iri-text" : ""}>{busy ? "만드는 중" : `${pickedLine(preset)} 받기`}</span>
+            ) : (
+              <>
+                {busy ? "만드는 중" : "결과 보고서 받기"}
+                <span className={`ml-1.5 text-[11.5px] font-medium ${pForm ? "iri-text" : "opacity-70"}`}>{pForm ? "부서 양식" : "기본 양식"}</span>
+              </>
+            )}
           </button>
-          {!wantOffice && haveOffice && (
+          {!weeklyPick && pForm && (
+            <button type="button" onClick={() => void makeHwpx()} disabled={off} className="rounded-full px-4 py-2 text-[12.5px]" style={secondary(off)}>
+              기본 양식으로 받기
+            </button>
+          )}
+          {weeklyPick && !wantOffice && haveOffice && (
             // 기본 양식을 골랐어도 부서 양식이 있으면 한 단추로. 보고서 탭까지 안 내려가게.
             <button type="button" onClick={() => void (weeklyPick ? makeWeeklyForm() : makePeriodForm())} disabled={off} className="rounded-full px-4 py-2 text-[12.5px] font-semibold" style={secondary(off)}>
               <span className="iri-text">부서 양식 받기</span>
@@ -422,52 +492,69 @@ export function PeriodReport({
   }
 
   return (
-    <section className="space-y-2.5 rounded-xl p-3" style={{ border: "1px solid var(--line)" }}>
-      <header className="flex flex-wrap items-center gap-2">
-        <b className="text-[12.5px]">기간 보고서 · 주간 일지</b>
-      </header>
-
-      <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
-        {(["week", "month", "custom"] as Kind[]).map((one) => (
-          <button key={one} type="button" onClick={() => setKind(one)} className="rounded px-2 py-0.5" style={chip(kind === one)}>
-            {one === "month" ? "달" : one === "week" ? "주" : "직접"}
-          </button>
-        ))}
+    <section className="space-y-3 rounded-2xl p-3.5" style={{ border: "1px solid var(--line)" }}>
+      <header className="flex items-center gap-2">
+        <b className="text-[13.5px]">기간 고르기</b>
         {preset && (
           <button type="button" onClick={() => setSimple(true)} className="ml-auto text-[11.5px] text-[var(--muted)] underline underline-offset-2">
             간단히
           </button>
         )}
+      </header>
+
+      {/* 주 · 달 · 직접. 한 줄 칸막이 단추. 고른 쪽만 진하다. */}
+      <div className="grid grid-cols-3 gap-1 rounded-full p-1" style={{ background: "var(--wash)" }}>
+        {(["week", "month", "custom"] as Kind[]).map((one) => (
+          <button
+            key={one}
+            type="button"
+            onClick={() => setKind(one)}
+            className="rounded-full py-1.5 text-[12.5px]"
+            style={kind === one ? { background: "var(--paper)", color: "var(--ink)", fontWeight: 600, boxShadow: "0 1px 2px rgba(0,0,0,0.08)" } : { color: "var(--muted)" }}
+          >
+            {one === "month" ? "달" : one === "week" ? "주" : "직접"}
+          </button>
+        ))}
       </div>
-      <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
-        {kind === "month" && (
-          <>
-            <button type="button" onClick={() => setMonth(shiftMonth(month, -1))} className="rounded px-2 py-0.5" style={input}>이전</button>
-            <input type="month" value={month} onChange={(e) => e.target.value && setMonth(e.target.value)} className="tnum rounded px-2 py-0.5" style={input} />
-            <button type="button" onClick={() => setMonth(shiftMonth(month, 1))} className="rounded px-2 py-0.5" style={input}>다음</button>
-          </>
-        )}
-        {kind === "week" && (
-          <>
-            <button type="button" onClick={() => setWeek(shiftWeek(week, -1))} className="rounded px-2 py-0.5" style={input}>이전 주</button>
-            <input type="date" value={week} onChange={(e) => e.target.value && setWeek(e.target.value)} className="tnum rounded px-2 py-0.5" style={input} />
-            <button type="button" onClick={() => setWeek(shiftWeek(week, 1))} className="rounded px-2 py-0.5" style={input}>다음 주</button>
-          </>
-        )}
-        {kind === "custom" && (
-          <>
-            <input type="date" value={from} onChange={(e) => e.target.value && setFrom(e.target.value)} className="tnum rounded px-2 py-0.5" style={input} />
-            <span className="text-[var(--muted)]">~</span>
-            <input type="date" value={to} onChange={(e) => e.target.value && setTo(e.target.value)} className="tnum rounded px-2 py-0.5" style={input} />
-          </>
-        )}
-      </div>
+
+      {kind !== "custom" ? (
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            aria-label={kind === "month" ? "지난 달" : "지난 주"}
+            onClick={() => (kind === "month" ? setMonth(shiftMonth(month, -1)) : setWeek(shiftWeek(week, -1)))}
+            className="h-10 w-10 shrink-0 rounded-full text-[17px]"
+            style={{ background: "var(--wash)", color: "var(--ink)" }}
+          >
+            ‹
+          </button>
+          <div className="min-w-0 flex-1 text-center">
+            <p className="tnum text-[15px] font-semibold">{period.name}</p>
+            <p className="tnum text-[11px] text-[var(--muted)]">{period.kind === "week" ? period.label : `${dot(period.from)} ~ ${dot(period.to)}`}</p>
+          </div>
+          <button
+            type="button"
+            aria-label={kind === "month" ? "다음 달" : "다음 주"}
+            onClick={() => (kind === "month" ? setMonth(shiftMonth(month, 1)) : setWeek(shiftWeek(week, 1)))}
+            className="h-10 w-10 shrink-0 rounded-full text-[17px]"
+            style={{ background: "var(--wash)", color: "var(--ink)" }}
+          >
+            ›
+          </button>
+        </div>
+      ) : (
+        <div className="flex flex-wrap items-center justify-center gap-2 text-[12.5px]">
+          <input type="date" value={from} max={to} onChange={(e) => e.target.value && setFrom(e.target.value)} className="tnum rounded-full px-3 py-1.5" style={input} aria-label="시작일" />
+          <span className="text-[var(--muted)]">~</span>
+          <input type="date" value={to} min={from} onChange={(e) => e.target.value && setTo(e.target.value)} className="tnum rounded-full px-3 py-1.5" style={input} aria-label="끝일" />
+        </div>
+      )}
 
       <p className="tnum text-[12px]">
         <b>{period.name}</b>
         {period.kind === "week" && <span className="text-[var(--muted)]"> ({period.label})</span>}
         <span className="text-[var(--muted)]"> · </span>
-        순찰 {summary.days}일 · 순찰사항 {summary.counts.patrol} · 계절특수 {summary.counts.seasonal} · 위험시설물 {summary.counts.facility}
+        순찰 {summary.days}일 · 순찰사항(일반) {summary.counts.patrol} · 계절특수 {summary.counts.seasonal} · 위험시설물 {summary.counts.facility}
         {summary.shots > 0 && <> · 사진 {summary.shots}장</>}
         {summary.requested > 0 && <> · 정비요청 {summary.requested}</>}
       </p>
@@ -492,22 +579,7 @@ export function PeriodReport({
         </p>
       )}
 
-      {toCheck.length > 0 && (
-        <details className="rounded-lg px-2.5 py-1.5 text-[11.5px]" style={{ border: "1px solid var(--line)" }}>
-          <summary className="cursor-pointer">
-            <b>내기 전에 볼 자리 {toCheck.length}곳</b>
-            <span className="text-[var(--muted)]"> · 그날 일지를 열어 고치면 여기에도 반영됩니다</span>
-          </summary>
-          <ul className="tnum mt-1.5 space-y-0.5">
-            {toCheck.map((line) => (
-              <li key={line.no}>
-                <span className="text-[var(--muted)]">연번 {line.no} · {line.date.slice(5)} · </span>
-                {line.address} <span className="text-[var(--muted)]">·</span> {line.checks.join(", ")}
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
+      {checkList}
 
       <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
         <span className="ml-auto" />
@@ -538,7 +610,8 @@ export function PeriodReport({
         )}
       </div>
 
-      {kind === "week" && (
+      {/* 주간 일지는 결과 보고서만 내는 화면(`preset.want === "period"`)에서는 안 보인다. */}
+      {kind === "week" && preset?.want !== "period" && (
         <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
           <span className="text-[var(--muted)]">
             주간 일지 · {inWeek.length > 0 ? `${inWeek.length}일치` : "이 주에는 기록이 없습니다"}
@@ -584,4 +657,9 @@ export function PeriodReport({
       </div>
     </section>
   );
+}
+
+/** 「11. 1.」. 기간 아래 작은 줄에 쓴다. */
+function dot(iso: string): string {
+  return `${Number(iso.slice(5, 7))}. ${Number(iso.slice(8, 10))}.`;
 }

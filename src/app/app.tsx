@@ -44,7 +44,7 @@ import { fillKeptForm } from "@/ui/form-bridge";
 import { deletePhotos, savePhotos } from "@/ui/photo-store";
 import { proofOf, writeShotProof } from "@/core/shot-proof";
 import { readManual, saveManual } from "@/ui/manual-pref";
-import { customPeriod, monthPeriod, weekPeriod, type SavedSpot } from "@/core/period";
+import { customPeriod, monthPeriod, spotChecks, weekPeriod, type SavedSpot } from "@/core/period";
 import { DongPicker, type DongChoice } from "@/ui/dong";
 import { periodFormOf, ReportExtras, weeklyFormOf } from "@/ui/report-extras";
 import { ReportView } from "@/ui/report-view";
@@ -879,14 +879,43 @@ export default function PatrolApp({
   // ── 사람이 고치는 자리 ────────────────────────────────
 
   /** 자리마다 지금 일지의 전 칸·후 칸에 실리는 장. 카드가 장별로 보여 주고, 사람이 거기서 바꾼다. */
-  const pickById = useMemo(() => {
+  const picksNow = useMemo(() => {
     const plateAt = (index: number) => isPlateShot(judged[index], described[index]?.signText, config.thresholds);
     const stageScore = (index: number, stage: "before" | "after") => {
       const judgment = judged[index];
       return judgment?.stage === stage ? (judgment.stageProbabilities?.[stage] ?? 0) : 0;
     };
-    return new Map(pickPhotos(groups, plateAt, stageScore, madeBy === "manual", shotTimed).map((pick) => [pick.groupId, pick]));
+    return pickPhotos(groups, plateAt, stageScore, madeBy === "manual", shotTimed);
   }, [config.thresholds, described, groups, judged, madeBy, shotTimed]);
+  const pickById = useMemo(() => new Map(picksNow.map((pick) => [pick.groupId, pick])), [picksNow]);
+
+  /**
+   * 보고서의 「확인할 곳」에 든 이번 회차의 자리. 그날 남긴 기록을 보고서와 같은 검사(`spotChecks`)로 본다.
+   * 남긴 자리 차례와 `picksNow` 차례가 같아서(같은 코드로 남긴다) 차례로 자리를 찾는다.
+   */
+  const flaggedIds = useMemo(() => {
+    const spots = days.find((day) => day.date === date)?.spots ?? [];
+    const month = monthPeriod(date.slice(0, 7));
+    const out = new Set<string>();
+    spots.forEach((spot, index) => {
+      const id = picksNow[index]?.groupId;
+      if (id && spotChecks(spot, date, month).length > 0) out.add(id);
+    });
+    return out;
+  }, [date, days, picksNow]);
+
+  /** 「확인할 곳」 한 줄을 눌렀다. 이번 회차의 날이면 분류 카드로, 지난 날이면 달력의 그날로 데려간다. */
+  const goCheck = ({ date: at, index }: { date: string; index: number }) => {
+    const id = photos.length > 0 && at === date ? picksNow[index]?.groupId : undefined;
+    if (id) {
+      setStage("field");
+      setTimeout(() => document.getElementById(`spot-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+      return;
+    }
+    setStage("calendar");
+    setPickedDay(at);
+    setTimeout(() => document.getElementById(`past-${at}-${index}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 200);
+  };
 
   /** 한 장의 쓰임을 정한다. 전·후는 한 자리에 한 장씩이라, 같은 쓰임을 가졌던 다른 장은 자동으로 돌린다. */
   const setRole = (id: string, photoIndex: number, role: PhotoRole | null) =>
@@ -1087,7 +1116,7 @@ export default function PatrolApp({
 
       {(error ?? notice) && (
         <p
-          className="rounded-lg px-3 py-2 text-[12px]"
+          className="whitespace-pre-line rounded-lg px-3 py-2 text-[12px]"
           style={{ background: "var(--wash)", color: "var(--ink)" }}
         >
           {error ?? notice}
@@ -1134,6 +1163,7 @@ export default function PatrolApp({
 
       {stage === "home" && pick && pick.want !== "ilji" && (
         <PeriodReport
+          onCheck={goCheck}
           key={pickedLine(pick)}
           days={days}
           dong={dongLabel ?? config.dong}
@@ -1198,6 +1228,7 @@ export default function PatrolApp({
             ))}
           </div>
           <PeriodReport
+            onCheck={goCheck}
             key={`${pastRecord.date}-${pastSpan}`}
             days={days}
             dong={dongLabel ?? config.dong}
@@ -1235,6 +1266,7 @@ export default function PatrolApp({
               {shifted.note && <p className="text-[11.5px] text-[var(--muted)]">{shifted.note}</p>}
               <div ref={reportTopRef} className="scroll-mt-4" />
               <PeriodReport
+                onCheck={goCheck}
                 key={pickedLine(shifted.pick ?? pick)}
                 days={days}
                 dong={dongLabel ?? config.dong}
@@ -1398,6 +1430,7 @@ export default function PatrolApp({
                   onMoveHere={() => moveTo(group.id)}
                   onRemove={() => removeGroup(group.id)}
                   pick={pickById.get(group.id) ?? null}
+                  flagged={flaggedIds.has(group.id)}
                   onRole={(photoIndex, role) => setRole(group.id, photoIndex, role)}
                 />
               ))}
@@ -2309,7 +2342,7 @@ function untimedToast(photos: PreparedPhoto[], willReadText: boolean): string | 
   // 이 시점은 파일 속 기록만 본 것이다. 사진 위에 찍힌 시각 글자는 사진→글 뒤에 읽으므로 「못 읽었다」고 단정하지 않는다.
   // 09-26 실물: 78장 전부 파일 기록이 없었지만 63장은 찍힌 글자로 시각을 되찾았는데, 이 문구가 「78장 못 읽음」이라고 적었다.
   // 직접 적기에서는 글자를 읽는 단계가 없다. 그때는 그렇게 말한다.
-  const head = `${photos.length}장 가운데 ${untimed}장은 파일 속 촬영 시각 기록(EXIF)이 없습니다.`;
+  const head = `${photos.length}장 가운데 ${untimed}장은 사진 속 촬영 시각 기록(EXIF)이 없습니다.`;
   return willReadText
     ? `${head} 사진 위에 찍힌 시각 글자는 다음 단계에서 읽습니다. 그것도 없는 장은 올라온 차례로 묶습니다(점선 테두리).`
     : `${head} 직접 적기는 사진 위 글자를 읽지 않으므로 올라온 차례로 묶습니다(점선 테두리).`;
@@ -2320,9 +2353,9 @@ function untimedToast(photos: PreparedPhoto[], willReadText: boolean): string | 
  * 파일 속 기록(EXIF)과 사진 위에 찍힌 글자는 다른 것이다. 둘을 한 낱말로 부르면 「기록이 없다는데 시각이 찍혀 나온다」가 된다.
  */
 function timeSourceNote(total: number, fromFile: number, fromText: number, borrowed: number, none: number): string {
-  if (fromFile === total) return `시각: ${total}장 모두 파일 속 촬영 시각 기록(EXIF)에서 읽었습니다.`;
+  if (fromFile === total) return `시각: ${total}장 모두 사진 속 촬영 시각 기록(EXIF)에서 읽었습니다.`;
   const parts = [
-    `파일 속 기록(EXIF) ${fromFile}장`,
+    `사진 속 기록(EXIF) ${fromFile}장`,
     `사진 위에 찍힌 글자 ${fromText}장(섬네일에 「글자」)`,
     ...(borrowed > 0 ? [`옆 장에서 빌림 ${borrowed}장(「옆 장」)`] : []),
     ...(none > 0 ? [`없음 ${none}장(올라온 차례로 묶음, 점선 테두리)`] : []),
@@ -2331,7 +2364,8 @@ function timeSourceNote(total: number, fromFile: number, fromText: number, borro
     fromText > 0
       ? " 파일에 기록이 없어도 사진 위에 찍힌 시각을 읽으면 일지에는 그 시각이 적힙니다."
       : "";
-  return `시각 출처: ${parts.join(" · ")}.${tail}`;
+  // 기록이 빠진 장이 있으면 왜 빠지는지 한 줄. 메신저로 받은 사진이 가장 흔한 까닭이다.
+  return `시각 출처: ${parts.join(" · ")}.${tail}\n※ 사진이 SNS(카카오톡 등)를 거치면 사진 속 기록(EXIF)이 사라집니다.`;
 }
 
 /** 아래에 잠깐 떴다가 사라지는 알림. 누르면 바로 닫힌다. */

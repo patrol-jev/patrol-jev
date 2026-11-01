@@ -70,7 +70,7 @@ export interface Period {
 
 export type CountKey = "patrol" | "seasonal" | "facility";
 export const COUNT_KEYS: CountKey[] = ["patrol", "seasonal", "facility"];
-export const COUNT_LABELS: Record<CountKey, string> = { patrol: "순찰사항", seasonal: "계절특수", facility: "위험시설물" };
+export const COUNT_LABELS: Record<CountKey, string> = { patrol: "순찰사항(일반)", seasonal: "계절특수", facility: "위험시설물" };
 
 export type Counts = Record<CountKey, number>;
 

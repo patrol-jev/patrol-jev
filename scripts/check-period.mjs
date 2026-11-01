@@ -111,7 +111,7 @@ check("말이 없으면 란의 기본 말", s.details[0].work === "폐기물 처
 // ── ④ 글
 const text = periodText(s, "○○동");
 check("제목에 기간 이름", text.startsWith("○○동 현장 순찰 결과 보고 (2026년 9월)"), text.split("\n")[0]);
-check("개요 줄", text.includes("○ 기간: 2026. 9. 1.(화) ~ 2026. 9. 30.(수) (순찰 5일)") && text.includes("○ 처리 개소: 8개소 (순찰사항 4 · 계절특수 2 · 위험시설물 2) · 사진 12장"), text.split("\n").slice(2, 5).join(" / "));
+check("개요 줄", text.includes("○ 기간: 2026. 9. 1.(화) ~ 2026. 9. 30.(수) (순찰 5일)") && text.includes("○ 처리 개소: 8개소 (순찰사항(일반) 4 · 계절특수 2 · 위험시설물 2) · 사진 12장"), text.split("\n").slice(2, 5).join(" / "));
 check("추진 실적 줄(총계 · 정비요청 · 자체정비)", text.includes("○ 추진 실적: 총계 8 (기능부서 정비요청 1 · 동 자체정비 7)"));
 check("일자별 줄에 옛 기록 표시", text.includes("○ 9. 22.(화) 자리 정보 없음(이전 기록)"));
 check("항목별 실적은 값 있는 줄만", text.includes("○ 청소 · 기타(자체정비 포함): 자체정비 4") && !text.includes("방치차량"));
@@ -211,7 +211,7 @@ check("2쪽 항목표 제목 · 27줄 전부 · 합계", section.includes("1. �
 check("항목표 구분 칸은 세로 병합", /rowSpan="4"/.test(section) && /rowSpan="3"/.test(section));
 check("3쪽 정비요청 세부내역 · 한 줄", section.includes("2. 기능부서 정비요청 세부내역") && section.includes("<hp:t>요청부서</hp:t>") && section.includes("9. 1.(화) □□길 7-1"));
 check("4쪽 현장 사진은 란별로 묶고 날짜 차례", (() => {
-  const a = section.indexOf("순찰사항 · 3건");
+  const a = section.indexOf("순찰사항(일반) · 3건");
   const b = section.indexOf("위험시설물 · 1건");
   const first = section.indexOf("□ 9. 1.(화)   ○○로12길 34");
   const third = section.indexOf("□ 9. 8.(화)   ○○로 12길 34");

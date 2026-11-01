@@ -8,7 +8,7 @@
  */
 
 export const LANES = {
-  waste_cleanup: "순찰사항",
+  waste_cleanup: "순찰사항(일반)",
   flood_season: "계절특수(풍수해)",
   risk_facility: "위험시설물",
   none_of_these: "모르겠음",

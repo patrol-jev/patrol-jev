@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { laneLabel } from "@/core/lanes";
+import { monthPeriod, spotChecks } from "@/core/period";
 import { loadPhotos } from "@/ui/photo-store";
 import type { DayRecord } from "@/ui/usage";
 
@@ -181,9 +182,17 @@ export function PastDay({ record, onCopy, onDelete }: { record: DayRecord; onCop
       ) : (
         <ol className="space-y-2">
           {spots.map((spot, i) => {
-            const shot = urls[(record.spots ?? []).indexOf(spot)];
+            const at = (record.spots ?? []).indexOf(spot);
+            const shot = urls[at];
+            // 보고서의 「확인할 곳」과 같은 검사. 걸린 자리는 연한 빨강 테두리와 까닭 한 줄.
+            const checks = spotChecks(spot, record.date, monthPeriod(record.date.slice(0, 7)));
             return (
-              <li key={`${spot.address}-${i}`} className="flex gap-3 rounded-xl p-2.5" style={{ background: "var(--wash)" }}>
+              <li
+                key={`${spot.address}-${i}`}
+                id={`past-${record.date}-${at}`}
+                className="flex scroll-mt-4 gap-3 rounded-xl p-2.5"
+                style={checks.length > 0 ? { background: "rgba(214, 69, 65, 0.05)", border: "1.5px solid rgba(214, 69, 65, 0.55)" } : { background: "var(--wash)", border: "1.5px solid transparent" }}
+              >
                 <span className="tnum w-5 shrink-0 pt-0.5 text-[11px] text-[var(--muted)]">{i + 1}</span>
                 <div className="min-w-0 flex-1 space-y-1.5">
                   <p className="text-[12.5px]">
@@ -193,6 +202,7 @@ export function PastDay({ record, onCopy, onDelete }: { record: DayRecord; onCop
                     <b>{spot.address || "주소 미기재"}</b>
                     {spot.work && <span className="text-[var(--muted)]"> · {spot.work}</span>}
                   </p>
+                  {checks.length > 0 && <p className="text-[11px]" style={{ color: "#b03a32" }}>확인할 것 · {checks.join(", ")}</p>}
                   {(shot?.before || shot?.after) && (
                     <div className="flex gap-1.5">
                       {[shot.before, shot.after].map((src, k) =>
