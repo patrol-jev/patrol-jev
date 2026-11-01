@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { laneLabel } from "@/core/lanes";
-import { monthPeriod, spotChecks } from "@/core/period";
+import { HUMAN_CHOICES, laneLabel, type LaneOrUnknown } from "@/core/lanes";
+import { monthPeriod, spotChecks, type SavedSpot } from "@/core/period";
 import { loadPhotos } from "@/ui/photo-store";
 import type { DayRecord } from "@/ui/usage";
 
@@ -111,9 +111,40 @@ export function DayCalendar({
  * 고른 날의 기록. 자리마다 구분 · 위치 · 한 일과 그날 실린 사진(전 → 후)을 보여 준다.
  * 사진은 그날 보관한 작은 사본이다. 자리 차례와 사진 차례가 같다(그날 저장할 때 같은 차례로 남긴다).
  */
-export function PastDay({ record, onCopy, onDelete }: { record: DayRecord; onCopy: () => void; onDelete: () => void }) {
+/** 지난 날 자리에서 사람이 고칠 수 있는 칸. */
+export interface SpotPatch {
+  address: string;
+  lane: LaneOrUnknown;
+  work: string;
+}
+
+export function PastDay({
+  record,
+  onCopy,
+  onDelete,
+  live = false,
+  onOpen,
+  onSwap,
+  onEdit,
+}: {
+  record: DayRecord;
+  onCopy: () => void;
+  onDelete: () => void;
+  /** 이 날의 회차가 아직 화면에 열려 있다(오늘 돌린 것). 그러면 고치는 일은 분류 카드에서 하고, 여기서는 그리로 데려만 간다. */
+  live?: boolean;
+  /** 열려 있는 회차의 그 자리 분류 카드로. */
+  onOpen?: (at: number) => void;
+  /** 지난 날 자리의 전·후 사진을 맞바꾼다. */
+  onSwap?: (at: number) => void;
+  /** 지난 날 자리의 주소·갈래·말을 고친다. */
+  onEdit?: (at: number, patch: SpotPatch) => void;
+}) {
   // 지우기는 두 번 누른다. 창(confirm)을 띄우지 않고 단추 글자가 바뀐다. 잘못 눌러도 한 번으로는 안 지워진다.
   const [arming, setArming] = useState(false);
+  /** 고치는 칸을 연 자리(record.spots 의 차례). */
+  const [editing, setEditing] = useState<number | null>(null);
+  /** 크게 보는 사진. 없으면 null. 아무 데나 누르면 닫힌다. */
+  const [zoom, setZoom] = useState<string | null>(null);
   const [shots, setShots] = useState<{ date: string; urls: Array<{ before: string | null; after: string | null }> } | null>(null);
 
   useEffect(() => {
@@ -203,13 +234,53 @@ export function PastDay({ record, onCopy, onDelete }: { record: DayRecord; onCop
                     {spot.work && <span className="text-[var(--muted)]"> · {spot.work}</span>}
                   </p>
                   {checks.length > 0 && <p className="text-[11px]" style={{ color: "#b03a32" }}>확인할 것 · {checks.join(", ")}</p>}
+                  {/* 고치는 길. 열려 있는 회차면 분류 카드로 가고, 지난 날이면 여기서 바로 바꾼다. */}
+                  {live
+                    ? onOpen && (
+                        <button type="button" onClick={() => onOpen(at)} className="rounded-full px-2.5 py-1 text-[11px]" style={{ background: "var(--paper)", border: "1px solid var(--line)" }}>
+                          분류에서 고치기
+                        </button>
+                      )
+                    : (onSwap || onEdit) && (
+                        <div className="flex flex-wrap gap-1.5">
+                          {onSwap && spot.pair && shot?.before && shot?.after && (
+                            <button
+                              type="button"
+                              onClick={() => onSwap(at)}
+                              className="rounded-full px-2.5 py-1 text-[11px]"
+                              style={spot.doubts?.includes("swap") ? { background: "#b03a32", color: "#fff" } : { background: "var(--paper)", border: "1px solid var(--line)" }}
+                            >
+                              전·후 바꾸기
+                            </button>
+                          )}
+                          {onEdit && (
+                            <button type="button" onClick={() => setEditing(editing === at ? null : at)} className="rounded-full px-2.5 py-1 text-[11px]" style={{ background: "var(--paper)", border: "1px solid var(--line)" }}>
+                              {editing === at ? "닫기" : "주소·갈래 고치기"}
+                            </button>
+                          )}
+                        </div>
+                      )}
+                  {editing === at && onEdit && (
+                    <SpotEdit
+                      spot={spot}
+                      onSave={(patch) => {
+                        onEdit(at, patch);
+                        setEditing(null);
+                      }}
+                    />
+                  )}
                   {(shot?.before || shot?.after) && (
                     <div className="flex gap-1.5">
                       {[shot.before, shot.after].map((src, k) =>
                         src ? (
                           <figure key={k} className="w-[46%] max-w-[180px]">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={src} alt="" className="aspect-[4/3] w-full rounded-lg object-cover" />
+                            <button type="button" onClick={() => setZoom(src)} aria-label="크게 보기" className="relative block w-full cursor-zoom-in overflow-hidden rounded-lg">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img src={src} alt="" className="aspect-[4/3] w-full object-cover" />
+                              <span aria-hidden className="absolute bottom-1 right-1 rounded px-1 text-[10px] leading-tight" style={{ background: "rgba(0,0,0,0.55)", color: "#fff" }}>
+                                ⤢
+                              </span>
+                            </button>
                             <figcaption className="pt-0.5 text-center text-[10px] text-[var(--muted)]">{spot.pair ? (k === 0 ? "정비 전" : "정비 후") : "현장 확인"}</figcaption>
                           </figure>
                         ) : null,
@@ -222,7 +293,44 @@ export function PastDay({ record, onCopy, onDelete }: { record: DayRecord; onCop
           })}
         </ol>
       )}
+
+      {zoom && (
+        <button type="button" onClick={() => setZoom(null)} className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.85)" }} aria-label="닫기">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={zoom} alt="" className="max-h-full max-w-full rounded-lg object-contain" />
+        </button>
+      )}
     </section>
+  );
+}
+
+/** 지난 날 자리 한 곳의 주소·갈래·말을 고치는 칸. 저장을 눌러야 기록이 바뀐다. */
+function SpotEdit({ spot, onSave }: { spot: SavedSpot; onSave: (patch: SpotPatch) => void }) {
+  const [address, setAddress] = useState(spot.address);
+  const [lane, setLane] = useState<LaneOrUnknown>(spot.lane);
+  const [work, setWork] = useState(spot.work);
+  const box = { background: "var(--paper)", border: "1px solid var(--line)", color: "var(--ink)" };
+  return (
+    <form
+      className="flex flex-wrap items-center gap-1.5 text-[12px]"
+      onSubmit={(event) => {
+        event.preventDefault();
+        onSave({ address: address.trim(), lane, work: work.trim() });
+      }}
+    >
+      <input value={address} onChange={(event) => setAddress(event.target.value)} placeholder="주소(도로명)" aria-label="주소" className="min-w-0 flex-1 rounded-md px-2 py-1" style={box} />
+      <select value={lane} onChange={(event) => setLane(event.target.value as LaneOrUnknown)} aria-label="갈래" className="rounded-md px-2 py-1" style={box}>
+        {HUMAN_CHOICES.filter((one) => one !== "unknown").map((one) => (
+          <option key={one} value={one}>
+            {laneLabel(one)}
+          </option>
+        ))}
+      </select>
+      <input value={work} onChange={(event) => setWork(event.target.value)} placeholder="한 일(비우면 갈래의 기본 말)" aria-label="한 일" className="w-full rounded-md px-2 py-1" style={box} />
+      <button type="submit" className="rounded-md px-3 py-1 text-[12px]" style={{ background: "var(--ink)", color: "var(--paper)" }}>
+        저장
+      </button>
+    </form>
   );
 }
 

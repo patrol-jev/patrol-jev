@@ -39,6 +39,7 @@ export function GroupCard({
   pick,
   onRole,
   flagged = false,
+  swapHint = false,
 }: {
   group: Group;
   order: number;
@@ -70,6 +71,8 @@ export function GroupCard({
   onRole: (photoIndex: number, role: PhotoRole | null) => void;
   /** 보고서의 「확인할 곳」에 든 자리. 연한 빨강 테두리로 짚는다. */
   flagged?: boolean;
+  /** 전 칸·후 칸의 장을 Jev 가 둘 다 반대로 봤다. 한 번에 뒤집는 단추를 낸다. */
+  swapHint?: boolean;
 }) {
   const byIndex = new Map(Object.values(judged).map((j) => [j.index, j]));
   // 지우기는 두 번 누른다(지난 날짜 지우기와 같은 결). 창을 띄우지 않고 단추 글자가 바뀐다.
@@ -229,6 +232,26 @@ export function GroupCard({
           ))}
         </datalist>
       </div>
+
+      {swapHint && pick?.before != null && pick?.after != null && (
+        <div className="mt-2 flex flex-wrap items-center gap-2 text-[11.5px]">
+          <span style={{ color: "#b03a32" }}>전·후가 바뀌었을 수 있어요.</span>
+          <button
+            type="button"
+            onClick={() => {
+              // 지금 후 칸의 장을 전으로, 전 칸의 장을 후로 사람이 정한다. 판정보다 먼저 간다.
+              const { before, after } = pick;
+              if (before === null || after === null) return;
+              onRole(after, "before");
+              onRole(before, "after");
+            }}
+            className="rounded-full px-3 py-1 font-semibold"
+            style={{ background: "#b03a32", color: "#fff" }}
+          >
+            전·후 바꾸기
+          </button>
+        </div>
+      )}
 
       <div className="mt-2 flex gap-1.5 overflow-x-auto pb-1">
         {photos.map((photo) => (

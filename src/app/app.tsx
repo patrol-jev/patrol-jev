@@ -41,7 +41,7 @@ import { cellPhotoBytes, downloadBytes, smallJpeg } from "@/ui/hwpx-photo";
 import { PeriodReport } from "@/ui/period";
 import { pickedLine, type Picked } from "@/ui/pick";
 import { fillKeptForm } from "@/ui/form-bridge";
-import { deletePhotos, savePhotos } from "@/ui/photo-store";
+import { deletePhotos, loadPhotos, savePhotos } from "@/ui/photo-store";
 import { proofOf, writeShotProof } from "@/core/shot-proof";
 import { readManual, saveManual } from "@/ui/manual-pref";
 import { customPeriod, monthPeriod, spotChecks, weekPeriod, type SavedSpot } from "@/core/period";
@@ -897,14 +897,37 @@ export default function PatrolApp({
     const spots = days.find((day) => day.date === date)?.spots ?? [];
     const month = monthPeriod(date.slice(0, 7));
     const out = new Set<string>();
+    const swap = new Set<string>();
     spots.forEach((spot, index) => {
       const id = picksNow[index]?.groupId;
       if (id && spotChecks(spot, date, month).length > 0) out.add(id);
+      if (id && spot.doubts?.includes("swap")) swap.add(id);
     });
-    return out;
+    return { out, swap };
   }, [date, days, picksNow]);
 
   /** 「확인할 곳」 한 줄을 눌렀다. 이번 회차의 날이면 분류 카드로, 지난 날이면 달력의 그날로 데려간다. */
+  /** 달력에서 지난 날 자리 하나를 고친다. 자리 목록(localStorage)이 바뀌고, 그날 보기가 다시 읽게 savedAt 도 새로 적는다. */
+  const editPast = (at: number, change: (spot: SavedSpot) => SavedSpot) => {
+    if (!pastRecord?.spots) return;
+    saveDay({ ...pastRecord, savedAt: new Date().toISOString(), spots: pastRecord.spots.map((spot, i) => (i === at ? change(spot) : spot)) });
+    setLogVersion((n) => n + 1);
+  };
+
+  /** 지난 날 자리의 전·후를 맞바꾼다. 사진 사본(IndexedDB)과 자리 기록 둘 다. 사람이 정한 뒤라 「바뀌었을 수 있음」은 지운다. */
+  const swapPast = async (at: number) => {
+    if (!pastRecord) return;
+    const stored = await loadPhotos(pastRecord.date);
+    if (stored) await savePhotos({ date: stored.date, items: stored.items.map((item, i) => (i === at ? { before: item.after, after: item.before } : item)) });
+    editPast(at, (spot) => ({
+      ...spot,
+      before: spot.after,
+      after: spot.before,
+      shots: spot.shots ? { before: spot.shots.after, after: spot.shots.before } : spot.shots,
+      doubts: spot.doubts?.filter((doubt) => doubt !== "swap"),
+    }));
+  };
+
   const goCheck = ({ date: at, index }: { date: string; index: number }) => {
     const id = photos.length > 0 && at === date ? picksNow[index]?.groupId : undefined;
     if (id) {
@@ -1245,6 +1268,10 @@ export default function PatrolApp({
           />
           <PastDay
             record={pastRecord}
+            live={photos.length > 0 && pastRecord.date === date}
+            onOpen={(at) => goCheck({ date: pastRecord.date, index: at })}
+            onSwap={(at) => void swapPast(at)}
+            onEdit={(at, patch) => editPast(at, (spot) => ({ ...spot, ...patch }))}
             onCopy={() => {
               navigator.clipboard?.writeText(pastRecord.report).catch(() => undefined);
             }}
@@ -1430,7 +1457,8 @@ export default function PatrolApp({
                   onMoveHere={() => moveTo(group.id)}
                   onRemove={() => removeGroup(group.id)}
                   pick={pickById.get(group.id) ?? null}
-                  flagged={flaggedIds.has(group.id)}
+                  flagged={flaggedIds.out.has(group.id)}
+                  swapHint={flaggedIds.swap.has(group.id)}
                   onRole={(photoIndex, role) => setRole(group.id, photoIndex, role)}
                 />
               ))}

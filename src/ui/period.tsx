@@ -426,11 +426,11 @@ export function PeriodReport({
                 </button>
               </>
             ) : (
-              <>
+              // 줄 어디를 눌러도 양식을 고르는 창이 열린다. 「올리기」 글자만 찾지 않아도 된다.
+              <label className="flex w-full cursor-pointer flex-wrap items-center gap-x-2 gap-y-1">
                 <b>기본 양식</b>
                 <span className="text-[11.5px] text-[var(--muted)]">부서 양식이 있으면 올려 두세요. 다음부터 그 양식으로 나와요.</span>
-                <label className="ml-auto cursor-pointer text-[11.5px] underline underline-offset-2">
-                  {busy === "양식" ? "읽는 중" : "부서 양식 올리기 (.hwpx)"}
+                <span className="ml-auto text-[11.5px] underline underline-offset-2">{busy === "양식" ? "읽는 중" : "부서 양식 올리기 (.hwpx)"}</span>
                   <input
                     type="file"
                     accept=".hwpx"
@@ -442,8 +442,7 @@ export function PeriodReport({
                       if (file) void uploadForm(file);
                     }}
                   />
-                </label>
-              </>
+              </label>
             )}
           </div>
         )}
