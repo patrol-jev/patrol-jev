@@ -12,8 +12,8 @@ import type { MetadataRoute } from "next";
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "순찰일지",
-    short_name: "순찰일지",
+    name: "순찰 결과 보고서",
+    short_name: "순찰 결과 보고서",
     description: "사진을 올리면 순찰일지 글이 나옵니다.",
     start_url: "/",
     display: "standalone",

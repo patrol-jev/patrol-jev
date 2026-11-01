@@ -1309,6 +1309,19 @@ const shapeOf = (groups) => groups.map((g) => g.photos.join(",")).join(" / ");
   check("사람이 뺀 장은 고르지 않는다", skipped[0]?.before === 1 && skipped[0]?.after === 2, JSON.stringify(skipped[0]));
   const stale = pickPhotos(withRoles([1, 2], { 9: "before" }), noPlate, score({ 1: { before: 0.9 }, 2: { after: 0.9 } }));
   check("옮겨 가고 없는 장의 쓰임은 무시한다", stale[0]?.before === 1 && stale[0]?.after === 2, JSON.stringify(stale[0]));
+
+  // 11-01 실물: 시각 기록이 없는 사진은 올라온 차례가 찍은 차례가 아니다. 그때는 판정이 차례를 이긴다.
+  const untimed = () => false;
+  const loose = pickPhotos(group([1, 2]), noPlate, score({ 1: { after: 0.6 }, 2: { before: 0.7 } }), false, untimed);
+  check("시각을 모르면 애매한 판정도 차례를 이긴다", loose[0]?.before === 2 && loose[0]?.after === 1, JSON.stringify(loose[0]));
+  const looseThree = pickPhotos(group([1, 2, 3]), noPlate, score({ 1: { after: 0.9 }, 2: { before: 0.6 }, 3: { before: 0.85 } }), false, untimed);
+  check("시각을 모르면 더 분명한 「전」이 전 칸에 든다", looseThree[0]?.before === 3 && looseThree[0]?.after === 1, JSON.stringify(looseThree[0]));
+  const looseOne = pickPhotos(group([1, 2]), noPlate, score({ 2: { before: 0.8 } }), false, untimed);
+  check("시각을 모르고 한쪽만 섰으면 남은 장이 다른 칸", looseOne[0]?.before === 2 && looseOne[0]?.after === 1, JSON.stringify(looseOne[0]));
+  const looseNone = pickPhotos(group([1, 2]), noPlate, none, false, untimed);
+  check("시각도 판정도 없으면 종전대로 차례", looseNone[0]?.before === 1 && looseNone[0]?.after === 2, JSON.stringify(looseNone[0]));
+  const someTimed = pickPhotos(group([1, 2]), noPlate, score({ 1: { after: 0.6 }, 2: { before: 0.7 } }), false, (i) => i === 1);
+  check("한 장이라도 시각을 모르면 차례를 믿지 않는다", someTimed[0]?.before === 2 && someTimed[0]?.after === 1, JSON.stringify(someTimed[0]));
 }
 
 if (problems.length > 0) {

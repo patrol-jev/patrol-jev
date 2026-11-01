@@ -13,11 +13,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "순찰일지",
-  description: "사진을 올리면 순찰일지 글이 나옵니다.",
+  title: "순찰 결과 보고서",
+  description: "사진을 넣으면 그 달 순찰 결과 보고서가 나옵니다.",
   // 홈 화면에 얹는 값은 app/manifest.ts, 아이콘은 app/icon.svg·app/apple-icon.png 가 준다.
   manifest: "/manifest.webmanifest",
-  appleWebApp: { capable: true, title: "순찰일지", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "순찰 결과 보고서", statusBarStyle: "default" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

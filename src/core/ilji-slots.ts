@@ -146,6 +146,11 @@ export interface PhotoPick {
  *
  * **사람이 정한 쓰임(`group.roles`)이 판정보다 먼저다.** 전·후로 정한 장은 그 칸에 들어가고 주소판으로 빠지지 않는다.
  * 「싣지 않음」으로 정한 장은 고르지 않는다. 나머지 칸은 종전 규칙이 채운다.
+ *
+ * `timed` 는 그 장의 찍힌 시각을 사진에서 얻었는가(파일 기록이나 찍힌 글자). 「차례가 판정을 이긴다」는 규칙은
+ * 차례가 찍은 차례일 때만 선다. **자리의 장 가운데 하나라도 시각을 모르면** 차례는 올라온 차례일 뿐이라
+ * 믿지 않고, 판정이 더 분명히 「전」으로 본 장을 전 칸에, 더 분명히 「후」로 본 장을 후 칸에 싣는다.
+ * 11-01 실물: 시각 기록이 없는 여섯 자리 가운데 넷이 올라온 차례대로 실려 전·후가 뒤집혔다.
  */
 /** 이 확신부터는 판정이 찍은 차례를 거슬러도 믿는다. 묶기의 `workShot` 과 같은 값이다. */
 const SURE_STAGE = 0.8;
@@ -155,6 +160,7 @@ export function pickPhotos(
   plateAt: (index: number) => boolean,
   stageScore: (index: number, stage: "before" | "after") => number,
   tailPlate = false,
+  timed: (index: number) => boolean = () => true,
 ): PhotoPick[] {
   const picks: PhotoPick[] = [];
   for (const group of groups) {
@@ -221,6 +227,19 @@ export function pickPhotos(
     };
     const befores = pool.filter((index) => leans(index, "before"));
     const afters = pool.filter((index) => leans(index, "after"));
+    if (!pool.every(timed)) {
+      // 차례를 모른다. 판정이 가장 분명한 장끼리 짝을 짓고, 판정이 없는 칸만 남은 장으로 메운다.
+      const surest = (list: number[], stage: "before" | "after") =>
+        list.reduce<number | null>((best, index) => (best === null || stageScore(index, stage) > stageScore(best, stage) ? index : best), null);
+      const sureBefore = surest(befores, "before");
+      const sureAfter = surest(afters.filter((index) => index !== sureBefore), "after");
+      if (sureBefore !== null || sureAfter !== null) {
+        const before = sureBefore ?? pool.find((index) => index !== sureAfter) ?? null;
+        const after = sureAfter ?? [...pool].reverse().find((index) => index !== before) ?? null;
+        picks.push({ groupId, before, after, caption, note, pair });
+        continue;
+      }
+    }
     let before: number | null = befores[0] ?? null;
     let after: number | null = afters.length > 0 ? afters[afters.length - 1] : null;
     if (before !== null && after !== null && before === after) after = null;

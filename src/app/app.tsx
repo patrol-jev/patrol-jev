@@ -40,7 +40,7 @@ import {
 import { DayCalendar, PastDay } from "@/ui/days";
 import { cellPhotoBytes, downloadBytes, recropJpeg, smallJpeg } from "@/ui/hwpx-photo";
 import { PeriodReport } from "@/ui/period";
-import { Pick, pickedLine, type Picked } from "@/ui/pick";
+import { pickedLine, type Picked } from "@/ui/pick";
 import { fillKeptForm } from "@/ui/form-bridge";
 import { deletePhotos, loadPhotos, savePhotos } from "@/ui/photo-store";
 import { proofOf, writeShotProof } from "@/core/shot-proof";
@@ -51,7 +51,6 @@ import { periodFormOf, ReportExtras, weeklyFormOf } from "@/ui/report-extras";
 import { ReportView } from "@/ui/report-view";
 import {
   appendRun,
-  baselineAsked,
   forgetWording,
   keepPassFromUrl,
   learnedPhrases,
@@ -72,7 +71,6 @@ import {
   runsCsv,
   saveDay,
   summarise,
-  writeBaseline,
   writeDong,
 } from "@/ui/usage";
 import { LayerStack } from "@/ui/layer-stack";
@@ -180,7 +178,6 @@ export default function PatrolApp({
   // localStorage 는 서버에 없다. 렌더 안에서 바로 읽되, 브라우저에 붙은 뒤에만 읽는다.
   const mounted = useSyncExternalStore(subscribeNothing, onClient, onServer);
   const [logVersion, setLogVersion] = useState(0);
-  const [baselineDone, setBaselineDone] = useState(false);
   const logged = useRef(false);
 
   // logVersion 이 바뀌면 다시 렌더되고, 그때 다시 읽는다. 값이 작아 memo 할 것도 없다.
@@ -213,17 +210,19 @@ export default function PatrolApp({
   const dong = picked !== undefined ? picked : mounted ? readDong() : null;
   // 「○○구_○○동」에서 동 이름만. 일지 머리글에 그대로 찍힌다.
   const dongLabel = dong ? (dong.split("_")[1] ?? null) : null;
-  const askBaseline = mounted && !baselineDone && !baselineAsked();
 
   const photoByIndex = useMemo(
     () => Object.fromEntries(photos.map((photo) => [photo.index, photo])),
     [photos],
   );
-  const date = useMemo(
-    // 날짜는 많이 나온 쪽으로. 한 장이 잘못 읽혀도 일지 날짜가 끌려가지 않게.
-    () => commonDate(photos.map((photo) => photo.date)) || today(),
-    [photos],
-  );
+  // 날짜는 많이 나온 쪽으로. 한 장이 잘못 읽혀도 일지 날짜가 끌려가지 않게.
+  const shotDate = useMemo(() => commonDate(photos.map((photo) => photo.date)), [photos]);
+  /**
+   * 사진에서 날짜를 하나도 못 얻었을 때 사람이 고른 순찰일. 메신저로 오간 사진은 기록이 벗겨져 온다.
+   * 고르기 전에는 오늘로 두고, 화면 맨 위에서 고르게 한다(`DayAsk`). 사진에 날짜가 있으면 이 값은 안 쓴다.
+   */
+  const [dayPick, setDayPick] = useState<string | null>(null);
+  const date = shotDate || dayPick || today();
 
   const report = useMemo(
     () =>
@@ -288,6 +287,15 @@ export default function PatrolApp({
   /** 화면에 보이고 복사되고 저장되는 글. 사람이 고쳤으면 고친 글이다. */
   const reportText = editedReport ?? report.full;
 
+  /** 그 장의 시각을 사진에서 얻었나(파일 기록 · 찍힌 글자). 옆 장에서 빌렸거나 모르면 차례를 믿지 않는다(`pickPhotos`). */
+  const shotTimed = useCallback(
+    (index: number) => {
+      const from = photoByIndex[index]?.timeFrom;
+      return from === "exif" || from === "text";
+    },
+    [photoByIndex],
+  );
+
   /**
    * 지금 화면의 일지를 **자리**로 모은다. 기본 양식 파일도 부서 양식도 이 값을 그린다.
    *
@@ -302,7 +310,7 @@ export default function PatrolApp({
         const judgment = judged[index];
         return judgment?.stage === stage ? (judgment.stageProbabilities?.[stage] ?? 0) : 0;
       };
-      const picks = pickPhotos(groups, plateAt, stageScore, madeBy === "manual");
+      const picks = pickPhotos(groups, plateAt, stageScore, madeBy === "manual", shotTimed);
       const shot = async (index: number | null) => {
         if (index === null) return null;
         const photo = photoByIndex[index];
@@ -334,7 +342,7 @@ export default function PatrolApp({
         photos,
       };
     },
-    [config, date, described, dongLabel, groups, judged, madeBy, photoByIndex, report.blocks, reportText],
+    [config, date, described, dongLabel, groups, judged, madeBy, photoByIndex, report.blocks, reportText, shotTimed],
   );
 
   /** 한글 파일(기본 양식). 서버로는 아무것도 안 간다. */
@@ -830,6 +838,19 @@ export default function PatrolApp({
    * 사진은 어느 장을 싣는지가 바뀌었을 때만 다시 만든다(고칠 때마다 스무 장을 다시 그리지 않게).
    */
   const savedShots = useRef("");
+  /** 이 회차가 마지막으로 남긴 날. 날짜를 옮기면 옛 날짜의 기록을 지운다. 그사이 다른 회차가 덮어썼으면 안 지운다. */
+  const savedDay = useRef<{ date: string; savedAt: string } | null>(null);
+  const moveDay = (next: string) => {
+    const before = savedDay.current;
+    setDayPick(next);
+    if (!before || before.date === next) return;
+    const kept = readDays().find((day) => day.date === before.date);
+    if (kept?.savedAt === before.savedAt) {
+      removeDay(before.date);
+      void deletePhotos(before.date);
+    }
+    savedDay.current = null;
+  };
   useEffect(() => {
     if (phase !== "done" || groups.length === 0 || config.log.mode === "off") return;
     const plateAt = (index: number) => isPlateShot(judged[index], described[index]?.signText, config.thresholds);
@@ -837,7 +858,7 @@ export default function PatrolApp({
       const judgment = judged[index];
       return judgment?.stage === stage ? (judgment.stageProbabilities?.[stage] ?? 0) : 0;
     };
-    const picks = pickPhotos(groups, plateAt, stageScore, madeBy === "manual");
+    const picks = pickPhotos(groups, plateAt, stageScore, madeBy === "manual", shotTimed);
     const byId = new Map(groups.map((group) => [group.id, group]));
     const proofAt = (index: number | null) => {
       const photo = index === null ? undefined : photoByIndex[index];
@@ -860,9 +881,11 @@ export default function PatrolApp({
       };
     });
     const timer = setTimeout(() => {
+      const savedAt = new Date().toISOString();
+      savedDay.current = { date, savedAt };
       saveDay({
         date,
-        savedAt: new Date().toISOString(),
+        savedAt,
         photos: photos.length,
         groups: groups.length,
         report: reportText,
@@ -893,7 +916,7 @@ export default function PatrolApp({
       clearTimeout(timer);
       cancelled = true;
     };
-  }, [phase, groups, judged, described, photos.length, photoByIndex, config.log.mode, config.dong, config.thresholds, date, dongLabel, madeBy, reportText]);
+  }, [phase, groups, judged, described, photos.length, photoByIndex, config.log.mode, config.dong, config.thresholds, date, dongLabel, madeBy, reportText, shotTimed]);
 
   // ── 사람이 고치는 자리 ────────────────────────────────
 
@@ -904,8 +927,8 @@ export default function PatrolApp({
       const judgment = judged[index];
       return judgment?.stage === stage ? (judgment.stageProbabilities?.[stage] ?? 0) : 0;
     };
-    return new Map(pickPhotos(groups, plateAt, stageScore, madeBy === "manual").map((pick) => [pick.groupId, pick]));
-  }, [config.thresholds, described, groups, judged, madeBy]);
+    return new Map(pickPhotos(groups, plateAt, stageScore, madeBy === "manual", shotTimed).map((pick) => [pick.groupId, pick]));
+  }, [config.thresholds, described, groups, judged, madeBy, shotTimed]);
 
   /** 한 장의 쓰임을 정한다. 전·후는 한 자리에 한 장씩이라, 같은 쓰임을 가졌던 다른 장은 자동으로 돌린다. */
   const setRole = (id: string, photoIndex: number, role: PhotoRole | null) =>
@@ -1092,25 +1115,42 @@ export default function PatrolApp({
         </p>
       )}
 
-      {askBaseline && (
-        <Baseline
-          onDone={(minutes) => {
-            writeBaseline(minutes);
-            setBaselineDone(true);
-          }}
-        />
-      )}
+      {/*
+        첫 화면은 결과 보고서 하나다. 사진 자리를 누르면 바로 사진을 고르고, 다 돌면 그 달 보고서가 위에 나온다.
+        고르는 걸음(무엇을 · 어느 양식 · 어느 기간)은 두지 않는다. 양식은 받아 둔 부서 양식이 있으면 그것, 없으면 기본 양식이고,
+        달은 사진의 날짜가 정한다(`shifted`).
+      */}
+      {photos.length > 0 && phase === "done" && !shotDate && <DayAsk date={date} onDate={moveDay} />}
 
       {stage === "home" && pick === null && (
-        <Pick
-          officeIlji={officeIljiName}
-          officePeriod={officePeriodName}
-          hasDays={days.length > 0}
-          onPick={(next) => {
-            setPick(next);
-            setResultNote(null);
-          }}
-        />
+        <>
+          <section className="space-y-1 rounded-xl px-3 py-2.5" style={{ border: "1px solid var(--line)" }}>
+            <p className="text-[15px] font-semibold">결과 보고서</p>
+            <p className="text-[12px] text-[var(--muted)]">아래를 눌러 순찰 사진을 넣으면 분류가 끝나는 대로 그 달 결과 보고서(.hwpx)가 나와요.</p>
+          </section>
+          <Home
+            onFiles={(files) => {
+              if (files.length === 0) return;
+              setPick({ want: "period", form: officePeriodName ? "office" : "basic", kind: "month", month: today().slice(0, 7) });
+              setResultNote(null);
+              take(files);
+            }}
+            busy={busy}
+            ready={ready}
+            quota={quota}
+            mode={mode}
+            quotaSpent={quota.limit > 0 && quota.left === 0}
+            dong={dong}
+            onDong={(name) => {
+              setPicked(name);
+              writeDong(name);
+            }}
+            onManual={(on) => {
+              setManualPick(on);
+              saveManual(on);
+            }}
+          />
+        </>
       )}
 
       {stage === "home" && pick && pick.want !== "ilji" && (
@@ -1124,7 +1164,6 @@ export default function PatrolApp({
           periodForm={periodFormOf}
           onChanged={() => setLogVersion((n) => n + 1)}
           preset={pick}
-          onOther={() => setPick(null)}
         />
       )}
 
@@ -1199,10 +1238,6 @@ export default function PatrolApp({
                 periodForm={periodFormOf}
                 onChanged={() => setLogVersion((n) => n + 1)}
                 preset={shifted.pick ?? pick}
-                onOther={() => {
-                  setPick(null);
-                  setStage("home");
-                }}
               />
             </>
           )}
@@ -1562,11 +1597,10 @@ function Header({
   mode: Mode;
   runs: number;
 }) {
+  // 결과 보고서 하나만 내는 화면이다. 일지 글(「보고서」)과 달력 탭은 두지 않는다. 그 화면의 코드는 남아 있다.
   const tabs: Array<[Stage, string]> = [
-    ["home", "홈"],
-    ["field", "현장"],
-    ["report", "보고서"],
-    ["calendar", "달력"],
+    ["home", "결과 보고서"],
+    ["field", "분류"],
   ];
 
   return (
@@ -1575,7 +1609,7 @@ function Header({
         <h1 className="text-[15px] font-semibold tracking-tight">
           {unit} <span className="text-[var(--muted)]">· {dong}</span>
         </h1>
-        <p className="text-[11px] text-[var(--muted)]">사진을 올리면 순찰일지 글이 나옵니다.</p>
+        <p className="text-[11px] text-[var(--muted)]">사진을 넣으면 그 달 결과 보고서가 나옵니다.</p>
       </div>
 
       <nav className="ml-auto flex gap-1 rounded-lg p-0.5" style={{ background: "var(--wash)" }}>
@@ -1647,7 +1681,7 @@ function Home({
   onDong,
   onManual,
   compact = false,
-  compactHint = "기록이 없거나 오늘 것을 더하려면 그 날 사진을 올려요. 끝나면 위의 보고서가 바로 나와요.",
+  compactHint = "다른 날 사진을 넣으면 그 날짜로 쌓이고 위의 보고서가 다시 셉니다.",
 }: {
   onFiles: (files: File[]) => void;
   busy: boolean;
@@ -1773,7 +1807,7 @@ function Home({
           <span className="flex items-center gap-2 text-[12.5px]">
             <CameraMark shot={shot} busy={over || busy} />
             <span className="text-left">
-              <b>사진으로 일지 먼저 만들기</b>
+              <b>사진 더 넣기</b>
               <br />
               <span className="text-[11.5px] text-[var(--muted)]">{compactHint}</span>
             </span>
@@ -1833,12 +1867,32 @@ function Home({
           </>
         )}
         <li className="rounded-lg p-3" style={{ border: "1px solid var(--line)" }}>
-          <b className="text-[var(--ink)]">3. 판정 → 글</b>
+          <b className="text-[var(--ink)]">3. 판정 → 결과 보고서</b>
           <br />
-          프로그램이 마무리합니다. (자동)
+          프로그램이 세고 양식에 채웁니다. (자동)
         </li>
       </ol>
       )}
+    </section>
+  );
+}
+
+/** 사진에 날짜가 없을 때 순찰한 날을 묻는 한 줄. 고르면 보고서의 달도 따라간다. */
+function DayAsk({ date, onDate }: { date: string; onDate: (date: string) => void }) {
+  return (
+    <section className="flex flex-wrap items-center gap-2 rounded-xl px-3 py-2.5 text-[12.5px]" style={{ border: "1px solid var(--ink)" }}>
+      <span>
+        <b>사진에 날짜가 없어요.</b> 순찰한 날
+      </span>
+      <input
+        type="date"
+        value={date}
+        max={today()}
+        onChange={(event) => event.target.value && onDate(event.target.value)}
+        className="tnum rounded-md px-2 py-1"
+        style={{ background: "var(--wash)", border: "1px solid var(--line)", color: "var(--ink)" }}
+      />
+      <span className="text-[11.5px] text-[var(--muted)]">고르지 않으면 오늘로 들어가요.</span>
     </section>
   );
 }
@@ -1857,43 +1911,8 @@ function AddMore({ onFiles, busy }: { onFiles: (files: File[]) => void; busy: bo
         disabled={busy}
         onChange={(event) => onFiles([...(event.target.files ?? [])].filter(isImageFile))}
       />
-      사진 더 넣기 (오늘 일지에 이어 쌓입니다)
+      사진 더 넣기 (같은 날 사진에 이어 쌓입니다)
     </label>
-  );
-}
-
-function Baseline({ onDone }: { onDone: (minutes: number | null) => void }) {
-  const [value, setValue] = useState("");
-
-  return (
-    <section
-      className="flex flex-wrap items-center gap-2 rounded-xl px-3 py-2.5 text-[12px]"
-      style={{ background: "var(--wash)" }}
-    >
-      <span>지금까지 순찰일지 하나 쓰는 데 얼마나 걸리셨나요?</span>
-      <input
-        value={value}
-        onChange={(event) => setValue(event.target.value.replace(/[^0-9]/g, ""))}
-        inputMode="numeric"
-        placeholder="분"
-        className="tnum w-16 rounded-md px-2 py-1"
-        style={{ background: "var(--paper)", border: "1px solid var(--line)", color: "var(--ink)" }}
-      />
-      <button
-        onClick={() => onDone(value ? Number(value) : null)}
-        className="rounded-md px-3 py-1 text-[12px]"
-        style={{ background: "var(--ink)", color: "var(--paper)" }}
-      >
-        적기
-      </button>
-      <button onClick={() => onDone(null)} className="text-[11px] text-[var(--muted)] underline">
-        건너뛰기
-      </button>
-      <span className="w-full text-[10.5px] text-[var(--muted)]">
-        한 번만 묻습니다. 이 값이 있어야 나중에 「얼마나 줄었나」를 말할 수 있습니다. 브라우저에만
-        남고 아무 데도 보내지 않습니다.
-      </span>
-    </section>
   );
 }
 

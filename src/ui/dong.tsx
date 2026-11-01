@@ -93,17 +93,9 @@ export function DongPicker({
     );
   }
 
+  // 색인이 없으면 읽은 주소를 그대로 쓴다. 묶기는 그대로 되니 화면에 따로 알리지 않는다(만드는 법은 docs/guide.md).
   if (dongs.length === 0) {
-    return (
-      <div className="flex flex-wrap items-center gap-2">
-        <p className="min-w-0 flex-1 text-[11.5px] text-[var(--muted)]">
-          도로명 색인이 없습니다. 주소판에서 읽은 글자를 그대로 씁니다. 대조를 켜려면{" "}
-          <b className="text-[var(--ink)]">도로명주소 한글</b> 파일을 <code>road/</code> 에 두고{" "}
-          <code>npm run roads:build</code> 를 한 번 돌리세요.
-        </p>
-        {trailing}
-      </div>
-    );
+    return <div className="flex flex-wrap items-center justify-end gap-2">{trailing}</div>;
   }
 
   const pick = (choice: DongChoice | null) => {
