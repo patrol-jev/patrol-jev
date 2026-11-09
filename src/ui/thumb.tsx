@@ -14,12 +14,26 @@ import type { PreparedPhoto } from "./photo";
  * 색은 쓰지 않는다. 무지개는 Jev 값, 회색은 생성 모델과 사람의 값이라는 규칙이 있다.
  * 시각은 코드가 읽은 것이라 어느 쪽도 아니다. 먹색과 흰색만 쓴다.
  */
-export function Thumb({ photo, onOpen, picked }: { photo: PreparedPhoto; onOpen: () => void; picked?: boolean }) {
+export function Thumb({
+  photo,
+  onOpen,
+  picked,
+  slot,
+  nudge = false,
+}: {
+  photo: PreparedPhoto;
+  onOpen: () => void;
+  picked?: boolean;
+  /** 일지의 전 칸 · 후 칸에 실리는 장이면 그 글자. */
+  slot?: "전" | "후";
+  /** 옮기기에서 아직 한 장도 안 골랐을 때 누를 곳이라고 살짝 흔든다. */
+  nudge?: boolean;
+}) {
   const unknown = photo.timeFrom === null;
   const label = unknown ? "" : photo.timeFrom === "text" ? `${photo.time} 글자` : photo.timeFrom === "neighbor" ? `${photo.time} 옆 장` : photo.time;
 
   return (
-    <button type="button" onClick={onOpen} className="relative shrink-0">
+    <button type="button" onClick={onOpen} className={`relative shrink-0 ${nudge ? "pick-nudge" : ""}`}>
       <img
         src={photo.url}
         alt=""
@@ -37,6 +51,14 @@ export function Thumb({ photo, onOpen, picked }: { photo: PreparedPhoto; onOpen:
           style={{ background: "var(--ink)", color: "var(--paper)" }}
         >
           ✓
+        </span>
+      )}
+      {slot && !picked && (
+        <span
+          className="absolute left-1 top-1 rounded px-1 text-[10px] font-semibold leading-4"
+          style={{ background: "var(--ink)", color: "var(--paper)" }}
+        >
+          {slot}
         </span>
       )}
       {label && (

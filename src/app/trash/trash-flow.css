@@ -1,0 +1,1251 @@
+/*
+  대형폐기물 민원인 화면(/trash)의 한 화면 흐름. 이름은 전부 `tz-`.
+  결: 처음은 크림 종이 위 귀여운 의자 하나(메타의 갤러리 표식처럼 유리 단추),
+  사진이 들어오면 무대가 어두워지고 그 위에 기계의 눈(테두리 · 고정폭 글씨)이 얹힌다.
+  아래는 초과기록처럼 흰빛 판 하나. 스크롤은 판 안에서만.
+*/
+
+.trash.tz {
+  --tz-paper: rgba(255, 252, 247, 0.94);
+  --tz-glass: rgba(255, 252, 247, 0.62);
+  --tz-ink: #2a241f;
+  --tz-soft: rgba(42, 36, 31, 0.58);
+  --tz-line: rgba(42, 36, 31, 0.14);
+  --tz-accent: #e9973f;
+  --tz-ok: #3ddc97;
+  --tz-mid: #f5b83d;
+  --tz-low: #ff5a5f;
+  --tz-dark: #15130f;
+  --tz-lift: 0 1px 2px rgba(20, 16, 12, 0.05), 0 18px 44px rgba(20, 16, 12, 0.16);
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background:
+    radial-gradient(60% 50% at 50% 45%, rgba(255, 255, 255, 0.95), transparent 72%),
+    linear-gradient(165deg, #fbf7ef 0%, #eadfcb 100%);
+  color: var(--tz-ink);
+  word-break: keep-all;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.4s ease;
+}
+.trash.tz.is-read,
+.trash.tz.is-see,
+.trash.tz.is-form {
+  background: var(--tz-dark);
+}
+@media (prefers-color-scheme: dark) {
+  .trash.tz {
+    --tz-paper: rgba(30, 28, 25, 0.95);
+    --tz-glass: rgba(40, 37, 33, 0.6);
+    --tz-ink: #f1ece4;
+    --tz-soft: rgba(241, 236, 228, 0.6);
+    --tz-line: rgba(241, 236, 228, 0.14);
+    background:
+      radial-gradient(60% 50% at 50% 45%, rgba(233, 151, 63, 0.08), transparent 72%),
+      linear-gradient(165deg, #1d1b18 0%, #0e0d0b 100%);
+  }
+}
+
+/* ── 위 줄: 뒤로 · 단계 점 · 사진 번호 ── */
+.tz .tz-top {
+  position: relative;
+  z-index: 5;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(8px + env(safe-area-inset-top)) 12px 6px;
+}
+.tz .tz-back {
+  appearance: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  border: 1px solid var(--tz-line);
+  background: var(--tz-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: grid;
+  place-items: center;
+  color: var(--tz-ink);
+}
+.tz .tz-back.is-ghost {
+  visibility: hidden;
+}
+.tz .tz-dots {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 7px;
+}
+.tz .tz-dots li {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(127, 120, 110, 0.35);
+  transition: width 0.25s ease, background 0.25s ease;
+}
+.tz .tz-dots li.is-done {
+  background: var(--tz-accent);
+  opacity: 0.6;
+}
+.tz .tz-dots li.is-now {
+  width: 22px;
+  background: var(--tz-accent);
+}
+.tz .tz-pages {
+  display: flex;
+  gap: 4px;
+}
+.tz .tz-pages button {
+  appearance: none;
+  min-width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+.tz .tz-pages button.on {
+  background: #fff;
+  color: var(--tz-dark);
+}
+
+/* ── 무대 ── */
+.tz .tz-stage {
+  position: relative;
+  z-index: 1; /* 테두리 z 를 무대 안에 가둔다(판 아래로) */
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  padding: 4px 10px 10px;
+}
+.tz .tz-fit {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+.tz .tz-view {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  transition: width 0.35s ease, height 0.35s ease;
+}
+.tz .tz-photo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transition: transform 0.35s ease, width 0.35s ease, height 0.35s ease;
+}
+.tz .tz-zoom-mark {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  z-index: 70;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: rgba(10, 12, 11, 0.55);
+  color: #fff;
+  font-size: 15px;
+  pointer-events: none;
+}
+.tz .tz-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.tz.is-form .tz-photo {
+  filter: saturate(0.7) brightness(0.75);
+  transition: filter 0.3s ease;
+}
+
+/* ① 고르기: 의자 단추 하나 */
+.tz .tz-pick {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.tz .tz-shot {
+  appearance: none;
+  width: 168px;
+  height: 168px;
+  border-radius: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: var(--tz-glass);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  box-shadow: var(--tz-lift), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  animation: tz-bob 3.2s ease-in-out infinite;
+  transition: transform 0.15s ease;
+}
+.tz .tz-shot:active {
+  transform: scale(0.94);
+  animation: none;
+}
+.tz .tz-shot::after {
+  /* 누르라는 숨쉬는 테 */
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: 58px;
+  border: 2px solid rgba(233, 151, 63, 0.35);
+  animation: tz-ring 2.4s ease-out infinite;
+  pointer-events: none;
+}
+.tz .tz-shot {
+  position: relative;
+}
+.tz .tz-chair .tz-eyes {
+  transform-origin: 60px 44px;
+  animation: tz-blink 4.6s infinite;
+}
+.tz .tz-chair .tz-sticker {
+  transform-origin: 95px 49px;
+  animation: tz-swing 3.2s ease-in-out infinite;
+}
+@keyframes tz-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes tz-ring {
+  0% { opacity: 0.9; transform: scale(0.96); }
+  100% { opacity: 0; transform: scale(1.14); }
+}
+@keyframes tz-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+@keyframes tz-swing {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(8deg); }
+}
+.tz .tz-desk-dot {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--tz-ok);
+  box-shadow: 0 0 0 4px rgba(61, 220, 151, 0.2);
+}
+.tz .tz-resume {
+  appearance: none;
+  position: absolute;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 5px;
+  border-radius: 99px;
+  border: 1px solid var(--tz-line);
+  background: var(--tz-paper);
+  box-shadow: 0 8px 22px rgba(20, 16, 12, 0.12);
+  color: var(--tz-ink);
+}
+.tz .tz-resume img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.tz .tz-resume b {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ② 읽기: 격자 + 훑는 줄 */
+.tz .tz-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(61, 220, 151, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(61, 220, 151, 0.12) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+.tz .tz-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 22%;
+  top: -22%;
+  background: linear-gradient(180deg, transparent, rgba(61, 220, 151, 0.28) 85%, rgba(61, 220, 151, 0.9));
+  animation: tz-scan 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  pointer-events: none;
+}
+@keyframes tz-scan {
+  0% { top: -22%; }
+  100% { top: 100%; }
+}
+.tz .tz-busy {
+  flex: none;
+  margin: 0 12px calc(14px + env(safe-area-inset-bottom));
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: var(--tz-paper);
+  box-shadow: var(--tz-lift);
+}
+.tz .tz-busy ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+}
+.tz .tz-busy li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--tz-soft);
+}
+.tz .tz-busy li.is-now,
+.tz .tz-busy li.is-done {
+  color: var(--tz-ink);
+}
+.tz .tz-busy li.is-now {
+  font-weight: 700;
+}
+.tz .tz-busy small {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  color: var(--tz-soft);
+  font-weight: 500;
+}
+.tz .tz-busy-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid var(--tz-line);
+  flex: none;
+}
+.tz .tz-busy li.is-done .tz-busy-dot {
+  background: var(--tz-ink);
+  border-color: var(--tz-ink);
+}
+.tz .tz-busy li.is-now .tz-busy-dot {
+  border-color: var(--tz-accent);
+  animation: tz-pulse 1s ease-in-out infinite;
+}
+@keyframes tz-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.5); }
+}
+
+/* ③ 기계의 눈: 테두리 · 번호표 · 읽은 것 */
+.tz .tz-box {
+  appearance: none;
+  position: absolute;
+  padding: 0;
+  margin: 0;
+  border: 2px solid var(--tz-tone);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tz-tone) 10%, transparent);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), 0 0 18px color-mix(in srgb, var(--tz-tone) 35%, transparent);
+  cursor: pointer;
+  text-align: left;
+  color: #fff;
+  animation: tz-box-in 0.35s ease-out both;
+}
+.tz .tz-box.is-ok { --tz-tone: var(--tz-ok); }
+.tz .tz-box.is-mid { --tz-tone: var(--tz-mid); }
+.tz .tz-box.is-low {
+  --tz-tone: var(--tz-low);
+  border-style: dashed;
+  border-width: 2.5px;
+}
+.tz .tz-box.on {
+  border-width: 3px;
+  background: color-mix(in srgb, var(--tz-tone) 22%, transparent);
+}
+.tz .tz-box.is-quiet {
+  opacity: 0.55;
+  pointer-events: none;
+}
+@keyframes tz-box-in {
+  from { opacity: 0; transform: scale(1.04); }
+  to { opacity: 1; transform: scale(1); }
+}
+.tz .tz-tag {
+  position: absolute;
+  left: -2px;
+  top: -2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: calc(100% + 4px);
+  padding: 3px 8px 3px 3px;
+  border-radius: 8px 0 8px 0;
+  background: var(--tz-tone);
+  color: #111;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tz .tz-tag b {
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  background: #fff;
+  color: #111;
+  font-size: 11px;
+}
+.tz .tz-tag i {
+  font-style: normal;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 11px;
+  opacity: 0.75;
+}
+.tz .tz-read {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  display: grid;
+  gap: 1px;
+  padding: 6px 7px;
+  border-radius: 6px;
+  background: rgba(10, 12, 11, 0.66);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-left: 2px solid var(--tz-tone);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.86);
+  pointer-events: none;
+}
+.tz .tz-read > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tz .tz-read.is-mini small {
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tz .tz-read-fee {
+  color: var(--tz-tone);
+  font-weight: 700;
+  font-size: 12px;
+}
+.tz .tz-read {
+  max-height: 70px;
+  overflow: hidden;
+}
+.tz .tz-read.is-mini {
+  left: auto;
+  right: 3px;
+  bottom: 3px;
+  max-width: calc(100% - 6px);
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  white-space: nowrap;
+  padding: 2px 6px;
+  color: var(--tz-tone);
+  font-weight: 700;
+  font-size: 11px;
+}
+
+/* ③ 아래 판: 줄 칩 · 합계 · 다음 */
+.tz .tz-dock {
+  flex: none;
+  margin: 0 10px calc(10px + env(safe-area-inset-bottom));
+  padding: 10px 10px 10px 12px;
+  border-radius: 22px;
+  background: var(--tz-paper);
+  box-shadow: var(--tz-lift);
+  display: grid;
+  gap: 8px;
+  animation: tz-up 0.3s ease-out both;
+}
+@keyframes tz-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.tz .tz-chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -2px;
+  padding: 0 2px;
+}
+.tz .tz-chips::-webkit-scrollbar {
+  display: none;
+}
+.tz .tz-chip {
+  appearance: none;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 10px 0 4px;
+  border-radius: 11px;
+  border: 1.5px solid var(--tz-tone, var(--tz-line));
+  background: color-mix(in srgb, var(--tz-tone, transparent) 10%, transparent);
+  color: var(--tz-ink);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tz .tz-chip.is-ok { --tz-tone: var(--tz-ok); }
+.tz .tz-chip.is-mid { --tz-tone: var(--tz-mid); }
+.tz .tz-chip.is-low { --tz-tone: var(--tz-low); }
+.tz .tz-chip b {
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: var(--tz-tone);
+  color: #111;
+  font-size: 12px;
+}
+.tz .tz-chip i {
+  font-style: normal;
+  color: var(--tz-soft);
+  font-variant-numeric: tabular-nums;
+}
+.tz .tz-chip.is-add {
+  padding: 0 12px;
+  font-size: 16px;
+  border-style: dashed;
+  color: var(--tz-soft);
+}
+.tz .tz-sum {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.tz .tz-sum-won {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+}
+.tz .tz-sum-won strong {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.tz .tz-sum-won span {
+  font-size: 16px;
+  font-weight: 600;
+}
+.tz .tz-sum-won em {
+  align-self: center;
+  margin-left: 8px;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 99px;
+  background: var(--tz-low);
+  color: #fff;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+}
+.tz .tz-next {
+  appearance: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 20px;
+  border: 0;
+  background: var(--tz-ink);
+  color: var(--tz-paper);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px rgba(20, 16, 12, 0.25);
+  transition: transform 0.15s ease;
+}
+.tz .tz-next:active {
+  transform: scale(0.93);
+}
+
+/* 판 · 가림막 */
+.tz .tz-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  background: rgba(10, 9, 8, 0.35);
+  border: 0;
+  appearance: none;
+  pointer-events: none;
+}
+.tz .tz-veil.is-tap {
+  pointer-events: auto;
+  background: rgba(10, 9, 8, 0.25);
+}
+
+/* ④ 신고서 판 */
+.tz .tz-card {
+  position: absolute;
+  z-index: 9;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  width: min(400px, calc(100% - 20px));
+  max-height: calc(100% - 70px - env(safe-area-inset-top));
+  overflow-y: auto;
+  padding: 16px 16px 12px;
+  border-radius: 26px;
+  background: var(--tz-paper);
+  box-shadow: var(--tz-lift);
+  display: grid;
+  gap: 12px;
+  animation: tz-up 0.3s ease-out both;
+}
+.tz .tz-ticket {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.tz .tz-ticket span {
+  font-size: 13px;
+  color: var(--tz-soft);
+}
+.tz .tz-ticket strong {
+  font-size: 30px;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+.tz .tz-total {
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--tz-line);
+}
+.tz .tz-total strong {
+  font-size: 24px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.tz .tz-total em {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 12px;
+  color: var(--tz-low);
+  font-weight: 600;
+}
+.tz .tz-pay {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.tz .tz-pay button {
+  appearance: none;
+  height: 46px;
+  border-radius: 15px;
+  border: 1.5px solid var(--tz-line);
+  background: transparent;
+  color: var(--tz-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.tz .tz-pay button.on {
+  border-color: var(--tz-accent);
+  background: color-mix(in srgb, var(--tz-accent) 16%, transparent);
+}
+.tz .tz-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.tz .tz-fields input {
+  min-width: 0;
+  height: 40px;
+  padding: 0 11px;
+  border-radius: 12px;
+  border: 1px solid var(--tz-line);
+  background: rgba(127, 120, 110, 0.07);
+  font-size: 16px; /* 16 아래면 아이폰이 확대한다 */
+  color: var(--tz-ink);
+}
+.tz .tz-fields input.is-wide {
+  grid-column: 1 / -1;
+}
+.tz .tz-fields input[type="date"] {
+  font-size: 15px;
+}
+.tz .tz-get {
+  appearance: none;
+  height: 52px;
+  border-radius: 17px;
+  border: 0;
+  background: var(--tz-ink);
+  color: var(--tz-paper);
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.tz .tz-get:active {
+  transform: scale(0.98);
+}
+.tz .tz-done {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+}
+.tz .tz-check {
+  width: 52px;
+  height: 52px;
+  border-radius: 17px;
+  background: var(--tz-ok);
+  color: #0b2a1d;
+  display: grid;
+  place-items: center;
+  animation: tz-pop 0.35s ease-out both;
+}
+@keyframes tz-pop {
+  0% { transform: scale(0.6); }
+  70% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+.tz .tz-quiet {
+  appearance: none;
+  flex: 1;
+  height: 52px;
+  border-radius: 17px;
+  border: 1px solid var(--tz-line);
+  background: transparent;
+  color: var(--tz-ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+.tz .tz-fine {
+  margin: 0;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--tz-soft);
+}
+
+/* 줄 고치기 판(아래에서 올라옴). 안에서만 스크롤. */
+.tz .tz-sheet {
+  position: absolute;
+  z-index: 9;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 78%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 12px calc(12px + env(safe-area-inset-bottom));
+  border-radius: 24px 24px 0 0;
+  background: var(--tr-bg);
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.3);
+  display: grid;
+  gap: 8px;
+  animation: tz-up 0.25s ease-out both;
+}
+.tz .tz-grip {
+  justify-self: center;
+  width: 38px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--tr-line);
+}
+.tz .tz-sheet .tr-line {
+  margin: 0;
+}
+.tz .tz-sheet .tr-crop canvas {
+  max-height: 24dvh;
+}
+.tz .tz-sheet-ok {
+  appearance: none;
+  height: 48px;
+  border-radius: 15px;
+  border: 0;
+  background: var(--tr-ink);
+  color: var(--tr-bg);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tz .tz-toast {
+  position: absolute;
+  z-index: 12;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  top: calc(56px + env(safe-area-inset-top));
+  width: max-content;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--tz-ink);
+  color: var(--tz-paper);
+  font-size: 14px;
+  box-shadow: var(--tz-lift);
+  animation: tz-up 0.25s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tz .tz-shot,
+  .tz .tz-shot::after,
+  .tz .tz-chair .tz-eyes,
+  .tz .tz-chair .tz-sticker,
+  .tz .tz-scan {
+    animation: none;
+  }
+}
+
+/* (이 판에서는 안 쓰는 층) */
+.tz .tz-next.is-walk {
+  background: var(--tz-ok);
+  color: #0b2a1d;
+}
+.tz .tz-walk-dots {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tz .tz-walk-dots li {
+  padding-top: 7px;
+  border-top: 3px solid var(--tz-line);
+  font-size: 10.5px;
+  color: var(--tz-soft);
+  text-align: center;
+  white-space: nowrap;
+}
+.tz .tz-walk-dots li.is-done {
+  border-color: var(--tz-ok);
+}
+.tz .tz-walk-dots li.is-now {
+  border-color: var(--tz-accent);
+  color: var(--tz-ink);
+  font-weight: 700;
+}
+.tz .tz-walk-wait {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 10px 0 4px;
+  text-align: center;
+}
+.tz .tz-walk-wait p {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+}
+.tz .tz-walk-wait small {
+  font-size: 12.5px;
+  color: var(--tz-soft);
+}
+.tz .tz-walk-pulse {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--tz-accent);
+  animation: tz-walk-pulse 1.6s ease-out infinite;
+}
+@keyframes tz-walk-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--tz-accent) 55%, transparent); }
+  100% { box-shadow: 0 0 0 18px transparent; }
+}
+.tz .tz-walk.is-confirmed {
+  box-shadow: var(--tz-lift), 0 0 0 3px var(--tz-ok);
+  animation: tz-up 0.3s ease-out both, tz-walk-ring 1.2s ease-out 2;
+}
+@keyframes tz-walk-ring {
+  0%, 100% { box-shadow: var(--tz-lift), 0 0 0 3px var(--tz-ok); }
+  50% { box-shadow: var(--tz-lift), 0 0 0 9px color-mix(in srgb, var(--tz-ok) 40%, transparent); }
+}
+.tz .tz-walk-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  max-height: 30vh;
+  overflow-y: auto;
+}
+.tz .tz-walk-lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14.5px;
+}
+.tz .tz-walk-lines small {
+  color: var(--tz-soft);
+  font-size: 12px;
+}
+.tz .tz-walk-lines b {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.tz .tz-get:disabled {
+  opacity: 0.4;
+}
+.tz .tz-walk-again {
+  flex: none;
+  height: 44px;
+}
+.tz .tz-fine.is-warn {
+  color: var(--tz-low);
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tz .tz-walk-pulse,
+  .tz .tz-walk.is-confirmed {
+    animation: none;
+  }
+}
+.tz .tz-walk-lines i {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--tz-accent);
+}
+
+/* 방문접수 폰의 줄 보기(고치지 않음) */
+.tz .tz-view-line {
+  --tz-tone: var(--tz-ok);
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 2px solid var(--tz-tone);
+  background: color-mix(in srgb, var(--tz-tone) 8%, transparent);
+}
+.tz .tz-view-line.is-mid { --tz-tone: var(--tz-mid); }
+.tz .tz-view-line.is-low { --tz-tone: var(--tz-low); border-style: dashed; }
+.tz .tz-view-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tz .tz-view-head b {
+  min-width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--tz-tone);
+  color: #1a140f;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+}
+.tz .tz-view-head strong {
+  font-size: 17px;
+  font-weight: 800;
+}
+.tz .tz-view-head i {
+  margin-left: auto;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 13px;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+.tz .tz-view-line dl {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+.tz .tz-view-line dl div {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  gap: 8px;
+  font-size: 14px;
+}
+.tz .tz-view-line dt {
+  color: var(--tz-soft);
+}
+.tz .tz-view-line dd {
+  margin: 0;
+}
+.tz .tz-view-fee {
+  margin: 2px 0 0;
+  font-size: 18px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* ════════════════════════════════════════════════════════════
+   흑백 판(11-07 밤). 검정 · 흰색 · 회색만. 색은 뜻 하나에만 남긴다:
+   테두리의 확신(초록 · 노랑 · 빨강). 입체는 그림자 두 겹 + 빛 한 줄 + 사진 단추의 기울기.
+   ════════════════════════════════════════════════════════════ */
+.trash.tz {
+  --tz-paper: rgba(255, 255, 255, 0.97);
+  --tz-glass: rgba(255, 255, 255, 0.72);
+  --tz-ink: #0a0a0a;
+  --tz-soft: rgba(10, 10, 10, 0.5);
+  --tz-line: rgba(10, 10, 10, 0.1);
+  --tz-accent: #0a0a0a;
+  --tz-dark: #050505;
+  --tz-lift: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 1px 2px rgba(0, 0, 0, 0.06), 0 24px 60px -12px rgba(0, 0, 0, 0.28);
+  background:
+    radial-gradient(70% 45% at 50% 38%, #ffffff 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(60% 30% at 50% 100%, rgba(0, 0, 0, 0.06), transparent 70%),
+    linear-gradient(180deg, #f7f7f6 0%, #e9e9e7 100%);
+  font-feature-settings: "tnum";
+}
+.trash.tz.is-read,
+.trash.tz.is-see,
+.trash.tz.is-form {
+  background: radial-gradient(90% 60% at 50% 30%, #1a1a1a 0%, #050505 70%);
+}
+@media (prefers-color-scheme: dark) {
+  .trash.tz {
+    --tz-paper: rgba(18, 18, 18, 0.97);
+    --tz-glass: rgba(28, 28, 28, 0.7);
+    --tz-ink: #f5f5f4;
+    --tz-soft: rgba(245, 245, 244, 0.55);
+    --tz-line: rgba(245, 245, 244, 0.12);
+    --tz-accent: #f5f5f4;
+    --tz-lift: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 24px 60px -12px rgba(0, 0, 0, 0.8);
+    background:
+      radial-gradient(70% 45% at 50% 38%, #222 0%, rgba(0, 0, 0, 0) 70%),
+      linear-gradient(180deg, #111 0%, #000 100%);
+  }
+}
+
+/* 위 줄: 어두운 무대 위에서는 흰 점 */
+.tz.is-read .tz-dots li.is-done,
+.tz.is-see .tz-dots li.is-done,
+.tz.is-form .tz-dots li.is-done { background: #fff; opacity: 0.55; }
+.tz.is-read .tz-dots li.is-now,
+.tz.is-see .tz-dots li.is-now,
+.tz.is-form .tz-dots li.is-now { background: #fff; }
+.tz.is-read .tz-dots li,
+.tz.is-see .tz-dots li,
+.tz.is-form .tz-dots li { background: rgba(255, 255, 255, 0.22); }
+.tz.is-read .tz-back,
+.tz.is-see .tz-back,
+.tz.is-form .tz-back {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+/* ① 사진 단추: 흰 판이 손을 따라 기운다 */
+.tz .tz-shot-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  perspective: 700px;
+}
+.tz .tz-shot {
+  --rx: 0deg;
+  --ry: 0deg;
+  --gx: 50%;
+  --gy: 30%;
+  width: 176px;
+  height: 176px;
+  border-radius: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background:
+    radial-gradient(120% 90% at var(--gx) var(--gy), #ffffff 0%, #f2f2f0 55%, #e2e2df 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -10px 24px rgba(0, 0, 0, 0.06),
+    0 2px 3px rgba(0, 0, 0, 0.08),
+    0 30px 50px -18px rgba(0, 0, 0, 0.45);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.18s ease-out, box-shadow 0.2s ease;
+  animation: tz-float 4.2s ease-in-out infinite;
+}
+.tz .tz-shot:active {
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(0.95);
+  animation: none;
+}
+.tz .tz-shot::after {
+  inset: -12px;
+  border-radius: 56px;
+  border: 1.5px solid rgba(10, 10, 10, 0.18);
+}
+.tz .tz-shot-face {
+  display: grid;
+  place-items: center;
+  transform: translateZ(34px);
+  filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.22));
+}
+.tz .tz-shot-floor {
+  position: absolute;
+  bottom: -34px;
+  width: 140px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.22), transparent);
+  animation: tz-floor 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes tz-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+@keyframes tz-floor {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.86); opacity: 0.7; }
+}
+@media (prefers-color-scheme: dark) {
+  .tz .tz-shot {
+    border-color: rgba(255, 255, 255, 0.08);
+    background: radial-gradient(120% 90% at var(--gx) var(--gy), #2a2a2a 0%, #161616 60%, #0b0b0b 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 30px 50px -18px rgba(0, 0, 0, 0.9);
+  }
+  .tz .tz-shot::after { border-color: rgba(255, 255, 255, 0.16); }
+}
+.tz .tz-desk-dot { background: var(--tz-ink); box-shadow: 0 0 0 4px rgba(10, 10, 10, 0.08); }
+
+/* 창구 QR 없이 온 방문접수 */
+.tz .tz-noqr {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 28px 30px;
+  border-radius: 28px;
+  background: var(--tz-paper);
+  box-shadow: var(--tz-lift);
+  color: var(--tz-ink);
+  text-align: center;
+}
+.tz .tz-noqr p { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+
+/* 사진 무대 */
+.tz .tz-view {
+  border-radius: 22px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 30px 80px -20px rgba(0, 0, 0, 0.9);
+}
+.tz .tz-pages button.on { color: #000; }
+
+/* 아래 판 · 신고서 판 · 고치기 판: 흰 종이, 위에 빛 한 줄 */
+.tz .tz-dock,
+.tz .tz-card,
+.tz .tz-sheet {
+  background: var(--tz-paper);
+  box-shadow: var(--tz-lift);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+@media (prefers-color-scheme: dark) {
+  .tz .tz-dock, .tz .tz-card, .tz .tz-sheet { border-color: rgba(255, 255, 255, 0.06); }
+}
+.tz .tz-next,
+.tz .tz-next.is-walk,
+.tz .tz-get {
+  background: linear-gradient(180deg, #2b2b2b 0%, #0a0a0a 100%);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 26px -10px rgba(0, 0, 0, 0.6);
+}
+@media (prefers-color-scheme: dark) {
+  .tz .tz-next, .tz .tz-next.is-walk, .tz .tz-get {
+    background: linear-gradient(180deg, #ffffff 0%, #dcdcda 100%);
+    color: #000;
+  }
+}
+.tz .tz-pay button.on {
+  border-color: var(--tz-ink);
+  background: color-mix(in srgb, var(--tz-ink) 6%, transparent);
+  box-shadow: inset 0 0 0 1px var(--tz-ink);
+}
+.tz .tz-check {
+  background: var(--tz-ink);
+  color: var(--tz-paper);
+  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.5);
+}
+.tz .tz-ticket strong { letter-spacing: 0.12em; }
+.tz .tz-total strong { letter-spacing: -0.02em; }
+.tz .tz-walk-dots li.is-done { border-color: var(--tz-ink); }
+.tz .tz-walk-dots li.is-now { border-color: var(--tz-ink); border-top-width: 3px; }
+.tz .tz-walk-pulse { background: var(--tz-ink); }
+@keyframes tz-walk-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(10, 10, 10, 0.35); }
+  100% { box-shadow: 0 0 0 18px transparent; }
+}
+.tz .tz-walk.is-confirmed { box-shadow: var(--tz-lift), 0 0 0 2px var(--tz-ink); animation: tz-up 0.3s ease-out both; }
+.tz .tz-walk-lines i { color: var(--tz-ink); }
+.tz .tz-toast { background: #0a0a0a; color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .tz .tz-shot, .tz .tz-shot-floor { animation: none; }
+  .tz .tz-shot { transform: none; }
+}
+
+/* 데모 · 「→」 자리의 hwpx 단추 하나 */
+.tz .tz-hwpx {
+  appearance: none;
+  height: 56px;
+  padding: 0 22px 0 18px;
+  border-radius: 20px;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: linear-gradient(180deg, #2b2b2b 0%, #0a0a0a 100%);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 26px -10px rgba(0, 0, 0, 0.6);
+  transition: transform 0.15s ease;
+}
+.tz .tz-hwpx:active {
+  transform: scale(0.95);
+}
+.tz .tz-hwpx.is-done {
+  background: var(--tz-paper);
+  color: var(--tz-ink);
+  box-shadow: inset 0 0 0 1.5px var(--tz-ink);
+}
+@media (prefers-color-scheme: dark) {
+  .tz .tz-hwpx:not(.is-done) {
+    background: linear-gradient(180deg, #ffffff 0%, #dcdcda 100%);
+    color: #000;
+  }
+}

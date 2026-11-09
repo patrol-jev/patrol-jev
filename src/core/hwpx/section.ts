@@ -93,6 +93,12 @@ export interface Table {
   para?: number;
   /** 이 표부터 새 쪽. 주간 일지가 날마다 새 쪽에서 시작할 때 쓴다. */
   pageBreak?: boolean;
+  /**
+   * 쪽 끝에서 나뉘는 표. 한글은 「글자처럼 취급」 한 표를 쪽에서 나누지 못해 길면 아래로 넘쳐 잘린다
+   * (2026-10-27 위험성평가표 · 한글 뷰어). 켜면 글자처럼 취급을 풀고 본문을 따라 흐르게 둔다.
+   * 나눔은 셀 단위라, 쪽 끝 남은 자리에 한 줄이 다 안 들어가면 그 줄은 통째로 다음 쪽에서 시작한다.
+   */
+  split?: boolean;
   /** 표 테두리이자 셀의 기본 테두리(`Fills` 로 얻은 번호). */
   fill: number;
 }
@@ -121,9 +127,9 @@ export function table(t: Table): string {
     },
     tag("hp:sz", { width: t.width, widthRelTo: "ABSOLUTE", height: t.height, heightRelTo: "ABSOLUTE", protect: 0 }) +
       tag("hp:pos", {
-        treatAsChar: 1,
+        treatAsChar: t.split ? 0 : 1,
         affectLSpacing: 0,
-        flowWithText: 0,
+        flowWithText: t.split ? 1 : 0,
         allowOverlap: 0,
         holdAnchorAndSO: 0,
         vertRelTo: "PARA",

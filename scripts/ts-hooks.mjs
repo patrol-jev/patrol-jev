@@ -19,6 +19,11 @@ if (!process.env.PATROL_TS_HOOKS) {
 }
 
 export async function resolve(specifier, context, next) {
+  // 노드는 JSON 을 `with { type: "json" }` 없이는 안 읽는다. 앱 코드에는 그 표기가 없으니 여기서 붙인다.
+  if (specifier.endsWith(".json")) {
+    const found = await next(specifier, context);
+    return { ...found, importAttributes: { type: "json" } };
+  }
   if (specifier.startsWith("./") || specifier.startsWith("../")) {
     try {
       return await next(specifier, context);

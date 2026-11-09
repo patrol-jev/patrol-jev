@@ -18,7 +18,8 @@
     "check:form": "node --experimental-strip-types --import ./scripts/ts-hooks.mjs scripts/check-form-map.mjs",
     "check:period": "node --experimental-strip-types --import ./scripts/ts-hooks.mjs scripts/check-period.mjs",
     "check:overtime": "node --experimental-strip-types --import ./scripts/ts-hooks.mjs scripts/check-overtime.mjs",
-    "check:eyes": "node --experimental-strip-types --import ./scripts/ts-hooks.mjs scripts/check-eyes.mjs"
+    "check:eyes": "node --experimental-strip-types --import ./scripts/ts-hooks.mjs scripts/check-eyes.mjs",
+    "check:trash": "node --experimental-strip-types --import ./scripts/ts-hooks.mjs scripts/check-trash.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.135.0",

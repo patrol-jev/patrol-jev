@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { HUMAN_CHOICES, laneLabel, type LaneOrUnknown, type Thresholds } from "@/core/lanes";
-import { useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { decideLane, decidingJudgment } from "@/core/group";
 import type { Described, Group, Judged, PhotoRole } from "@/core/types";
 import type { PreparedPhoto } from "./photo";
@@ -87,6 +87,36 @@ export function GroupCard({
   const undecided = group.lane === "unknown";
   /** 전체보기로 띄운 사진. 없으면 null. */
   const [zoom, setZoom] = useState<string | null>(null);
+  /** 연번이나 카드 빈 곳을 누르면 뜨는 판(옮기기 · 합치기 · 지우기). */
+  const [sheet, setSheet] = useState(false);
+  /** 전·후를 바꾼 직후 잠깐 뜨는 팝업. 바뀐 두 장을 보여 준다. */
+  const [swapped, setSwapped] = useState<{ before: string; after: string } | null>(null);
+  useEffect(() => {
+    if (!swapped) return;
+    const timer = setTimeout(() => setSwapped(null), 1800);
+    return () => clearTimeout(timer);
+  }, [swapped]);
+  const movingToHere = moving !== null && !movingFromHere && moving.picked.length > 0;
+  const urlOf = (index: number | null) => (index === null ? null : (photos.find((p) => p.index === index)?.url ?? null));
+  const pairBefore = pick ? urlOf(pick.before) : null;
+  const pairAfter = pick ? urlOf(pick.after) : null;
+  /** 지금 전 칸의 장을 후로, 후 칸의 장을 전으로 사람이 정한다. 판정보다 먼저 간다. */
+  const swap = () => {
+    if (!pick || pick.before === null || pick.after === null) return;
+    onRole(pick.after, "before");
+    onRole(pick.before, "after");
+    if (pairBefore && pairAfter) setSwapped({ before: pairAfter, after: pairBefore });
+  };
+  const closeSheet = () => {
+    setSheet(false);
+    setArming(false);
+  };
+  /** 카드 빈 곳을 눌렀을 때. 칸 · 단추 · 사진 위는 그것대로 둔다. */
+  const onCardClick = (event: MouseEvent<HTMLElement>) => {
+    if ((event.target as HTMLElement).closest("button, input, select, textarea, a, label, summary, details, img, [role=dialog]")) return;
+    if (movingToHere) onMoveHere();
+    else if (moving === null) setSheet(true);
+  };
 
   const ms = group.photos.reduce((sum, i) => sum + (judged[i]?.ms ?? 0), 0);
   const plate = group.photos.map((i) => judged[i]?.addressPlate).find((v) => v != null) ?? null;
@@ -98,17 +128,26 @@ export function GroupCard({
   return (
     <article
       id={`spot-${group.id}`}
-      className={`scroll-mt-4 rounded-xl p-3 ${undecided && !group.edited && !flagged ? "iri-edge" : ""}`}
+      onClick={onCardClick}
+      className={`scroll-mt-4 rounded-xl p-3 ${undecided && !group.edited && !flagged && !moving ? "iri-edge" : ""} ${movingToHere ? "move-to" : ""}`}
       style={{
         background: flagged ? "rgba(214, 69, 65, 0.04)" : "var(--paper)",
-        border: flagged ? "1.5px solid rgba(214, 69, 65, 0.55)" : "1px solid var(--line)",
+        border: movingFromHere || movingToHere ? "2px solid var(--ink)" : flagged ? "1.5px solid rgba(214, 69, 65, 0.55)" : "1px solid var(--line)",
+        cursor: movingToHere ? "pointer" : undefined,
       }}
     >
       <header className="flex flex-wrap items-center gap-2">
-        <span className="tnum text-[12px] text-[var(--muted)]">
+        <button
+          type="button"
+          onClick={() => (movingToHere ? onMoveHere() : moving === null ? setSheet(true) : undefined)}
+          className="tnum rounded-md px-2 py-1 text-[12px] font-semibold"
+          style={{ background: "var(--wash)", border: "1px solid var(--line)", color: "var(--ink)" }}
+          aria-label={`${order}번 자리 · 옮기기 · 합치기 · 지우기`}
+        >
           {order}
-          {group.time ? ` · ${group.time}` : ""}
-        </span>
+          {group.time ? <span className="font-normal text-[var(--muted)]">{` · ${group.time}`}</span> : null}
+          <span aria-hidden className="ml-1 text-[var(--muted)]">⋯</span>
+        </button>
 
         <select
           value={group.lane}
@@ -166,14 +205,16 @@ export function GroupCard({
           </button>
         )}
         {moving !== null && movingFromHere && (
-          <span className="text-[11px] text-[var(--muted)]">옮길 사진을 누르세요 · {moving.picked.length}장</span>
+          <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold" style={{ background: "var(--ink)", color: "var(--paper)" }}>
+            옮길 사진을 누르세요 · {moving.picked.length}장
+          </span>
         )}
         {moving !== null && !movingFromHere && (
           <button
             onClick={onMoveHere}
             disabled={moving.picked.length === 0}
-            className="rounded-md px-2.5 py-1 text-[11px] font-medium"
-            style={{ background: "var(--ink)", color: "var(--paper)", opacity: moving.picked.length === 0 ? 0.5 : 1 }}
+            className={`rounded-full px-3 py-1 text-[12px] font-semibold ${movingToHere ? "move-here" : ""}`}
+            style={{ background: "var(--ink)", color: "var(--paper)", opacity: moving.picked.length === 0 ? 0.35 : 1 }}
           >
             {order}번 여기로
           </button>
@@ -233,23 +274,29 @@ export function GroupCard({
         </datalist>
       </div>
 
-      {swapHint && pick?.before != null && pick?.after != null && (
-        <div className="mt-2 flex flex-wrap items-center gap-2 text-[11.5px]">
-          <span style={{ color: "#b03a32" }}>전·후가 바뀌었을 수 있어요.</span>
-          <button
-            type="button"
-            onClick={() => {
-              // 지금 후 칸의 장을 전으로, 전 칸의 장을 후로 사람이 정한다. 판정보다 먼저 간다.
-              const { before, after } = pick;
-              if (before === null || after === null) return;
-              onRole(after, "before");
-              onRole(before, "after");
-            }}
-            className="rounded-full px-3 py-1 font-semibold"
-            style={{ background: "#b03a32", color: "#fff" }}
-          >
-            전·후 바꾸기
-          </button>
+      {/* 일지의 전 칸 · 후 칸에 실리는 두 장. 바꾸면 여기서 바로 자리가 바뀐다. */}
+      {pairBefore && pairAfter && moving === null && (
+        <div className="mt-2 rounded-lg p-2" style={{ background: swapHint ? "rgba(176, 58, 50, 0.06)" : "var(--wash)" }}>
+          {swapHint && (
+            <p className="mb-1.5 text-[11.5px] font-medium" style={{ color: "#b03a32" }}>
+              전·후가 바뀌었을 수 있어요.
+            </p>
+          )}
+          <div className="flex items-center gap-2">
+            <PairShot key={`b-${pairBefore}`} url={pairBefore} label="전" onZoom={setZoom} />
+            <button
+              type="button"
+              onClick={swap}
+              className="flex shrink-0 flex-col items-center gap-0.5 rounded-full px-3 py-1.5 text-[11.5px] font-semibold"
+              style={swapHint ? { background: "#b03a32", color: "#fff" } : { background: "var(--paper)", border: "1px solid var(--line)", color: "var(--ink)" }}
+            >
+              <span aria-hidden className="text-[15px] leading-none">
+                ⇄
+              </span>
+              전·후 바꾸기
+            </button>
+            <PairShot key={`a-${pairAfter}`} url={pairAfter} label="후" onZoom={setZoom} />
+          </div>
         </div>
       )}
 
@@ -258,8 +305,10 @@ export function GroupCard({
           <Thumb
             key={photo.index}
             photo={photo}
-            onOpen={() => (movingFromHere ? onMovePick(photo.index) : setZoom(photo.url))}
+            onOpen={() => (movingFromHere ? onMovePick(photo.index) : movingToHere ? onMoveHere() : setZoom(photo.url))}
             picked={movingFromHere ? moving!.picked.includes(photo.index) : undefined}
+            slot={pick?.before === photo.index ? "전" : pick?.after === photo.index ? "후" : undefined}
+            nudge={movingFromHere && moving!.picked.length === 0}
           />
         ))}
       </div>
@@ -275,6 +324,98 @@ export function GroupCard({
         >
           <img src={zoom} alt="" className="max-h-full max-w-full rounded-lg object-contain" />
         </button>
+      )}
+
+      {/* 전·후를 바꾼 직후. 두 장이 서로 자리를 건너가는 것을 보여 주고 저절로 닫힌다. */}
+      {swapped && (
+        <button
+          type="button"
+          onClick={() => setSwapped(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-6"
+          style={{ background: "rgba(20, 16, 12, 0.45)" }}
+          aria-label="닫기"
+        >
+          <span className="swap-pop flex flex-col items-center gap-3 rounded-2xl px-5 py-4 shadow-xl" style={{ background: "var(--paper)", color: "var(--ink)" }}>
+            <span className="flex items-center gap-3">
+              <SwapShot url={swapped.before} label="전" from="right" />
+              <span aria-hidden className="text-[18px]">
+                ⇄
+              </span>
+              <SwapShot url={swapped.after} label="후" from="left" />
+            </span>
+            <span className="text-[14px] font-semibold">{order}번 자리 전·후를 바꿨어요</span>
+            <span className="text-[11.5px] text-[var(--muted)]">결과 보고서에도 이대로 실립니다</span>
+          </span>
+        </button>
+      )}
+
+      {/* 연번 · 카드 빈 곳을 누르면 뜨는 판. 무엇을 할 수 있는지 글로 묻는다. */}
+      {sheet && (
+        <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" onClick={(event) => {
+            event.stopPropagation();
+            closeSheet();
+          }}
+          style={{ background: "rgba(20, 16, 12, 0.4)" }}>
+          <div
+            role="dialog"
+            aria-label={`${order}번 자리`}
+            onClick={(event) => event.stopPropagation()}
+            className="sheet-in w-full max-w-md rounded-t-2xl p-4 sm:rounded-2xl"
+            style={{ background: "var(--paper)", color: "var(--ink)", paddingBottom: "calc(16px + env(safe-area-inset-bottom))" }}
+          >
+            <p className="text-[15px] font-semibold">
+              {order}번 자리 · 사진 {group.photos.length}장
+            </p>
+            <p className="mt-0.5 text-[12px] text-[var(--muted)]">사진을 옮길까요, 이 자리를 지울까요?</p>
+            <div className="mt-3 flex flex-col gap-2">
+              <SheetButton
+                main
+                title="사진 옮기기"
+                hint="이 자리 사진 몇 장을 다른 연번이나 새 자리로 보냅니다"
+                onClick={() => {
+                  closeSheet();
+                  onMoveStart();
+                }}
+              />
+              {!isFirst && (
+                <SheetButton
+                  title="위와 합치기"
+                  hint={`${order - 1}번 자리와 한 자리로 합칩니다`}
+                  onClick={() => {
+                    closeSheet();
+                    onMergeUp();
+                  }}
+                />
+              )}
+              {pairBefore && pairAfter && (
+                <SheetButton
+                  title="전·후 바꾸기"
+                  hint="일지의 전 칸 · 후 칸 사진을 맞바꿉니다"
+                  onClick={() => {
+                    closeSheet();
+                    swap();
+                  }}
+                />
+              )}
+              <SheetButton
+                danger={arming}
+                title={arming ? "한 번 더 누르면 지웁니다" : "이 자리 지우기"}
+                hint="사진은 남지만 일지에는 안 실립니다. 연번은 하나씩 당겨집니다"
+                onClick={() => {
+                  if (!arming) {
+                    setArming(true);
+                    return;
+                  }
+                  closeSheet();
+                  onRemove();
+                }}
+              />
+              <button type="button" onClick={closeSheet} className="mt-1 rounded-xl py-2.5 text-[13px] text-[var(--muted)]">
+                닫기
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       <div className="mt-3 space-y-2">
@@ -334,6 +475,50 @@ export function GroupCard({
         </div>
       </details>
     </article>
+  );
+}
+
+/** 전 칸 · 후 칸 한 장. 바뀌면 key 가 바뀌어 새로 들어오는 움직임이 한 번 돈다. */
+function PairShot({ url, label, onZoom }: { url: string; label: "전" | "후"; onZoom: (url: string) => void }) {
+  return (
+    <button type="button" onClick={() => onZoom(url)} className="pair-in relative min-w-0 flex-1" aria-label={`${label} 사진 크게 보기`}>
+      <img src={url} alt="" className="aspect-[4/3] w-full rounded-md object-cover" />
+      <span className="absolute left-1 top-1 rounded px-1.5 text-[11px] font-semibold leading-5" style={{ background: "var(--ink)", color: "var(--paper)" }}>
+        {label}
+      </span>
+    </button>
+  );
+}
+
+/** 바꾼 직후 팝업의 한 장. 반대편에서 건너온다. */
+function SwapShot({ url, label, from }: { url: string; label: "전" | "후"; from: "left" | "right" }) {
+  return (
+    <span className={`relative block ${from === "right" ? "swap-from-right" : "swap-from-left"}`}>
+      <img src={url} alt="" className="h-24 w-24 rounded-lg object-cover" />
+      <span className="absolute left-1 top-1 rounded px-1.5 text-[11px] font-semibold leading-5" style={{ background: "var(--ink)", color: "var(--paper)" }}>
+        {label}
+      </span>
+    </span>
+  );
+}
+
+function SheetButton({ title, hint, onClick, main = false, danger = false }: { title: string; hint: string; onClick: () => void; main?: boolean; danger?: boolean }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="rounded-xl px-4 py-3 text-left"
+      style={
+        main || danger
+          ? { background: danger ? "#b03a32" : "var(--ink)", color: "var(--paper)" }
+          : { background: "var(--wash)", border: "1px solid var(--line)", color: "var(--ink)" }
+      }
+    >
+      <span className="block text-[14px] font-semibold">{title}</span>
+      <span className="mt-0.5 block text-[11.5px]" style={{ opacity: 0.75 }}>
+        {hint}
+      </span>
+    </button>
   );
 }
 

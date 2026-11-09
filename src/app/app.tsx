@@ -977,7 +977,10 @@ export default function PatrolApp({
    * 「위와 합치기」는 이웃끼리만 된다. 시각이 잘못 읽혀 멀리 떨어진 장은 이 길로 제자리에 넣는다.
    */
   const [moving, setMoving] = useState<{ from: string; picked: number[] } | null>(null);
-  const startMove = (id: string) => setMoving({ from: id, picked: [] });
+  const startMove = (id: string) => {
+    setMoving({ from: id, picked: [] });
+    setTimeout(() => document.getElementById(`spot-${id}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+  };
   const togglePick = (index: number) =>
     setMoving((m) => (m ? { ...m, picked: m.picked.includes(index) ? m.picked.filter((i) => i !== index) : [...m.picked, index] } : m));
   const moveTo = (targetId: string | null) => {
@@ -985,6 +988,16 @@ export default function PatrolApp({
     const { from, picked } = moving;
     setMoving(null);
     setEdits((n) => n + 1);
+    // 원래 자리가 비면 목록에서 빠지니 그 뒤 연번이 하나 당겨진다.
+    const fromAt = groups.findIndex((g) => g.id === from);
+    const emptied = groups[fromAt]?.photos.every((i) => picked.includes(i)) ?? false;
+    const toAt = targetId === null ? -1 : groups.findIndex((g) => g.id === targetId);
+    const shift = (at: number) => (emptied && at > fromAt ? at - 1 : at);
+    setToast(
+      targetId === null
+        ? `사진 ${picked.length}장을 ${shift(fromAt + 1) + 1}번 새 자리로 뗐어요.`
+        : `사진 ${picked.length}장을 ${fromAt + 1}번에서 ${shift(toAt) + 1}번으로 옮겼어요.`,
+    );
     setGroups((current) => {
       const at = current.findIndex((g) => g.id === from);
       if (at < 0) return current;
@@ -1466,28 +1479,20 @@ export default function PatrolApp({
             </section>
           )}
 
-          {/* 옮기는 동안 바닥에 붙는 띠. 무엇을 골랐고 다음에 무엇을 누르는지. */}
+          {/* 옮기는 동안 바닥에 뜨는 안내. 「결과 보고서 받기」 안내와 같은 결로, 지금 누를 곳 하나만 말한다. 나가기도 이 안에. */}
           {moving && stage === "field" && (
-            <div
-              className="fixed inset-x-0 bottom-0 z-40 flex flex-wrap items-center gap-2 px-4 py-3 text-[12px]"
-              style={{ background: "var(--paper)", borderTop: "1px solid var(--line)" }}
-            >
-              <span className="flex-1">
-                옮기기 · 사진 <b>{moving.picked.length}장</b> 선택. 원본 자리의 사진을 눌러 고르고, 옮겨 넣을 자리의 <b>「N번 여기로」</b>를 누르세요.
-              </span>
-              <button
-                type="button"
-                onClick={() => moveTo(null)}
-                disabled={moving.picked.length === 0}
-                className="rounded-md px-3 py-1.5"
-                style={{ border: "1px solid var(--line)", opacity: moving.picked.length === 0 ? 0.5 : 1 }}
-              >
-                새 자리로
-              </button>
-              <button type="button" onClick={() => setMoving(null)} className="rounded-md px-3 py-1.5" style={{ border: "1px solid var(--line)" }}>
-                취소
-              </button>
-            </div>
+            <MoveCoach
+              from={groups.findIndex((g) => g.id === moving.from) + 1}
+              picked={moving.picked.length}
+              onGo={() => {
+                const at = groups.findIndex((g) => g.id === moving.from);
+                // 아직 안 골랐으면 고를 자리로, 골랐으면 옮겨 넣을 이웃 자리로 화면을 옮긴다.
+                const target = moving.picked.length === 0 ? groups[at] : (groups[at + 1] ?? groups[at - 1]);
+                if (target) document.getElementById(`spot-${target.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+              }}
+              onNew={() => moveTo(null)}
+              onCancel={() => setMoving(null)}
+            />
           )}
 
           {stage === "report" && (
@@ -2063,6 +2068,49 @@ function Coach({ step, onGo }: { step: "down" | "up" | "tap"; onGo: () => void }
   );
 }
 
+/**
+ * 사진 옮기기 안내. 두 걸음이다.
+ *   고르기  N번에서 옮길 사진을 누르세요
+ *   보내기  옮길 자리의 「N번 여기로」를 누르세요(그 카드 아무 데나 눌러도 된다) · 새 자리로
+ * 그만두기는 늘 이 안에 있다.
+ */
+function MoveCoach({ from, picked, onGo, onNew, onCancel }: { from: number; picked: number; onGo: () => void; onNew: () => void; onCancel: () => void }) {
+  const choosing = picked === 0;
+  return (
+    <div
+      className="move-coach fixed inset-x-3 z-40 mx-auto max-w-md rounded-2xl p-3 shadow-xl"
+      style={{ bottom: "calc(12px + env(safe-area-inset-bottom))", background: "var(--ink)", color: "var(--paper)" }}
+    >
+      <button type="button" onClick={onGo} className="flex w-full items-center gap-2 text-left">
+        <span aria-hidden className="coach-arrow text-[16px]">
+          {choosing ? "↑" : "↓"}
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[11px] opacity-70">사진 옮기기 · {choosing ? "1/2 고르기" : `2/2 보내기 · ${picked}장 골랐어요`}</span>
+          <span className="block text-[14px] font-semibold">
+            {choosing ? `${from}번에서 옮길 사진을 누르세요` : "옮길 자리의 「N번 여기로」를 누르세요"}
+          </span>
+        </span>
+      </button>
+      <div className="mt-2.5 flex gap-2">
+        {!choosing && (
+          <button type="button" onClick={onNew} className="flex-1 rounded-xl py-2 text-[12.5px] font-semibold" style={{ background: "var(--paper)", color: "var(--ink)" }}>
+            새 자리로 떼기
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={onCancel}
+          className="flex-1 rounded-xl py-2 text-[12.5px] font-semibold"
+          style={{ border: "1px solid rgba(255, 255, 255, 0.45)", color: "var(--paper)" }}
+        >
+          옮기기 그만두기
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function AddMore({ onFiles, busy }: { onFiles: (files: File[]) => void; busy: boolean }) {
   return (
     <label
@@ -2122,6 +2170,10 @@ function Footer({ runs, threads }: { runs: number; threads: string }) {
           className="underline underline-offset-2"
         >
           MIT
+        </a>
+        {" · "}
+        <a href="/trash" className="underline underline-offset-2">
+          대형폐기물 신고서(주민용)
         </a>
         {" · "}
         {/* 이 도구의 이름. 스레드 글에서 온 사람이 다시 그 글로 돌아갈 수 있게 링크를 단다. 주소가 없으면 레포로. */}
