@@ -7,7 +7,7 @@
 
 - 접속 주소: https://patrol.ai.kr/report (구역 번호는 제출 메일 본문에 · 심사위원 구역은 하루 1,000장)
 - 대형폐기물 산정 화면: https://patrol.ai.kr/trash (구역 번호 없이 바로 · 하루 10장. 위 주소에 구역 번호로 들어와 있으면 그 구역 한도)
-- 출품 커밋: `b5ab4c2` (원 레포 `github.com/patrol-jev/patrol-jev` 의 main, MIT)
+- 출품 커밋: 이 저장소 main 의 마지막 커밋 (원 레포 github.com/patrol-jev/patrol-jev 의 main, MIT)
 
 ## 주요 기능
 
