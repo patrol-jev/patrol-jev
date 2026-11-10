@@ -180,6 +180,117 @@ export function unitsFromSize(row: FeeRow, size: BulkySize | undefined): number 
   return Math.max(1, Math.ceil(cm / unit));
 }
 
+/**
+ * 크기 구간으로 갈리는 줄(「긴 면 100cm 이상 ~ 150cm 미만」 「높이 1m 이상」 「32인치 이상 ~ 42인치 미만」).
+ * 재는 줄(per)은 크기로 칸 수가 바뀌고, 이 줄들은 크기로 **규격 줄**이 바뀐다. 사람이 크기를 고치면 둘 다 코드가 다시 고른다.
+ */
+export type BandSide = "long" | "h" | "w" | "dia" | "inch";
+
+export interface Band {
+  /** cm(인치 줄은 인치). `lo` 는 0, `hi` 는 Infinity 까지 열린다. */
+  lo: number;
+  hi: number;
+  loIn: boolean;
+  hiIn: boolean;
+  side: BandSide;
+  /** 구간 말고 남는 글(「전기」 「두께1CM」). 이것이 같은 줄끼리만 한 무리다. */
+  rest: string;
+}
+
+const BOUND = /(\d+(?:\.\d+)?)\s*(cm|㎝|CM|m|M|인치)\s*(미만|이상|이하|초과)/g;
+
+function sideIn(spec: string): BandSide | null {
+  if (/인치/.test(spec)) return "inch";
+  if (/높이/.test(spec)) return "h";
+  if (/폭/.test(spec)) return "w";
+  if (/지름/.test(spec)) return "dia";
+  if (/긴\s*면|긴\s*쪽/.test(spec)) return "long";
+  return null;
+}
+
+/** 이 줄의 크기 구간. 낱개 줄(base)이고 규격에 cm · m · 인치 경계가 적혀 있을 때만. */
+export function bandOf(row: FeeRow): Band | null {
+  if (row.kind !== "base") return null;
+  let lo = 0;
+  let hi = Infinity;
+  let loIn = true;
+  let hiIn = false;
+  let found = 0;
+  for (const m of row.spec.matchAll(BOUND)) {
+    const value = Number(m[1]) * (/^m$/i.test(m[2]) ? 100 : 1);
+    if (m[3] === "이상" || m[3] === "초과") {
+      lo = value;
+      loIn = m[3] === "이상";
+    } else {
+      hi = value;
+      hiIn = m[3] === "이하";
+    }
+    found += 1;
+  }
+  if (found === 0 || lo > hi) return null;
+  const rest = row.spec.replace(BOUND, "").replace(/긴\s*면이?|긴\s*쪽|기준|높이|폭|지름|[~()（）\s]/g, "");
+  return { lo, hi, loIn, hiIn, side: sideIn(row.spec) ?? "long", rest };
+}
+
+/** 같은 품목에서 크기 구간만 다른 줄들(자기 포함). 둘이 안 되면 빈 목록(크기로 갈리는 품목이 아니다). */
+export function bandGroup(row: FeeRow): Array<{ row: FeeRow; band: Band }> {
+  const mine = bandOf(row);
+  if (!mine) return [];
+  const group = siblings(row).flatMap((other) => {
+    const band = bandOf(other);
+    return band && band.rest === mine.rest ? [{ row: other, band }] : [];
+  });
+  if (group.length < 2) return [];
+  // 「높이 50cm 미만 · 100cm 미만 · 100cm 이상」 처럼 한 줄에만 변 이름이 적힌 무리는 그 변을 같이 쓴다.
+  const side = group.map((one) => sideIn(one.row.spec)).find((s) => s !== null) ?? "long";
+  return group.map((one) => ({ row: one.row, band: { ...one.band, side } }));
+}
+
+/** 구간이 보는 변의 길이(cm, 인치 줄은 대각선 인치). 그 변을 모르면 null. */
+export function bandMeasure(side: BandSide, size: BulkySize | undefined): number | null {
+  if (!size) return null;
+  const pos = (v: number | null) => (typeof v === "number" && v > 0 ? v : null);
+  const w = pos(size.w);
+  const h = pos(size.h);
+  const d = pos(size.d);
+  if (side === "h") return h;
+  if (side === "w") return w;
+  if (side === "dia") return w === null && d === null ? null : Math.max(w ?? 0, d ?? 0);
+  if (side === "inch") return w !== null && h !== null ? Math.round(Math.sqrt(w * w + h * h) / 2.54) : null;
+  const sides = [w, h, d].filter((v): v is number => v !== null);
+  return sides.length > 0 ? Math.max(...sides) : null;
+}
+
+export const BAND_SIDE_KO: Record<BandSide, string> = { long: "긴 면", h: "높이", w: "폭", dia: "지름", inch: "화면" };
+
+/**
+ * 이 크기에 맞는 규격 줄. 크기로 갈리는 품목이 아니거나 그 변을 모르면 null(줄을 안 바꾼다).
+ * 경계가 겹치면(「50cm 이상」 과 「50cm 이하」) 큰 쪽 줄. 표의 가장 큰 구간을 넘으면 가장 큰 줄, 가장 작은 구간 아래면 가장 작은 줄.
+ * `over` 는 가장 큰 구간을 넘었다는 표시다(덧붙이는 줄은 사람이 더한다).
+ */
+export function rowForSize(row: FeeRow, size: BulkySize | undefined): { row: FeeRow; value: number; side: BandSide; over: boolean } | null {
+  const group = bandGroup(row);
+  if (group.length === 0) return null;
+  const side = group[0].band.side;
+  const value = bandMeasure(side, size);
+  if (value === null) return null;
+  const inside = group.filter(({ band }) => (value > band.lo || (band.loIn && value === band.lo)) && (value < band.hi || (band.hiIn && value === band.hi)));
+  if (inside.length > 0) {
+    const best = inside.reduce((a, b) => (b.band.lo > a.band.lo || (b.band.lo === a.band.lo && b.band.hi < a.band.hi) ? b : a));
+    return { row: best.row, value, side, over: false };
+  }
+  const top = group.reduce((a, b) => (b.band.hi > a.band.hi || (b.band.hi === a.band.hi && b.band.lo > a.band.lo) ? b : a));
+  if (value >= top.band.hi) return { row: top.row, value, side, over: true };
+  const bottom = group.reduce((a, b) => (b.band.lo < a.band.lo || (b.band.lo === a.band.lo && b.band.hi < a.band.hi) ? b : a));
+  if (value <= bottom.band.lo) return { row: bottom.row, value, side, over: false };
+  return null;
+}
+
+/** 크기가 수수료를 바꾸는 줄인가(재는 줄이거나 크기 구간 줄). 아니면 크기 칸은 보기만 한다. */
+export function sizeMatters(row: FeeRow): boolean {
+  return unitCm(row) !== null || unitKg(row) !== null || bandGroup(row).length > 0;
+}
+
 export function lineFee(line: BulkyLine): number | null {
   const row = rowById(line.rowId);
   if (!row || line.qty === null) return null;

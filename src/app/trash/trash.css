@@ -959,6 +959,11 @@
   font-size: 11px;
   color: var(--tr-muted);
 }
+.tr-size-flat {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--tr-muted);
+}
 
 /* 창구: 사진과 줄을 나란히 */
 .tr-desk-pair {

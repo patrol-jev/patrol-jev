@@ -6,7 +6,7 @@
  *   npm run check:trash      (노드 22 이상)
  */
 
-import { FEE_META, FEE_ROWS, PICKABLE_IDS, formSpec, lineFee, rowById, searchRows, siblings, totalOf, unitCm, unitKg, unitsFromSize, vocabText, weightOf } from "../src/core/bulky/fees.ts";
+import { FEE_META, FEE_ROWS, PICKABLE_IDS, bandGroup, rowForSize, sizeMatters, formSpec, lineFee, rowById, searchRows, siblings, totalOf, unitCm, unitKg, unitsFromSize, vocabText, weightOf } from "../src/core/bulky/fees.ts";
 import { BULKY_SHAPE } from "../src/core/bulky/judgment.ts";
 import { boxFrom, linesFrom } from "../src/core/bulky/read.ts";
 import { TABLE_WIDTH, buildBulkyFormHwpx, formName, payText } from "../src/core/hwpx/bulky-form.ts";
@@ -36,6 +36,30 @@ check("매트리스 형제에 침대틀이 안 섞인다", siblings(mattress).ev
 check("「캐리어」 로 가방류를 찾는다", searchRows("캐리어").some((r) => r.name.startsWith("가방류")));
 const shelf = FEE_ROWS.find((r) => r.name === "책장(책꽂이)");
 check("책장은 재는 줄(per)", shelf?.kind === "per");
+
+// ── ①-1 크기 구간 줄: 크기를 고치면 규격 줄과 금액이 따라간다
+const drawer = FEE_ROWS.find((r) => r.name === "서랍장" && r.kind === "base");
+const at = (row, w, h = 20, d = 10) => rowForSize(row, { w, h, d, by: "직접 잼" });
+check("서랍장은 크기 구간 넷", bandGroup(drawer).length === 4);
+check("서랍장 긴 면 30cm → 1,500원", at(drawer, 30)?.row.fee === 1500);
+check("서랍장 긴 면 50cm → 3,000원(경계는 큰 쪽)", at(drawer, 50)?.row.fee === 3000);
+check("서랍장 긴 면 120cm → 4,500원", at(drawer, 120)?.row.fee === 4500);
+check("서랍장 긴 면이 높이여도 긴 변으로 본다", at(drawer, 40, 160)?.row.fee === 6000);
+check("서랍장 200cm 넘음 → 가장 큰 구간 + 넘음 표시", at(drawer, 230)?.row.fee === 6000 && at(drawer, 230)?.over === true);
+check("크기를 모르면 줄을 안 바꾼다", rowForSize(drawer, undefined) === null && rowForSize(drawer, { w: null, h: null, d: null, by: "" }) === null);
+const tv = FEE_ROWS.find((r) => r.name.startsWith("텔레비전(TV)") && r.kind === "base");
+check("텔레비전은 대각선 인치로 고른다(122×69cm → 55인치 → 6,000원)", at(tv, 122, 69)?.row.fee === 6000, String(at(tv, 122, 69)?.value));
+const wardrobe = FEE_ROWS.find((r) => r.name === "장롱");
+check("장롱은 폭으로(100cm → 10,000원 · 높이는 안 봄)", at(wardrobe, 100, 220)?.row.fee === 10000);
+const pot = FEE_ROWS.find((r) => r.name.startsWith("항아리"));
+check("항아리는 높이로(25cm → 1,000원 · 60cm → 5,000원)", at(pot, 40, 25)?.row.fee === 1000 && at(pot, 40, 60)?.row.fee === 5000);
+check("소파는 크기로 안 갈린다(크기 칸을 보기만)", !sizeMatters(sofa2) && rowForSize(sofa2, { w: 180, h: 80, d: 90, by: "" }) === null);
+check("책장(재는 줄) · 서랍장(구간 줄)은 크기가 수수료를 바꾼다", sizeMatters(FEE_ROWS.find((r) => r.name === "책장(책꽂이)")) && sizeMatters(drawer));
+check("구간 무리는 서로를 가리킨다(어느 줄에서 시작해도 같은 답)", FEE_ROWS.every((r) => bandGroup(r).every((one) => rowForSize(one.row, { w: 77, h: 77, d: 77, by: "" })?.row.id === rowForSize(r, { w: 77, h: 77, d: 77, by: "" })?.row.id)));
+{
+  const read = linesFrom(JSON.stringify({ caption_ko: "서랍장", items: [{ name_ko: "서랍장", row: drawer.id, spec_visible: false, count: 1, box: [100, 100, 500, 500], width_cm: 120, height_cm: 80, depth_cm: 45, size_basis: "방문", weight_kg: 20, why_ko: "서랍 4단", confidence: 70 }] }), 0).lines[0];
+  check("모델이 다른 구간을 골라도 크기 어림에 맞는 줄로 간다", rowById(read.rowId)?.fee === 4500, rowById(read.rowId)?.spec);
+}
 
 // ── ② 모델 답 → 줄
 const answer = JSON.stringify({

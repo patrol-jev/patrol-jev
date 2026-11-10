@@ -2,7 +2,7 @@ import type { PatrolConfig } from "../config";
 import { koreanOnly, type PhotoInput } from "../describe";
 import { glance, type EyeKeys } from "../eyes";
 import { mapWithConcurrency } from "../jev";
-import { rowById, unitsFromSize, type BulkyLine, type BulkySize } from "./fees";
+import { rowById, rowForSize, unitsFromSize, type BulkyLine, type BulkySize } from "./fees";
 import { BULKY_SHAPE, bulkyVisionSystem } from "./judgment";
 
 /**
@@ -11,6 +11,8 @@ import { BULKY_SHAPE, bulkyVisionSystem } from "./judgment";
  * 모델이 고른 줄 번호가 표에 없으면 버리고 「못 고름」 으로 둔다. 금액은 여기서도 셈하지 않는다(줄 번호만 넘긴다).
  * 재는 줄(per)은 크기 · 무게 어림으로 칸 수를 코드가 셈하고(`unitsFromSize`), 어림이 없거나 셈할 단위가 아니면(평 · 쪽) 비운다.
  * 어느 쪽이든 그 줄은 `sure: false` 로 사람에게 간다.
+ * 크기 구간으로 갈리는 줄(서랍장 · 화분 · 텔레비전 등)은 모델이 고른 구간 대신 **크기 어림에 맞는 구간**을 코드가 고른다(`rowForSize`).
+ * 화면에 적힌 크기와 규격 · 금액이 어긋나지 않게 하려는 것이다.
  */
 
 export interface BulkyRead {
@@ -44,10 +46,11 @@ export function linesFrom(text: string, photo: number): { captionKo: string; lin
   }
   const raw = Array.isArray(value.items) ? (value.items as Record<string, unknown>[]) : [];
   const lines = raw.slice(0, MAX_ITEMS).map((one, n): BulkyLine => {
-    const row = rowById(typeof one.row === "string" ? one.row : null);
+    const picked = rowById(typeof one.row === "string" ? one.row : null);
     const count = typeof one.count === "number" && Number.isInteger(one.count) && one.count > 0 ? one.count : 1;
     const seenName = koreanOnly(typeof one.name_ko === "string" ? one.name_ko : "") || "알 수 없는 물건";
     const size = sizeFrom(one);
+    const row = picked ? (rowForSize(picked, size)?.row ?? picked) : null;
     const box = boxFrom(one.box);
     return {
       key: `p${photo}-${n}`,

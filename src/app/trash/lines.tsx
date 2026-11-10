@@ -2,8 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
+  BAND_SIDE_KO,
   lineFee,
   rowById,
+  rowForSize,
+  sizeMatters,
   searchRows,
   siblings,
   totalOf,
@@ -93,6 +96,18 @@ export function Lines({
 /** 고른 줄을 바꿀 때의 수량. 재는 줄이면 크기 어림으로 다시 셈한다. */
 function pickPatch(line: BulkyLine, row: FeeRow): LinePatch {
   return { rowId: row.id, sure: row.kind !== "per", qty: row.kind === "per" ? unitsFromSize(row, line.size) : (line.qty ?? 1) };
+}
+
+/** 다른 품목으로 바꿀 때. 크기 구간으로 갈리는 품목이면 지금 크기에 맞는 구간 줄로 간다. 사람이 잰 크기가 아니면 규격 확인을 남긴다. */
+function swapPatch(line: BulkyLine, row: FeeRow): LinePatch {
+  const fit = rowForSize(row, line.size);
+  if (!fit) return pickPatch(line, row);
+  return { ...pickPatch(line, fit.row), sure: line.size?.by === "직접 잼" };
+}
+
+/** 찾기 칸의 첫 글자. 고른 줄이 있으면 그 품목 이름(괄호 · 덧말 앞까지), 없으면 사진에서 본 이름. */
+function finderSeed(line: BulkyLine, row: FeeRow | null): string {
+  return row ? row.name.replace(/\s*[(（,-].*$/, "").trim() : line.seen;
 }
 
 export function LineCard({
@@ -194,9 +209,9 @@ export function LineCard({
       {needs && <p className="tr-needs">{needs}</p>}
       {(!row || finding) && (
         <Finder
-          initial={line.seen}
+          initial={finderSeed(line, row)}
           onPick={(r) => {
-            onPatch(pickPatch(line, r));
+            onPatch(swapPatch(line, r));
             setFinding(false);
           }}
           onClose={row ? () => setFinding(false) : undefined}
@@ -217,7 +232,10 @@ function SizeRow({ line, row, onPatch }: { line: BulkyLine; row: FeeRow | null; 
   const base = (): BulkySize => ({ w: size?.w ?? null, h: size?.h ?? null, d: size?.d ?? null, by: size?.by ?? "", kg: size?.kg ?? null, kgSet: size?.kgSet });
   const apply = (next: BulkySize) => {
     const units = row ? unitsFromSize(row, next) : null;
-    onPatch(units !== null ? { size: next, qty: units, sure: true } : { size: next });
+    if (units !== null) return onPatch({ size: next, qty: units, sure: true });
+    // 크기 구간 줄: 잰 크기에 맞는 규격 줄로 옮긴다(금액이 따라 바뀐다).
+    const fit = row ? rowForSize(row, next) : null;
+    onPatch(fit ? { size: next, rowId: fit.row.id, sure: true } : { size: next });
   };
   const set = (key: "w" | "h" | "d", text: string) => {
     const n = Number(text.replace(/[^\d]/g, ""));
@@ -228,6 +246,17 @@ function SizeRow({ line, row, onPatch }: { line: BulkyLine; row: FeeRow | null; 
     apply({ ...base(), kg: n > 0 ? Math.round(n * 10) / 10 : null, kgSet: n > 0 });
   };
   const measured = size?.by === "직접 잼";
+  const fit = row ? rowForSize(row, size) : null;
+  // 크기가 수수료를 안 바꾸는 품목: 고칠 칸 없이 어림만 한 줄로 보인다.
+  if (row && !sizeMatters(row)) {
+    const sides = size ? [size.w, size.d, size.h].map((n) => (n === null ? "?" : String(n))) : [];
+    const known = sides.some((n) => n !== "?");
+    return (
+      <p className="tr-size-flat">
+        {known ? `크기 ${measured ? "" : "≈ "}${sides.join("×")}cm · ` : ""}이 품목은 크기로 수수료가 바뀌지 않아요
+      </p>
+    );
+  }
   const kgRow = row ? unitKg(row) : null;
   const weight = weightOf(row, size);
   const density = row ? densityOf(row) : null;
@@ -276,7 +305,15 @@ function SizeRow({ line, row, onPatch }: { line: BulkyLine; row: FeeRow | null; 
           <small>{weightNote}</small>
         </div>
       )}
-      {row && unitCm(row) && <small className="tr-size-note">{unitCm(row)}cm 당 · 올림으로 칸을 셈해요</small>}
+      {row && unitCm(row) && <small className="tr-size-note">{unitCm(row)}cm 당 · 올림으로 칸을 셈해요 · 크기를 고치면 칸 수와 금액이 따라 바뀌어요</small>}
+      {fit && (
+        <small className="tr-size-note">
+          {BAND_SIDE_KO[fit.side]} {fit.value}
+          {fit.side === "inch" ? "인치" : "cm"}
+          {fit.row.id === row?.id ? " → 규격을 코드가 골랐어요 · 크기를 고치면 규격과 금액이 따라 바뀌어요" : " · 고른 규격과 달라요. 크기를 고치면 규격을 다시 골라요"}
+          {fit.over ? " · 표의 가장 큰 구간을 넘었어요. 넘는 만큼은 「품목 더하기」 로 추가 줄을 넣어 주세요" : ""}
+        </small>
+      )}
       {kgRow && <small className="tr-size-note">{kgRow}kg 당 · 올림으로 칸을 셈해요</small>}
     </div>
   );
