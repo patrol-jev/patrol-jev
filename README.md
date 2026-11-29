@@ -54,20 +54,22 @@ npm install && npm run build && npm run start
 
 `samples/` 에 바로 넣어 볼 사진이 있습니다(`samples/README.txt`).
 
-| 세트 | 내용 | 넣는 곳 |
+| 세트 | 사진 | 넣는 곳 |
 |---|---|---|
-| `A_한_회차/` | 순찰 1회차 사진 12장(자리 4곳 × 치우기 전 · 치운 뒤 · 주소판) | 첫 화면 주황 카메라 → 12장 전부 |
-| `B_대형폐기물/` | 대형폐기물 사진 2장 | 첫 화면 맨 아래 「대형폐기물 신고서(주민용)」 → 의자 단추 |
+| `A_한_회차/` | 12장 · 자리 4곳 × 전 · 후 · 주소판 | 첫 화면 주황 카메라 |
+| `B_대형폐기물/` | 2장 · 버릴 물건 | 첫 화면 맨 아래 「대형폐기물 신고서」 |
 
 실제 순찰 사진을 가공한 자료입니다. 주소판 자리에는 지어낸 도로명(모의로 · 견본로)의 판을 덮었고, 사람 얼굴 · 읽을 수 있는 차 번호판 · 실제 주소 · 위치 기록(GPS)은 없습니다.
 
 ## 모델 연결과 교체
 
-| 단계 | 기본 | 바꾸는 곳 |
-|---|---|---|
-| 사진 → 글 | Claude(`claude-opus-5-5`). 거절하면 OpenAI 호환 `/chat/completions`(`gpt-5.6-luna`) | `patrol.config.json` 의 `vision.first` · `vision.claude` · `vision.model` · `vision.baseUrl` (키 = `.env.local` 의 `ANTHROPIC_API_KEY` · `OPENAI_API_KEY`) |
-| 글 → 판정 | Jev | `.env.local` 의 `TYPESAFE_API_KEY`. 없으면 갈래가 전부 「모르겠음」이 되고 사람이 정합니다 |
-| 둘 다 없음 | 수동 | 홈 「수동 전환」. 모델 호출 0 |
+| 단계 | 기본 | 키 (`.env.local`) | 키가 없으면 |
+|---|---|---|---|
+| 사진 읽기 | Claude · OpenAI 호환 | `ANTHROPIC_API_KEY` · `OPENAI_API_KEY` | 수동(사람이 두 칸) |
+| 갈래 판정 | Jev | `TYPESAFE_API_KEY` | 전부 「모르겠음」 |
+
+- 사진 읽기는 Claude(`claude-opus-5-5`)가 먼저 보고, 거절하면 OpenAI 호환 `/chat/completions`(`gpt-5.6-luna`)가 봅니다. 순서와 모델은 `patrol.config.json` 의 `vision.first` · `vision.claude` · `vision.model` · `vision.baseUrl` 에서 바꿉니다.
+- 키가 있어도 홈 「수동 전환」을 누르면 모델을 한 번도 부르지 않습니다.
 
 사내 게이트웨이나 OpenAI 호환 서버(예: 공통기반 지원 모델)를 쓰려면 `vision.baseUrl` 과 `vision.model` 두 줄만 바꿉니다. 보고서 문장은 코드가 쓰므로 모델을 바꿔도 문장 틀은 그대로입니다.
 
