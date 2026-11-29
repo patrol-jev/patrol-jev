@@ -3,14 +3,15 @@
 **공무원이 쓰던 문서를, 쓰던 모양 그대로.**
 모델은 읽기만 합니다. 판단 · 숫자 · 문장은 규칙과 코드가 맡고, 승인은 사람이 합니다. 주소 · 숫자 · 조문을 지어내지 않습니다.
 
-| | 하는 일 | 화면 | 코드 · 붙이기 |
-|---|---|---|---|
-| **순찰 결과보고서** | 현장 사진을 넣으면 부서가 쓰던 결과보고서 양식(.hwpx) 그대로 그 달 보고서가 나옵니다 | [patrol.ai.kr/report](https://patrol.ai.kr/report) | 이 저장소 |
-| **대형폐기물 신고서** | 버릴 물건 사진 한 장 → 수수료 표의 줄 · 금액 · 신고서 .hwpx | [patrol.ai.kr/trash](https://patrol.ai.kr/trash) | 이 저장소 |
-| **양식 맞춤** | 글을 지어내지 않고 **틀을 잡아 줍니다.** 지난 문서는 바뀌는 줄만 갈아 끼우고, 개조식 보고서는 줄마다 한 줄에 드는지 잽니다 | [patrol.ai.kr/yangsik](https://patrol.ai.kr/yangsik) | MCP · [yangsik-mcp](https://github.com/patrol-jev/yangsik-mcp) |
-| **법령 맞춤** | 문서를 넣으면 그 문서가 댄 법령 · 조례 인용을 **코드가** 법제처의 지금 원문과 견줍니다. 실무 문서의 근거 확인 하나로 좁혔습니다 | [patrol.ai.kr/yangsik/law](https://patrol.ai.kr/yangsik/law) | MCP · [yangsik-law-mcp](https://github.com/patrol-jev/yangsik-law-mcp) |
+| | 하는 일 | 화면 · 코드 |
+|---|---|---|
+| **순찰 보고서** | 현장 사진 → 쓰던 결과보고서 양식(.hwpx) 그대로 | [/report](https://patrol.ai.kr/report) · 이 저장소 |
+| **대형폐기물** | 물건 사진 한 장 → 수수료 · 신고서 .hwpx | [/trash](https://patrol.ai.kr/trash) · 이 저장소 |
+| **양식 맞춤** | 글은 안 지어내고 틀을 잡음 · 줄마다 폭을 잼 | [/yangsik](https://patrol.ai.kr/yangsik) · [MCP](https://github.com/patrol-jev/yangsik-mcp) |
+| **법령 맞춤** | 문서의 법령 인용을 코드가 법제처 원문과 견줌 | [/yangsik/law](https://patrol.ai.kr/yangsik/law) · [MCP](https://github.com/patrol-jev/yangsik-law-mcp) |
 
-양식 맞춤 · 법령 맞춤은 Claude · ChatGPT · Cursor 같은 AI 에 원격 MCP 서버로 붙습니다(로그인 없음).
+양식 맞춤은 지난 문서의 바뀌는 줄만 갈아 끼우고, 법령 맞춤은 실무 문서의 근거 확인 하나로 좁혔습니다.
+둘 다 Claude · ChatGPT · Cursor 같은 AI 에 원격 MCP 서버로 붙습니다(로그인 없음).
 사이트는 하루 한도가 있습니다. 순찰 결과보고서는 구역 번호가 있어야 들어가니, 제한 없이 쓰려면 이 저장소를 받아서 돌리세요(아래 「실행 방법」).
 
 ---
