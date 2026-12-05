@@ -9,9 +9,11 @@
 | **대형폐기물** | 물건 사진 한 장 | 수수료 산정 · 신고서 .hwpx | [/trash](https://patrol.ai.kr/trash) · 이 저장소 |
 | **양식 맞춤** | 지난 문서 · 새 내용 | 틀은 두고 바뀐 줄만 갈아 끼운 .hwpx | [/yangsik](https://patrol.ai.kr/yangsik) · [MCP](https://github.com/patrol-jev/yangsik-mcp) |
 | **법령 맞춤** | 보고서 · 공문 | 조문마다 원문 대조 · 수정 표시 .hwpx | [/yangsik/law](https://patrol.ai.kr/yangsik/law) · [MCP](https://github.com/patrol-jev/yangsik-law-mcp) |
+| **암호 맞춤** | 제안요청서 · 설계서 · 서버 설정 | 암호마다 지금 · 2031 · 2036 · 2041 정책과 근거 표 | [/yangsik/crypto](https://patrol.ai.kr/yangsik/crypto) · [MCP](https://github.com/patrol-jev/yangsik-crypto-mcp) |
 
 양식 맞춤은 글을 지어내지 않고 틀을 잡아 줍니다. 법령 맞춤은 인용을 코드가 법제처의 지금 원문과 견주고, 실무 문서의 근거 확인 하나로 좁혔습니다.
-둘 다 Claude · ChatGPT · Cursor 같은 AI 에 원격 MCP 서버로 붙습니다(로그인 없음).
+암호 맞춤은 글에 적힌 암호 알고리즘과 키 길이를 코드가 「국가·공공기관 암호 안전성 기준」(초안)의 표와 견줍니다. 보안성검토를 대신하지 않습니다.
+셋 다 Claude · ChatGPT · Cursor 같은 AI 에 원격 MCP 서버로 붙습니다(로그인 없음).
 사이트는 하루 한도가 있습니다. 순찰 결과보고서는 구역 번호가 있어야 들어가니, 제한 없이 쓰려면 이 저장소를 받아서 돌리세요(아래 「실행 방법」).
 
 ---
