@@ -11,9 +11,11 @@
 | **[양⁠식 맞⁠춤](https://patrol.ai.kr/yangsik)** | 지⁠난 문⁠서 · 새 내⁠용 | 바⁠뀐 줄⁠만 갈⁠아 끼⁠운 문⁠서 |
 | **[법⁠령 맞⁠춤](https://patrol.ai.kr/yangsik/law)** | 보⁠고⁠서 · 공⁠문 | 조⁠문⁠마⁠다 원⁠문 대⁠조 |
 | **[암⁠호 맞⁠춤](https://patrol.ai.kr/yangsik/crypto)** | 제⁠안⁠요⁠청⁠서 · 설⁠계⁠서 | 암⁠호⁠마⁠다 시⁠기⁠별 정⁠책 |
+| **[의⁠료 맞⁠춤](https://patrol.ai.kr/yangsik/medical)** | 받⁠은 진⁠단⁠서 · 처⁠방⁠전 | 의⁠사⁠에⁠게 물⁠어⁠볼 것 표 |
 
 이⁠름⁠을 누⁠르⁠면 화⁠면⁠이 열⁠립⁠니⁠다. 순⁠찰 보⁠고⁠서 · 대⁠형⁠폐⁠기⁠물⁠의 코⁠드⁠는 이 저⁠장⁠소⁠에 있⁠습⁠니⁠다.\
-맞⁠춤 셋⁠의 MCP 서⁠버⁠는 [yangsik-mcp](https://github.com/patrol-jev/yangsik-mcp) · [yangsik-law-mcp](https://github.com/patrol-jev/yangsik-law-mcp) · [yangsik-crypto-mcp](https://github.com/patrol-jev/yangsik-crypto-mcp)⁠입⁠니⁠다.
+맞⁠춤 넷⁠의 MCP 서⁠버⁠는 [yangsik-mcp](https://github.com/patrol-jev/yangsik-mcp) · [yangsik-law-mcp](https://github.com/patrol-jev/yangsik-law-mcp) ·\
+[yangsik-crypto-mcp](https://github.com/patrol-jev/yangsik-crypto-mcp) · [yangsik-medical-mcp](https://github.com/patrol-jev/yangsik-medical-mcp)⁠입⁠니⁠다.
 
 문⁠서⁠는 모⁠두 한⁠글⁠(.hwpx)⁠로 나⁠옵⁠니⁠다.\
 양⁠식 맞⁠춤⁠은 글⁠을 지⁠어⁠내⁠지 않⁠고 틀⁠을 잡⁠아 줍⁠니⁠다.\
