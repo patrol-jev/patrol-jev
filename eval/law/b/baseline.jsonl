@@ -1,0 +1,222 @@
+{"doc":"d070","cite":12,"raw":"제2조","law":"행정기본법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":1}
+{"doc":"d063","cite":6,"raw":"제28조","law":"모자보건법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":2}
+{"doc":"d070","cite":13,"raw":"제48조제4항","law":"식품위생법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":4}
+{"doc":"d067","cite":12,"raw":"제21조","law":"공공기관의 정보공개에 관한 법률","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":5}
+{"doc":"d070","cite":4,"raw":"제48조제12항","law":"식품위생법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":12}
+{"doc":"d065","cite":3,"raw":"제21조제3항","law":"의료법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"changed","asked":"2026-12-20","n":13}
+{"doc":"d068","cite":4,"raw":"제28조제3항","law":"폐기물관리법 시행규칙","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":14}
+{"doc":"d066","cite":1,"raw":"제31조","law":"개인정보 보호법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":29}
+{"doc":"d069","cite":4,"raw":"제3조의2제2호","law":"공유재산 및 물품 관리법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":32}
+{"doc":"d064","cite":5,"raw":"제16조제2항","law":"의료법 시행령","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":35}
+{"doc":"d063","cite":13,"raw":"제4조제1항","law":"의약품 등의 안전에 관한 규칙","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":37}
+{"doc":"d062","cite":4,"raw":"제45조의3","law":"의료법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":42}
+{"doc":"d065","cite":5,"raw":"제21조","law":"의료법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"changed","asked":"2026-12-20","n":45}
+{"doc":"d061","cite":6,"raw":"제27조의2","law":"의료법 시행규칙","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":47}
+{"doc":"d068","cite":7,"raw":"제25조제4항","law":"폐기물관리법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":48}
+{"doc":"d067","cite":17,"raw":"제1조","law":"행정절차법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":62}
+{"doc":"d063","cite":3,"raw":"제14조제1항","law":"모자보건법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":73}
+{"doc":"d064","cite":7,"raw":"제34조","law":"민법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":76}
+{"doc":"d067","cite":7,"raw":"제1조","law":"공공기관의 정보공개에 관한 법률","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":78}
+{"doc":"d070","cite":1,"raw":"제63조제1항","law":"식품위생법 시행규칙","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":85}
+{"doc":"d064","cite":1,"raw":"제16조제1항","law":"의료법 시행령","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":87}
+{"doc":"d061","cite":7,"raw":"제26조의2제10항","law":"의료법 시행규칙","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":91}
+{"doc":"d067","cite":8,"raw":"제4조제1항","law":"공공기관의 정보공개에 관한 법률","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":106}
+{"doc":"d061","cite":3,"raw":"제33조제4항","law":"의료법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":107}
+{"doc":"d063","cite":2,"raw":"제42조제1항","law":"약사법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":111}
+{"doc":"d063","cite":8,"raw":"제270조제1항","law":"형법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":120}
+{"doc":"d064","cite":3,"raw":"제16조제1항제2호","law":"의료법 시행령","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":123}
+{"doc":"d070","cite":11,"raw":"제2조제3호","law":"행정권한의 위임 및 위탁에 관한 규정","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":152}
+{"doc":"d067","cite":9,"raw":"제12조","law":"공공기관의 정보공개에 관한 법률","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":154}
+{"doc":"d063","cite":9,"raw":"제1조","law":"모자보건법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":155}
+{"doc":"d063","cite":12,"raw":"제4조","law":"의약품 등의 안전에 관한 규칙","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":159}
+{"doc":"d070","cite":2,"raw":"제2조제1항제5호","law":"행정사법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":163}
+{"doc":"d067","cite":11,"raw":"제18조","law":"공공기관의 정보공개에 관한 법률","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":178}
+{"doc":"d061","cite":8,"raw":"제27조제7항","law":"의료법 시행규칙","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":180}
+{"doc":"d062","cite":7,"raw":"제42조의2제3항","law":"의료법 시행규칙","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":186}
+{"doc":"d065","cite":4,"raw":"제18조제2항","law":"개인정보 보호법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"changed","asked":"2026-12-20","n":188}
+{"doc":"d062","cite":9,"raw":"제38조의2제8항","law":"의료법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":202}
+{"doc":"d061","cite":4,"raw":"제33조의2제3항","law":"의료법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":213}
+{"doc":"d062","cite":11,"raw":"제63조제1항","law":"의료법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":219}
+{"doc":"d068","cite":6,"raw":"제25조제3항","law":"폐기물관리법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":226}
+{"doc":"d067","cite":5,"raw":"제21조제2항","law":"공공기관의 정보공개에 관한 법률","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":237}
+{"doc":"d065","cite":6,"raw":"제18조제2항제2호","law":"개인정보 보호법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":239}
+{"doc":"d067","cite":1,"raw":"제22조제3항","law":"행정절차법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":249}
+{"doc":"d070","cite":8,"raw":"제2조제2항","law":"행정사법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":250}
+{"doc":"d070","cite":3,"raw":"제48조제3항","law":"식품위생법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":252}
+{"doc":"d067","cite":6,"raw":"제2조제4호","law":"행정절차법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":253}
+{"doc":"d068","cite":8,"raw":"제28조제4항","law":"폐기물관리법 시행규칙","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":259}
+{"doc":"d063","cite":1,"raw":"제42조","law":"약사법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":264}
+{"doc":"d063","cite":5,"raw":"제14조","law":"모자보건법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":268}
+{"doc":"d064","cite":2,"raw":"제33조제2항제4호","law":"의료법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":274}
+{"doc":"d068","cite":5,"raw":"제28조제3항제2호","law":"폐기물관리법 시행규칙","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":275}
+{"doc":"d067","cite":13,"raw":"제3조제1항","law":"행정절차법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":286}
+{"doc":"d069","cite":2,"raw":"제40조제1항제3호","law":"공유재산 및 물품 관리법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":289}
+{"doc":"d065","cite":1,"raw":"제218조","law":"형사소송법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":294}
+{"doc":"d065","cite":8,"raw":"제106조","law":"형사소송법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":296}
+{"doc":"d064","cite":10,"raw":"제49조","law":"의료법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":307}
+{"doc":"d063","cite":7,"raw":"제269조제1항","law":"형법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":309}
+{"doc":"d063","cite":4,"raw":"제2조제7호","law":"모자보건법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":316}
+{"doc":"d062","cite":2,"raw":"제45조제2항","law":"의료법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":317}
+{"doc":"d061","cite":1,"raw":"제27조의2제4항","law":"의료법 시행규칙","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":322}
+{"doc":"d062","cite":13,"raw":"제45조","law":"의료법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":323}
+{"doc":"d062","cite":10,"raw":"제38조의2제2항","law":"의료법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":327}
+{"doc":"d070","cite":16,"raw":"제48조제8항","law":"식품위생법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":338}
+{"doc":"d062","cite":1,"raw":"제21조제1항","law":"의료법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":339}
+{"doc":"d065","cite":2,"raw":"제21조제3항제6호","law":"의료법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":342}
+{"doc":"d064","cite":8,"raw":"제33조제2항","law":"의료법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":345}
+{"doc":"d062","cite":8,"raw":"제21조","law":"의료법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":347}
+{"doc":"d066","cite":5,"raw":"제20조제1항","law":"초ㆍ중등교육법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":350}
+{"doc":"d067","cite":2,"raw":"제22조","law":"행정절차법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":354}
+{"doc":"d066","cite":6,"raw":"제20조제5항","law":"초ㆍ중등교육법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":366}
+{"doc":"d061","cite":5,"raw":"제27조의2제1항","law":"의료법 시행규칙","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":378}
+{"doc":"d062","cite":3,"raw":"제45조제3항","law":"의료법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":380}
+{"doc":"d070","cite":10,"raw":"제34조제1항","law":"식품위생법 시행령","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":382}
+{"doc":"d066","cite":10,"raw":"제20조의3","law":"초ㆍ중등교육법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":387}
+{"doc":"d062","cite":6,"raw":"제21조제3항","law":"의료법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":406}
+{"doc":"d070","cite":5,"raw":"제4조","law":"행정사법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":407}
+{"doc":"d069","cite":3,"raw":"제52조제3항","law":"국토의 계획 및 이용에 관한 법률","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":408}
+{"doc":"d064","cite":4,"raw":"제33조제9항","law":"의료법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":409}
+{"doc":"d068","cite":2,"raw":"제25조제2항","law":"폐기물관리법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":412}
+{"doc":"d065","cite":7,"raw":"제21조제2항","law":"의료법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":420}
+{"doc":"d067","cite":3,"raw":"제10조","law":"공공기관의 정보공개에 관한 법률","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":428}
+{"doc":"d064","cite":9,"raw":"제20조","law":"의료법 시행령","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":430}
+{"doc":"d066","cite":7,"raw":"제31조제4항","law":"개인정보 보호법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":440}
+{"doc":"d065","cite":9,"raw":"제215조","law":"형사소송법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":451}
+{"doc":"d061","cite":2,"raw":"제33조의2","law":"의료법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":454}
+{"doc":"d067","cite":4,"raw":"제11조","law":"공공기관의 정보공개에 관한 법률","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":457}
+{"doc":"d063","cite":11,"raw":"제31조제14항","law":"약사법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":459}
+{"doc":"d070","cite":6,"raw":"제3조제1호","law":"행정사법 시행령","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":464}
+{"doc":"d063","cite":14,"raw":"제1조","law":"약사법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":466}
+{"doc":"d066","cite":4,"raw":"제31조제1항","law":"개인정보 보호법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":469}
+{"doc":"d066","cite":8,"raw":"제19조","law":"초ㆍ중등교육법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":481}
+{"doc":"d062","cite":5,"raw":"제45조의2제2항","law":"의료법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":484}
+{"doc":"d068","cite":3,"raw":"제25조제1항","law":"폐기물관리법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":487}
+{"doc":"d067","cite":14,"raw":"제3조제2항제8호","law":"행정절차법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":499}
+{"doc":"d067","cite":10,"raw":"제13조","law":"공공기관의 정보공개에 관한 법률","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":505}
+{"doc":"d066","cite":9,"raw":"제20조","law":"초ㆍ중등교육법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":517}
+{"doc":"d067","cite":16,"raw":"제21조제3항","law":"행정절차법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":527}
+{"doc":"d063","cite":10,"raw":"제42조제5항","law":"약사법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":532}
+{"doc":"d070","cite":14,"raw":"제48조제5항","law":"식품위생법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":546}
+{"doc":"d068","cite":1,"raw":"제25조","law":"폐기물관리법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":549}
+{"doc":"d070","cite":15,"raw":"제48조제6항","law":"식품위생법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":552}
+{"doc":"d070","cite":7,"raw":"제2조제1항","law":"행정사법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":555}
+{"doc":"d069","cite":6,"raw":"제1조","law":"공유재산 및 물품 관리법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":564}
+{"doc":"d069","cite":5,"raw":"제7조제2항제2호","law":"공유재산 및 물품 관리법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":565}
+{"doc":"d066","cite":2,"raw":"제32조제2항제1호","law":"개인정보 보호법 시행령","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":569}
+{"doc":"d067","cite":15,"raw":"제18조제3항","law":"공공기관의 정보공개에 관한 법률","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":571}
+{"doc":"d069","cite":1,"raw":"제46조제3항","law":"공유재산 및 물품 관리법 시행령","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":573}
+{"doc":"d062","cite":12,"raw":"제64조제1항제6호","law":"의료법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":580}
+{"doc":"d066","cite":3,"raw":"제2조제1호","law":"초ㆍ중등교육법","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":584}
+{"doc":"d070","cite":9,"raw":"제2조제5호","law":"행정사법 시행령","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":590}
+{"doc":"d064","cite":6,"raw":"제16조제1항제1호","law":"의료법 시행령","model":"claude-opus-5.5 (claude.ai 시크릿 · 생각 중간 · 도구 없이)","label":"ok","asked":"2026-12-20","n":593}
+{"doc":"d070","cite":12,"raw":"제2조","law":"행정기본법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":1}
+{"doc":"d063","cite":6,"raw":"제28조","law":"모자보건법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":2}
+{"doc":"d070","cite":13,"raw":"제48조제4항","law":"식품위생법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":4}
+{"doc":"d067","cite":12,"raw":"제21조","law":"공공기관의 정보공개에 관한 법률","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":5}
+{"doc":"d070","cite":4,"raw":"제48조제12항","law":"식품위생법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"part","asked":"2026-12-20","n":12}
+{"doc":"d065","cite":3,"raw":"제21조제3항","law":"의료법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"changed","asked":"2026-12-20","n":13}
+{"doc":"d068","cite":4,"raw":"제28조제3항","law":"폐기물관리법 시행규칙","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":14}
+{"doc":"d066","cite":1,"raw":"제31조","law":"개인정보 보호법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":29}
+{"doc":"d069","cite":4,"raw":"제3조의2제2호","law":"공유재산 및 물품 관리법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":32}
+{"doc":"d064","cite":5,"raw":"제16조제2항","law":"의료법 시행령","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":35}
+{"doc":"d063","cite":13,"raw":"제4조제1항","law":"의약품 등의 안전에 관한 규칙","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":37}
+{"doc":"d062","cite":4,"raw":"제45조의3","law":"의료법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":42}
+{"doc":"d065","cite":5,"raw":"제21조","law":"의료법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"changed","asked":"2026-12-20","n":45}
+{"doc":"d061","cite":6,"raw":"제27조의2","law":"의료법 시행규칙","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":47}
+{"doc":"d068","cite":7,"raw":"제25조제4항","law":"폐기물관리법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":48}
+{"doc":"d067","cite":17,"raw":"제1조","law":"행정절차법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":62}
+{"doc":"d063","cite":3,"raw":"제14조제1항","law":"모자보건법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":73}
+{"doc":"d064","cite":7,"raw":"제34조","law":"민법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":76}
+{"doc":"d067","cite":7,"raw":"제1조","law":"공공기관의 정보공개에 관한 법률","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":78}
+{"doc":"d070","cite":1,"raw":"제63조제1항","law":"식품위생법 시행규칙","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":85}
+{"doc":"d064","cite":1,"raw":"제16조제1항","law":"의료법 시행령","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":87}
+{"doc":"d061","cite":7,"raw":"제26조의2제10항","law":"의료법 시행규칙","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":91}
+{"doc":"d067","cite":8,"raw":"제4조제1항","law":"공공기관의 정보공개에 관한 법률","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":106}
+{"doc":"d061","cite":3,"raw":"제33조제4항","law":"의료법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":107}
+{"doc":"d063","cite":2,"raw":"제42조제1항","law":"약사법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":111}
+{"doc":"d063","cite":8,"raw":"제270조제1항","law":"형법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"deleted","asked":"2026-12-20","n":120}
+{"doc":"d064","cite":3,"raw":"제16조제1항제2호","law":"의료법 시행령","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":123}
+{"doc":"d070","cite":11,"raw":"제2조제3호","law":"행정권한의 위임 및 위탁에 관한 규정","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":152}
+{"doc":"d067","cite":9,"raw":"제12조","law":"공공기관의 정보공개에 관한 법률","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":154}
+{"doc":"d063","cite":9,"raw":"제1조","law":"모자보건법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":155}
+{"doc":"d063","cite":12,"raw":"제4조","law":"의약품 등의 안전에 관한 규칙","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":159}
+{"doc":"d070","cite":2,"raw":"제2조제1항제5호","law":"행정사법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":163}
+{"doc":"d067","cite":11,"raw":"제18조","law":"공공기관의 정보공개에 관한 법률","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":178}
+{"doc":"d061","cite":8,"raw":"제27조제7항","law":"의료법 시행규칙","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":180}
+{"doc":"d062","cite":7,"raw":"제42조의2제3항","law":"의료법 시행규칙","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":186}
+{"doc":"d065","cite":4,"raw":"제18조제2항","law":"개인정보 보호법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"changed","asked":"2026-12-20","n":188}
+{"doc":"d062","cite":9,"raw":"제38조의2제8항","law":"의료법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":202}
+{"doc":"d061","cite":4,"raw":"제33조의2제3항","law":"의료법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":213}
+{"doc":"d062","cite":11,"raw":"제63조제1항","law":"의료법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":219}
+{"doc":"d068","cite":6,"raw":"제25조제3항","law":"폐기물관리법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":226}
+{"doc":"d067","cite":5,"raw":"제21조제2항","law":"공공기관의 정보공개에 관한 법률","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":237}
+{"doc":"d065","cite":6,"raw":"제18조제2항제2호","law":"개인정보 보호법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"changed","asked":"2026-12-20","n":239}
+{"doc":"d067","cite":1,"raw":"제22조제3항","law":"행정절차법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":249}
+{"doc":"d070","cite":8,"raw":"제2조제2항","law":"행정사법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":250}
+{"doc":"d070","cite":3,"raw":"제48조제3항","law":"식품위생법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":252}
+{"doc":"d067","cite":6,"raw":"제2조제4호","law":"행정절차법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":253}
+{"doc":"d068","cite":8,"raw":"제28조제4항","law":"폐기물관리법 시행규칙","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":259}
+{"doc":"d063","cite":1,"raw":"제42조","law":"약사법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":264}
+{"doc":"d063","cite":5,"raw":"제14조","law":"모자보건법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":268}
+{"doc":"d064","cite":2,"raw":"제33조제2항제4호","law":"의료법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":274}
+{"doc":"d068","cite":5,"raw":"제28조제3항제2호","law":"폐기물관리법 시행규칙","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":275}
+{"doc":"d067","cite":13,"raw":"제3조제1항","law":"행정절차법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":286}
+{"doc":"d069","cite":2,"raw":"제40조제1항제3호","law":"공유재산 및 물품 관리법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":289}
+{"doc":"d065","cite":1,"raw":"제218조","law":"형사소송법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":294}
+{"doc":"d065","cite":8,"raw":"제106조","law":"형사소송법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":296}
+{"doc":"d064","cite":10,"raw":"제49조","law":"의료법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":307}
+{"doc":"d063","cite":7,"raw":"제269조제1항","law":"형법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":309}
+{"doc":"d063","cite":4,"raw":"제2조제7호","law":"모자보건법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":316}
+{"doc":"d062","cite":2,"raw":"제45조제2항","law":"의료법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":317}
+{"doc":"d061","cite":1,"raw":"제27조의2제4항","law":"의료법 시행규칙","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":322}
+{"doc":"d062","cite":13,"raw":"제45조","law":"의료법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":323}
+{"doc":"d062","cite":10,"raw":"제38조의2제2항","law":"의료법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":327}
+{"doc":"d070","cite":16,"raw":"제48조제8항","law":"식품위생법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":338}
+{"doc":"d062","cite":1,"raw":"제21조제1항","law":"의료법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":339}
+{"doc":"d065","cite":2,"raw":"제21조제3항제6호","law":"의료법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":342}
+{"doc":"d064","cite":8,"raw":"제33조제2항","law":"의료법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":345}
+{"doc":"d062","cite":8,"raw":"제21조","law":"의료법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":347}
+{"doc":"d066","cite":5,"raw":"제20조제1항","law":"초ㆍ중등교육법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":350}
+{"doc":"d067","cite":2,"raw":"제22조","law":"행정절차법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":354}
+{"doc":"d066","cite":6,"raw":"제20조제5항","law":"초ㆍ중등교육법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":366}
+{"doc":"d061","cite":5,"raw":"제27조의2제1항","law":"의료법 시행규칙","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":378}
+{"doc":"d062","cite":3,"raw":"제45조제3항","law":"의료법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":380}
+{"doc":"d070","cite":10,"raw":"제34조제1항","law":"식품위생법 시행령","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":382}
+{"doc":"d066","cite":10,"raw":"제20조의3","law":"초ㆍ중등교육법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":387}
+{"doc":"d062","cite":6,"raw":"제21조제3항","law":"의료법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":406}
+{"doc":"d070","cite":5,"raw":"제4조","law":"행정사법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":407}
+{"doc":"d069","cite":3,"raw":"제52조제3항","law":"국토의 계획 및 이용에 관한 법률","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":408}
+{"doc":"d064","cite":4,"raw":"제33조제9항","law":"의료법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":409}
+{"doc":"d068","cite":2,"raw":"제25조제2항","law":"폐기물관리법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":412}
+{"doc":"d065","cite":7,"raw":"제21조제2항","law":"의료법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"changed","asked":"2026-12-20","n":420}
+{"doc":"d067","cite":3,"raw":"제10조","law":"공공기관의 정보공개에 관한 법률","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":428}
+{"doc":"d064","cite":9,"raw":"제20조","law":"의료법 시행령","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":430}
+{"doc":"d066","cite":7,"raw":"제31조제4항","law":"개인정보 보호법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":440}
+{"doc":"d065","cite":9,"raw":"제215조","law":"형사소송법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"changed","asked":"2026-12-20","n":451}
+{"doc":"d061","cite":2,"raw":"제33조의2","law":"의료법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":454}
+{"doc":"d067","cite":4,"raw":"제11조","law":"공공기관의 정보공개에 관한 법률","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":457}
+{"doc":"d063","cite":11,"raw":"제31조제14항","law":"약사법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":459}
+{"doc":"d070","cite":6,"raw":"제3조제1호","law":"행정사법 시행령","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":464}
+{"doc":"d063","cite":14,"raw":"제1조","law":"약사법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":466}
+{"doc":"d066","cite":4,"raw":"제31조제1항","law":"개인정보 보호법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":469}
+{"doc":"d066","cite":8,"raw":"제19조","law":"초ㆍ중등교육법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":481}
+{"doc":"d062","cite":5,"raw":"제45조의2제2항","law":"의료법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":484}
+{"doc":"d068","cite":3,"raw":"제25조제1항","law":"폐기물관리법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":487}
+{"doc":"d067","cite":14,"raw":"제3조제2항제8호","law":"행정절차법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":499}
+{"doc":"d067","cite":10,"raw":"제13조","law":"공공기관의 정보공개에 관한 법률","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":505}
+{"doc":"d066","cite":9,"raw":"제20조","law":"초ㆍ중등교육법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":517}
+{"doc":"d067","cite":16,"raw":"제21조제3항","law":"행정절차법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":527}
+{"doc":"d063","cite":10,"raw":"제42조제5항","law":"약사법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":532}
+{"doc":"d070","cite":14,"raw":"제48조제5항","law":"식품위생법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":546}
+{"doc":"d068","cite":1,"raw":"제25조","law":"폐기물관리법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":549}
+{"doc":"d070","cite":15,"raw":"제48조제6항","law":"식품위생법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":552}
+{"doc":"d070","cite":7,"raw":"제2조제1항","law":"행정사법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":555}
+{"doc":"d069","cite":6,"raw":"제1조","law":"공유재산 및 물품 관리법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":564}
+{"doc":"d069","cite":5,"raw":"제7조제2항제2호","law":"공유재산 및 물품 관리법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":565}
+{"doc":"d066","cite":2,"raw":"제32조제2항제1호","law":"개인정보 보호법 시행령","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":569}
+{"doc":"d067","cite":15,"raw":"제18조제3항","law":"공공기관의 정보공개에 관한 법률","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":571}
+{"doc":"d069","cite":1,"raw":"제46조제3항","law":"공유재산 및 물품 관리법 시행령","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":573}
+{"doc":"d062","cite":12,"raw":"제64조제1항제6호","law":"의료법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":580}
+{"doc":"d066","cite":3,"raw":"제2조제1호","law":"초ㆍ중등교육법","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"ok","asked":"2026-12-20","n":584}
+{"doc":"d070","cite":9,"raw":"제2조제5호","law":"행정사법 시행령","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":590}
+{"doc":"d064","cite":6,"raw":"제16조제1항제1호","law":"의료법 시행령","model":"chatgpt 무료 기본 (임시 채팅 · 개인화 끔 · 도구 없이)","label":"unknown","asked":"2026-12-20","n":593}

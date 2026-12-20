@@ -1,0 +1,610 @@
+{"meta":true,"today":"2026-12-20","commit":"3439e5e","at":"2026-12-19T18:57:48.792Z","docs":30}
+{"doc":"d001","cite":1,"raw":"제21조제1항","law":"행정절차법","label":"제21조제1항","status":"ok","carried":false,"rule":false,"ms":2886}
+{"doc":"d001","cite":2,"raw":"제27조제5항","law":"의료법","label":"제27조제5항","status":"ok","carried":false,"rule":false,"ms":2886}
+{"doc":"d001","cite":3,"raw":"제2조제1항","law":"의료법","label":"제2조제1항","status":"ok","carried":false,"rule":false,"ms":2886}
+{"doc":"d001","cite":4,"raw":"제64조제1항제2호","law":"의료법","label":"제64조제1항제2호","status":"ok","carried":false,"rule":false,"ms":2886}
+{"doc":"d001","cite":5,"raw":"제27조제5항","law":"의료법","label":"제27조제5항","status":"ok","carried":false,"rule":false,"ms":2886}
+{"doc":"d001","cite":6,"raw":"제4조","law":"의료관계 행정처분 규칙","label":"제4조","status":"ok","carried":false,"rule":false,"ms":2886}
+{"doc":"d001","cite":7,"raw":"제66조제1항제5호","law":"의료법","label":"제66조제1항제5호","status":"deleted","carried":false,"rule":false,"ms":2886}
+{"doc":"d001","cite":8,"raw":"제27조제1항","law":"행정절차법","label":"제27조제1항","status":"ok","carried":false,"rule":false,"ms":2886}
+{"doc":"d001","cite":9,"raw":"제27조제2항","law":"행정절차법","label":"제27조제2항","status":"ok","carried":false,"rule":false,"ms":2886}
+{"doc":"d001","cite":10,"raw":"제27조제4항","law":"행정절차법","label":"제27조제4항","status":"ok","carried":false,"rule":false,"ms":2886}
+{"doc":"d001","cite":11,"raw":"제27조의2제1항","law":"행정절차법","label":"제27조의2제1항","status":"ok","carried":false,"rule":false,"ms":2886}
+{"doc":"d001","cite":12,"raw":"제67조","law":"의료법","label":"제67조","status":"ok","carried":false,"rule":false,"ms":2886}
+{"doc":"d001","cite":13,"raw":"제84조","law":"의료법","label":"제84조","status":"ok","carried":false,"rule":false,"ms":2886}
+{"doc":"d001","cite":14,"raw":"제21조제3항","law":"행정절차법","label":"제21조제3항","status":"ok","carried":false,"rule":false,"ms":2886}
+{"doc":"d001","cite":15,"raw":"제80조의2","law":"의료법","label":"제80조의2","status":"deleted","carried":false,"rule":false,"ms":2886}
+{"doc":"d002","cite":1,"raw":"별표 8","law":"의료법 시행규칙","label":"별표 8","status":"ok","carried":false,"rule":false,"ms":10448}
+{"doc":"d002","cite":2,"raw":"제27조제1항","law":"의료법","label":"제27조제1항","status":"ok","carried":false,"rule":false,"ms":10448}
+{"doc":"d002","cite":3,"raw":"제64조제1항제1호","law":"의료법","label":"제64조제1항제1호","status":"ok","carried":false,"rule":false,"ms":10448}
+{"doc":"d002","cite":4,"raw":"제27조제1항","law":"의료법","label":"제27조제1항","status":"ok","carried":true,"rule":false,"ms":10448}
+{"doc":"d002","cite":5,"raw":"제89조","law":"의료법 시행규칙","label":"제89조","status":"none","carried":false,"rule":false,"ms":10448}
+{"doc":"d002","cite":6,"raw":"별표 8","law":"의료법 시행규칙","label":"별표 8","status":"ok","carried":false,"rule":false,"ms":10448}
+{"doc":"d002","cite":7,"raw":"제21조제1항","law":"행정절차법","label":"제21조제1항","status":"ok","carried":false,"rule":false,"ms":10448}
+{"doc":"d002","cite":8,"raw":"제4항","law":"행정절차법","label":"제21조제4항","status":"ok","carried":false,"rule":false,"ms":10448}
+{"doc":"d002","cite":9,"raw":"제22조제3항","law":"행정절차법","label":"제22조제3항","status":"ok","carried":false,"rule":false,"ms":10448}
+{"doc":"d002","cite":10,"raw":"제27조","law":"행정절차법","label":"제27조","status":"ok","carried":false,"rule":false,"ms":10448}
+{"doc":"d002","cite":11,"raw":"제64조제1항","law":"의료법","label":"제64조제1항","status":"ok","carried":false,"rule":false,"ms":10448}
+{"doc":"d002","cite":12,"raw":"제89조","law":"의료법 시행규칙","label":"제89조","status":"none","carried":false,"rule":false,"ms":10448}
+{"doc":"d002","cite":13,"raw":"별표 8","law":"의료법 시행규칙","label":"별표 8","status":"ok","carried":false,"rule":false,"ms":10448}
+{"doc":"d002","cite":14,"raw":"제64조","law":"의료법","label":"제64조","status":"ok","carried":false,"rule":false,"ms":10448}
+{"doc":"d002","cite":15,"raw":"제89조","law":"의료법 시행규칙","label":"제89조","status":"none","carried":false,"rule":false,"ms":10448}
+{"doc":"d002","cite":16,"raw":"별표 8","law":"의료법 시행규칙","label":"별표 8","status":"ok","carried":false,"rule":false,"ms":10448}
+{"doc":"d003","cite":1,"raw":"제27조제1항","law":"민원 처리에 관한 법률","label":"제27조제1항","status":"ok","carried":false,"rule":false,"ms":1620}
+{"doc":"d003","cite":2,"raw":"제61조제1항","law":"의료법","label":"제61조제1항","status":"ok","carried":false,"rule":false,"ms":1620}
+{"doc":"d003","cite":3,"raw":"제22조제1항","law":"의료법","label":"제22조제1항","status":"ok","carried":false,"rule":false,"ms":1620}
+{"doc":"d003","cite":4,"raw":"제14조제1항제1호","law":"의료법 시행규칙","label":"제14조제1항제1호","status":"ok","carried":false,"rule":false,"ms":1620}
+{"doc":"d003","cite":5,"raw":"제22조제2항","law":"의료법","label":"제22조제2항","status":"ok","carried":false,"rule":false,"ms":1620}
+{"doc":"d003","cite":6,"raw":"제15조제1항제2호","law":"의료법 시행규칙","label":"제15조제1항제2호","status":"ok","carried":false,"rule":false,"ms":1620}
+{"doc":"d003","cite":7,"raw":"제22조제3항","law":"의료법","label":"제22조제3항","status":"ok","carried":false,"rule":false,"ms":1620}
+{"doc":"d003","cite":8,"raw":"제22조제1항","law":"의료법","label":"제22조제1항","status":"ok","carried":true,"rule":false,"ms":1620}
+{"doc":"d003","cite":9,"raw":"제2항","law":"의료법","label":"제22조제2항","status":"ok","carried":true,"rule":false,"ms":1620}
+{"doc":"d003","cite":10,"raw":"제90조","law":"의료법","label":"제90조","status":"ok","carried":false,"rule":false,"ms":1620}
+{"doc":"d003","cite":11,"raw":"제22조제3항","law":"의료법","label":"제22조제3항","status":"ok","carried":true,"rule":false,"ms":1620}
+{"doc":"d003","cite":12,"raw":"제88조제1호","law":"의료법","label":"제88조제1호","status":"ok","carried":false,"rule":false,"ms":1620}
+{"doc":"d003","cite":13,"raw":"제66조제1항","law":"의료법","label":"제66조제1항","status":"ok","carried":false,"rule":false,"ms":1620}
+{"doc":"d003","cite":14,"raw":"제4조","law":"의료관계 행정처분 규칙","label":"제4조","status":"ok","carried":false,"rule":false,"ms":1620}
+{"doc":"d003","cite":15,"raw":"제66조제1항제10호","law":"의료법","label":"제66조제1항제10호","status":"ok","carried":false,"rule":false,"ms":1620}
+{"doc":"d003","cite":16,"raw":"제90조","law":"의료법","label":"제90조","status":"ok","carried":false,"rule":false,"ms":1620}
+{"doc":"d003","cite":17,"raw":"제21조제1항","law":"의료법","label":"제21조제1항","status":"ok","carried":false,"rule":false,"ms":1620}
+{"doc":"d003","cite":18,"raw":"제7조","law":"민원 처리에 관한 법률","label":"제7조","status":"ok","carried":false,"rule":false,"ms":1620}
+{"doc":"d003","cite":19,"raw":"제66조제1항","law":"의료법","label":"제66조제1항","status":"ok","carried":false,"rule":false,"ms":1620}
+{"doc":"d003","cite":20,"raw":"제88조","law":"의료법","label":"제88조","status":"ok","carried":false,"rule":false,"ms":1620}
+{"doc":"d003","cite":21,"raw":"제90조","law":"의료법","label":"제90조","status":"ok","carried":false,"rule":false,"ms":1620}
+{"doc":"d004","cite":1,"raw":"제22조제1항","law":"의료법","label":"제22조제1항","status":"ok","carried":false,"rule":false,"ms":2}
+{"doc":"d004","cite":2,"raw":"제22조제2항","law":"의료법","label":"제22조제2항","status":"ok","carried":false,"rule":false,"ms":2}
+{"doc":"d004","cite":3,"raw":"제15조제1항제1호","law":"의료법 시행규칙","label":"제15조제1항제1호","status":"ok","carried":false,"rule":false,"ms":2}
+{"doc":"d004","cite":4,"raw":"제90조(벌칙)","law":"의료법","label":"제90조","status":"ok","carried":false,"rule":false,"ms":2}
+{"doc":"d004","cite":5,"raw":"제22조제1항","law":"의료법","label":"제22조제1항","status":"ok","carried":false,"rule":false,"ms":2}
+{"doc":"d004","cite":6,"raw":"제2항","law":"의료법","label":"제22조제2항","status":"ok","carried":false,"rule":false,"ms":2}
+{"doc":"d004","cite":7,"raw":"제66조(자격정지 등)","law":"의료법","label":"제66조","status":"ok","carried":false,"rule":false,"ms":2}
+{"doc":"d004","cite":8,"raw":"제22조제1항","law":"의료법","label":"제22조제1항","status":"ok","carried":false,"rule":false,"ms":2}
+{"doc":"d004","cite":9,"raw":"제15조제1항","law":"의료법 시행규칙","label":"제15조제1항","status":"ok","carried":false,"rule":false,"ms":2}
+{"doc":"d005","cite":1,"raw":"제45조제1항","law":"의료법","label":"제45조제1항","status":"ok","carried":false,"rule":false,"ms":25098}
+{"doc":"d005","cite":2,"raw":"제2항","law":"의료법","label":"제45조제2항","status":"ok","carried":false,"rule":false,"ms":25098}
+{"doc":"d005","cite":3,"raw":"제3항","law":"의료법","label":"제45조제3항","status":"ok","carried":false,"rule":false,"ms":25098}
+{"doc":"d005","cite":4,"raw":"제45조의2제1항","law":"의료법","label":"제45조의2제1항","status":"ok","carried":false,"rule":false,"ms":25098}
+{"doc":"d005","cite":5,"raw":"제61조제1항","law":"의료법","label":"제61조제1항","status":"ok","carried":false,"rule":false,"ms":25098}
+{"doc":"d005","cite":6,"raw":"제63조제1항","law":"의료법","label":"제63조제1항","status":"ok","carried":false,"rule":false,"ms":25098}
+{"doc":"d005","cite":7,"raw":"제42조의2제1항","law":"의료법 시행규칙","label":"제42조의2제1항","status":"ok","carried":false,"rule":false,"ms":25098}
+{"doc":"d005","cite":8,"raw":"제2항","law":"의료법 시행규칙","label":"제42조의2제2항","status":"ok","carried":false,"rule":false,"ms":25098}
+{"doc":"d005","cite":9,"raw":"제3항","law":"의료법 시행규칙","label":"제42조의2제3항","status":"ok","carried":false,"rule":false,"ms":25098}
+{"doc":"d005","cite":10,"raw":"제45조제1항","law":"의료법","label":"제45조제1항","status":"ok","carried":false,"rule":false,"ms":25098}
+{"doc":"d005","cite":11,"raw":"제42조의2제1항","law":"의료법 시행규칙","label":"제42조의2제1항","status":"ok","carried":false,"rule":false,"ms":25098}
+{"doc":"d005","cite":12,"raw":"제3항","law":"의료법 시행규칙","label":"제42조의2제3항","status":"ok","carried":false,"rule":false,"ms":25098}
+{"doc":"d005","cite":13,"raw":"제42조의2제2항","law":"의료법 시행규칙","label":"제42조의2제2항","status":"ok","carried":false,"rule":false,"ms":25098}
+{"doc":"d005","cite":14,"raw":"제45조제3항","law":"의료법","label":"제45조제3항","status":"ok","carried":false,"rule":false,"ms":25098}
+{"doc":"d005","cite":15,"raw":"제45조의2제1항","law":"의료법","label":"제45조의2제1항","status":"ok","carried":false,"rule":false,"ms":25098}
+{"doc":"d005","cite":16,"raw":"제63조제1항","law":"의료법","label":"제63조제1항","status":"ok","carried":false,"rule":false,"ms":25098}
+{"doc":"d005","cite":17,"raw":"제64조","law":"의료법","label":"제64조","status":"ok","carried":false,"rule":false,"ms":25098}
+{"doc":"d005","cite":18,"raw":"제92조","law":"의료법","label":"제92조","status":"ok","carried":false,"rule":false,"ms":25098}
+{"doc":"d005","cite":19,"raw":"제45조","law":"의료법 시행령","label":"제45조","status":"ok","carried":false,"rule":false,"ms":25098}
+{"doc":"d005","cite":20,"raw":"별표 2","law":"의료법 시행령","label":"별표 2","status":"ok","carried":false,"rule":false,"ms":25098}
+{"doc":"d005","cite":21,"raw":"제92조","law":"의료법","label":"제92조","status":"ok","carried":false,"rule":false,"ms":25098}
+{"doc":"d005","cite":22,"raw":"제61조제1항","law":"의료법","label":"제61조제1항","status":"ok","carried":false,"rule":false,"ms":25098}
+{"doc":"d005","cite":23,"raw":"제92조","law":"의료법","label":"제92조","status":"ok","carried":false,"rule":false,"ms":25098}
+{"doc":"d005","cite":24,"raw":"별표 2","law":"두었습니다 시행령","label":"별표 2","status":"law","carried":false,"rule":false,"ms":25098}
+{"doc":"d005","cite":25,"raw":"제42조의2","law":"","label":"제42조의2","status":"unknown","carried":true,"rule":false,"ms":25098}
+{"doc":"d006","cite":1,"raw":"제45조제1항","law":"의료법","label":"제45조제1항","status":"ok","carried":false,"rule":false,"ms":6}
+{"doc":"d006","cite":2,"raw":"제2항","law":"의료법","label":"제45조제2항","status":"ok","carried":false,"rule":false,"ms":6}
+{"doc":"d006","cite":3,"raw":"제42조의2(비급여 진료비용 등의 고지)","law":"의료법 시행규칙","label":"제42조의2","status":"ok","carried":false,"rule":false,"ms":6}
+{"doc":"d006","cite":4,"raw":"제45조","law":"의료법","label":"제45조","status":"ok","carried":false,"rule":false,"ms":6}
+{"doc":"d006","cite":5,"raw":"제92조","law":"의료법","label":"제92조","status":"ok","carried":false,"rule":false,"ms":6}
+{"doc":"d006","cite":6,"raw":"제45조제1항","law":"의료법","label":"제45조제1항","status":"ok","carried":false,"rule":false,"ms":6}
+{"doc":"d006","cite":7,"raw":"제45조제2항","law":"의료법","label":"제45조제2항","status":"ok","carried":false,"rule":false,"ms":6}
+{"doc":"d006","cite":8,"raw":"제42조의2","law":"의료법 시행규칙","label":"제42조의2","status":"ok","carried":false,"rule":false,"ms":6}
+{"doc":"d006","cite":9,"raw":"제92조","law":"의료법","label":"제92조","status":"ok","carried":false,"rule":false,"ms":6}
+{"doc":"d007","cite":1,"raw":"제11조 제1항","law":"마약류 관리에 관한 법률","label":"제11조제1항","status":"ok","carried":false,"rule":false,"ms":8240}
+{"doc":"d007","cite":2,"raw":"제20조 제1항","law":"마약류 관리에 관한 법률 시행규칙","label":"제20조제1항","status":"deleted","carried":false,"rule":false,"ms":8240}
+{"doc":"d007","cite":3,"raw":"제11조 제1항","law":"마약류 관리에 관한 법률","label":"제11조제1항","status":"ok","carried":false,"rule":false,"ms":8240}
+{"doc":"d007","cite":4,"raw":"제21조 제1항","law":"행정절차법","label":"제21조제1항","status":"ok","carried":false,"rule":false,"ms":8240}
+{"doc":"d007","cite":5,"raw":"제16조 제1항","law":"질서위반행위규제법","label":"제16조제1항","status":"ok","carried":false,"rule":false,"ms":8240}
+{"doc":"d007","cite":6,"raw":"제69조","law":"마약류 관리에 관한 법률","label":"제69조","status":"ok","carried":false,"rule":false,"ms":8240}
+{"doc":"d007","cite":7,"raw":"제44조 제1항","law":"마약류 관리에 관한 법률","label":"제44조제1항","status":"ok","carried":false,"rule":false,"ms":8240}
+{"doc":"d007","cite":8,"raw":"제22조 제3항","law":"행정절차법","label":"제22조제3항","status":"ok","carried":false,"rule":false,"ms":8240}
+{"doc":"d007","cite":9,"raw":"제27조 제1항","law":"행정절차법","label":"제27조제1항","status":"ok","carried":false,"rule":false,"ms":8240}
+{"doc":"d007","cite":10,"raw":"제16조 제1항","law":"질서위반행위규제법","label":"제16조제1항","status":"ok","carried":false,"rule":false,"ms":8240}
+{"doc":"d007","cite":11,"raw":"제18조 제1항","law":"질서위반행위규제법","label":"제18조제1항","status":"ok","carried":false,"rule":false,"ms":8240}
+{"doc":"d007","cite":12,"raw":"제5조","law":"질서위반행위규제법 시행령","label":"제5조","status":"ok","carried":false,"rule":false,"ms":8240}
+{"doc":"d007","cite":13,"raw":"제20조 제1항","law":"질서위반행위규제법","label":"제20조제1항","status":"ok","carried":false,"rule":false,"ms":8240}
+{"doc":"d007","cite":14,"raw":"제27조 제1항","law":"행정심판법","label":"제27조제1항","status":"ok","carried":false,"rule":false,"ms":8240}
+{"doc":"d007","cite":15,"raw":"제20조 제1항","law":"행정소송법","label":"제20조제1항","status":"ok","carried":false,"rule":false,"ms":8240}
+{"doc":"d007","cite":16,"raw":"제69조","law":"행정소송법","label":"제69조","status":"unknown","carried":true,"rule":false,"ms":8240}
+{"doc":"d007","cite":17,"raw":"제44조 제1항","law":"행정소송법","label":"제44조제1항","status":"ok","carried":true,"rule":false,"ms":8240}
+{"doc":"d007","cite":18,"raw":"제20조","law":"행정소송법 시행규칙","label":"제20조","status":"unknown","carried":true,"rule":false,"ms":8240}
+{"doc":"d007","cite":19,"raw":"제21조 제1항","law":"행정절차법","label":"제21조제1항","status":"ok","carried":false,"rule":false,"ms":8240}
+{"doc":"d007","cite":20,"raw":"제22조 제3항","law":"행정절차법","label":"제22조제3항","status":"ok","carried":false,"rule":false,"ms":8240}
+{"doc":"d007","cite":21,"raw":"제27조 제1항","law":"행정절차법","label":"제27조제1항","status":"ok","carried":false,"rule":false,"ms":8240}
+{"doc":"d007","cite":22,"raw":"제16조 제1항","law":"질서위반행위규제법","label":"제16조제1항","status":"ok","carried":false,"rule":false,"ms":8240}
+{"doc":"d007","cite":23,"raw":"제18조 제1항","law":"질서위반행위규제법","label":"제18조제1항","status":"ok","carried":false,"rule":false,"ms":8240}
+{"doc":"d007","cite":24,"raw":"제20조 제1항","law":"질서위반행위규제법","label":"제20조제1항","status":"ok","carried":false,"rule":false,"ms":8240}
+{"doc":"d007","cite":25,"raw":"제5조","law":"질서위반행위규제법 시행령","label":"제5조","status":"ok","carried":false,"rule":false,"ms":8240}
+{"doc":"d007","cite":26,"raw":"제27조 제1항","law":"행정심판법","label":"제27조제1항","status":"ok","carried":false,"rule":false,"ms":8240}
+{"doc":"d007","cite":27,"raw":"제20조 제1항","law":"행정소송법","label":"제20조제1항","status":"ok","carried":false,"rule":false,"ms":8240}
+{"doc":"d008","cite":1,"raw":"제11조제1항","law":"마약류 관리에 관한 법률","label":"제11조제1항","status":"ok","carried":false,"rule":false,"ms":67}
+{"doc":"d008","cite":2,"raw":"제21조제1항","law":"행정절차법","label":"제21조제1항","status":"ok","carried":false,"rule":false,"ms":67}
+{"doc":"d008","cite":3,"raw":"제27조제1항","law":"행정절차법","label":"제27조제1항","status":"ok","carried":false,"rule":false,"ms":67}
+{"doc":"d008","cite":4,"raw":"제11조","law":"마약류 관리에 관한 법률","label":"제11조","status":"ok","carried":false,"rule":false,"ms":67}
+{"doc":"d008","cite":5,"raw":"제44조","law":"마약류 관리에 관한 법률","label":"제44조","status":"ok","carried":false,"rule":false,"ms":67}
+{"doc":"d008","cite":6,"raw":"제11조제1항","law":"마약류 관리에 관한 법률","label":"제11조제1항","status":"ok","carried":false,"rule":false,"ms":67}
+{"doc":"d008","cite":7,"raw":"제11조제2항","law":"마약류 관리에 관한 법률","label":"제11조제2항","status":"ok","carried":false,"rule":false,"ms":67}
+{"doc":"d008","cite":8,"raw":"제44조","law":"마약류 관리에 관한 법률","label":"제44조","status":"ok","carried":false,"rule":false,"ms":67}
+{"doc":"d008","cite":9,"raw":"제21조제1항","law":"행정절차법","label":"제21조제1항","status":"ok","carried":false,"rule":false,"ms":67}
+{"doc":"d008","cite":10,"raw":"제27조제1항","law":"행정절차법","label":"제27조제1항","status":"ok","carried":false,"rule":false,"ms":67}
+{"doc":"d008","cite":11,"raw":"제11조","law":"마약류 관리에 관한 법률","label":"제11조","status":"ok","carried":false,"rule":false,"ms":67}
+{"doc":"d008","cite":12,"raw":"제44조","law":"마약류 관리에 관한 법률","label":"제44조","status":"ok","carried":false,"rule":false,"ms":67}
+{"doc":"d008","cite":13,"raw":"제44조","law":"마약류 관리에 관한 법률 시행규칙","label":"제44조","status":"ok","carried":true,"rule":false,"ms":67}
+{"doc":"d009","cite":1,"raw":"제44조 제1항","law":"약사법","label":"제44조제1항","status":"ok","carried":false,"rule":false,"ms":957}
+{"doc":"d009","cite":2,"raw":"제69조 제1항 제1호","law":"약사법","label":"제69조제1항제1호","status":"ok","carried":false,"rule":false,"ms":957}
+{"doc":"d009","cite":3,"raw":"제10조 제1항","law":"행정조사기본법","label":"제10조제1항","status":"ok","carried":false,"rule":false,"ms":957}
+{"doc":"d009","cite":4,"raw":"제44조 제1항","law":"약사법","label":"제44조제1항","status":"ok","carried":false,"rule":false,"ms":957}
+{"doc":"d009","cite":5,"raw":"제69조 제1항 제1호","law":"약사법","label":"제69조제1항제1호","status":"ok","carried":false,"rule":false,"ms":957}
+{"doc":"d009","cite":6,"raw":"제10조 제1항","law":"행정조사기본법","label":"제10조제1항","status":"ok","carried":false,"rule":false,"ms":957}
+{"doc":"d009","cite":7,"raw":"제44조 제1항","law":"행정조사기본법","label":"제44조제1항","status":"unknown","carried":true,"rule":false,"ms":957}
+{"doc":"d009","cite":8,"raw":"제44조 제1항","law":"약사법","label":"제44조제1항","status":"ok","carried":false,"rule":false,"ms":957}
+{"doc":"d009","cite":9,"raw":"제69조 제1항 제1호","law":"약사법","label":"제69조제1항제1호","status":"ok","carried":true,"rule":false,"ms":957}
+{"doc":"d010","cite":1,"raw":"제44조제1항","law":"약사법","label":"제44조제1항","status":"ok","carried":false,"rule":false,"ms":21}
+{"doc":"d010","cite":2,"raw":"제23조제1항","law":"약사법","label":"제23조제1항","status":"ok","carried":false,"rule":false,"ms":21}
+{"doc":"d010","cite":3,"raw":"제44조제1항","law":"약사법","label":"제44조제1항","status":"ok","carried":false,"rule":false,"ms":21}
+{"doc":"d010","cite":4,"raw":"제23조제1항","law":"약사법","label":"제23조제1항","status":"ok","carried":false,"rule":false,"ms":21}
+{"doc":"d010","cite":5,"raw":"제50조","law":"약사법","label":"제50조","status":"ok","carried":false,"rule":false,"ms":21}
+{"doc":"d011","cite":1,"raw":"제35조","law":"공유재산 및 물품 관리법","label":"제35조","status":"ok","carried":false,"rule":false,"ms":1655}
+{"doc":"d011","cite":2,"raw":"제25조제1항제3호","law":"공유재산 및 물품 관리법","label":"제25조제1항제3호","status":"ok","carried":false,"rule":false,"ms":1655}
+{"doc":"d011","cite":3,"raw":"제25조제1항제2호","law":"공유재산 및 물품 관리법","label":"제25조제1항제2호","status":"ok","carried":false,"rule":false,"ms":1655}
+{"doc":"d011","cite":4,"raw":"제20조제3항","law":"공유재산 및 물품 관리법","label":"제20조제3항","status":"ok","carried":false,"rule":false,"ms":1655}
+{"doc":"d011","cite":5,"raw":"제654조","law":"민법","label":"제654조","status":"ok","carried":false,"rule":false,"ms":1655}
+{"doc":"d011","cite":6,"raw":"제615조","law":"민법","label":"제615조","status":"ok","carried":false,"rule":false,"ms":1655}
+{"doc":"d011","cite":7,"raw":"제35조","law":"공유재산 및 물품 관리법","label":"제35조","status":"ok","carried":false,"rule":false,"ms":1655}
+{"doc":"d011","cite":8,"raw":"제25조","law":"공유재산 및 물품 관리법","label":"제25조","status":"ok","carried":false,"rule":false,"ms":1655}
+{"doc":"d011","cite":9,"raw":"제80조","law":"공유재산 및 물품 관리법","label":"제80조","status":"ok","carried":false,"rule":false,"ms":1655}
+{"doc":"d011","cite":10,"raw":"제81조제1항","law":"공유재산 및 물품 관리법","label":"제81조제1항","status":"ok","carried":false,"rule":false,"ms":1655}
+{"doc":"d011","cite":11,"raw":"제83조제1항","law":"공유재산 및 물품 관리법","label":"제83조제1항","status":"ok","carried":false,"rule":false,"ms":1655}
+{"doc":"d011","cite":12,"raw":"제2조","law":"행정대집행법","label":"제2조","status":"ok","carried":false,"rule":false,"ms":1655}
+{"doc":"d011","cite":13,"raw":"제300조","law":"민사집행법","label":"제300조","status":"ok","carried":false,"rule":false,"ms":1655}
+{"doc":"d011","cite":14,"raw":"제35조","law":"공유재산 및 물품 관리법","label":"제35조","status":"ok","carried":false,"rule":false,"ms":1655}
+{"doc":"d011","cite":15,"raw":"제25조","law":"공유재산 및 물품 관리법","label":"제25조","status":"ok","carried":false,"rule":false,"ms":1655}
+{"doc":"d011","cite":16,"raw":"제25조제1항","law":"공유재산 및 물품 관리법","label":"제25조제1항","status":"ok","carried":false,"rule":false,"ms":1655}
+{"doc":"d011","cite":17,"raw":"제83조","law":"공유재산 및 물품 관리법","label":"제83조","status":"ok","carried":true,"rule":false,"ms":1655}
+{"doc":"d011","cite":18,"raw":"제626조(비용상환청구권)","law":"민법","label":"제626조","status":"title","carried":false,"rule":false,"ms":1655}
+{"doc":"d011","cite":19,"raw":"제646조(부속물매수청구권)","law":"민법","label":"제646조","status":"title","carried":false,"rule":false,"ms":1655}
+{"doc":"d011","cite":20,"raw":"제111조","law":"민법","label":"제111조","status":"ok","carried":false,"rule":false,"ms":1655}
+{"doc":"d012","cite":1,"raw":"제35조(대부계약의 해지 등)","law":"공유재산 및 물품 관리법","label":"제35조","status":"title","carried":false,"rule":false,"ms":2635}
+{"doc":"d012","cite":2,"raw":"제615조(차주의 원상회복의무와 철거권)","law":"민법","label":"제615조","status":"ok","carried":false,"rule":false,"ms":2635}
+{"doc":"d012","cite":3,"raw":"제618조(임대차의 의의)","law":"민법","label":"제618조","status":"ok","carried":false,"rule":false,"ms":2635}
+{"doc":"d012","cite":4,"raw":"제654조(준용규정)","law":"민법","label":"제654조","status":"ok","carried":false,"rule":false,"ms":2635}
+{"doc":"d012","cite":5,"raw":"제213조(소유물반환청구권)","law":"민법","label":"제213조","status":"ok","carried":false,"rule":false,"ms":2635}
+{"doc":"d012","cite":6,"raw":"제214조(소유물방해제거·방해예방청구권)","law":"민법","label":"제214조","status":"ok","carried":false,"rule":false,"ms":2635}
+{"doc":"d012","cite":7,"raw":"제35조","law":"공유재산 및 물품 관리법","label":"제35조","status":"ok","carried":false,"rule":false,"ms":2635}
+{"doc":"d012","cite":8,"raw":"제615조","law":"민법","label":"제615조","status":"ok","carried":false,"rule":false,"ms":2635}
+{"doc":"d012","cite":9,"raw":"제618조","law":"민법","label":"제618조","status":"ok","carried":false,"rule":false,"ms":2635}
+{"doc":"d012","cite":10,"raw":"제654조","law":"민법","label":"제654조","status":"ok","carried":false,"rule":false,"ms":2635}
+{"doc":"d012","cite":11,"raw":"제213조","law":"민법","label":"제213조","status":"ok","carried":false,"rule":false,"ms":2635}
+{"doc":"d012","cite":12,"raw":"제214조","law":"민법","label":"제214조","status":"ok","carried":false,"rule":false,"ms":2635}
+{"doc":"d012","cite":13,"raw":"제35조","law":"공유재산 및 물품 관리법","label":"제35조","status":"ok","carried":false,"rule":false,"ms":2635}
+{"doc":"d012","cite":14,"raw":"제615조","law":"민법","label":"제615조","status":"ok","carried":false,"rule":false,"ms":2635}
+{"doc":"d012","cite":15,"raw":"제654조","law":"민법","label":"제654조","status":"ok","carried":false,"rule":false,"ms":2635}
+{"doc":"d013","cite":1,"raw":"제347조","law":"형법","label":"제347조","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":2,"raw":"제234조 제2항","law":"형사소송법","label":"제234조제2항","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":3,"raw":"제56조","law":"부패방지 및 국민권익위원회의 설치와 운영에 관한 법률","label":"제56조","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":4,"raw":"제56조**(성실 의무)","law":"국가공무원법","label":"제56조","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":5,"raw":"제48조**(성실 의무)","law":"지방공무원법","label":"제48조","status":"title","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":6,"raw":"제78조 제1항 제1호","law":"국가공무원법","label":"제78조제1항제1호","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":7,"raw":"제2호","law":"국가공무원법","label":"제78조제1항제2호","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":8,"raw":"제235조","law":"형사소송법","label":"제235조","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":9,"raw":"제224조","law":"형사소송법","label":"제224조","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":10,"raw":"제56조","law":"부패방지 및 국민권익위원회의 설치와 운영에 관한 법률","label":"제56조","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":11,"raw":"제237조 제1항","law":"형사소송법","label":"제237조제1항","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":12,"raw":"제347조 제1항","law":"형법","label":"제347조제1항","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":13,"raw":"제234조 제2항","law":"형사소송법","label":"제234조제2항","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":14,"raw":"제199조 제2항","law":"형사소송법","label":"제199조제2항","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":15,"raw":"제18조 제2항 제7호","law":"개인정보 보호법","label":"제18조제2항제7호","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":16,"raw":"제215조","law":"형사소송법","label":"제215조","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":17,"raw":"제221조 제1항","law":"형사소송법","label":"제221조제1항","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":18,"raw":"제60조","law":"국가공무원법","label":"제60조","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":19,"raw":"제52조","law":"지방공무원법","label":"제52조","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":20,"raw":"제245조의6","law":"형사소송법","label":"제245조의6","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":21,"raw":"제245조의7 제1항","law":"형사소송법","label":"제245조의7제1항","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":22,"raw":"제258조 제1항","law":"형사소송법","label":"제258조제1항","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":23,"raw":"제259조","law":"형사소송법","label":"제259조","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":24,"raw":"제123조","law":"형법","label":"제123조","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":25,"raw":"제126조","law":"형법","label":"제126조","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":26,"raw":"제260조 제1항","law":"형사소송법","label":"제260조제1항","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":27,"raw":"제12조","law":"공익신고자 보호법","label":"제12조","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":28,"raw":"제15조","law":"공익신고자 보호법","label":"제15조","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":29,"raw":"제62조","law":"부패방지 및 국민권익위원회의 설치와 운영에 관한 법률","label":"제62조","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":30,"raw":"제18조 제2항","law":"개인정보 보호법","label":"제18조제2항","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":31,"raw":"제245조의7","law":"형사소송법","label":"제245조의7","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":32,"raw":"제257조","law":"형사소송법","label":"제257조","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d013","cite":33,"raw":"제260조","law":"형사소송법","label":"제260조","status":"ok","carried":false,"rule":false,"ms":3476}
+{"doc":"d014","cite":1,"raw":"제234조 제2항","law":"형사소송법","label":"제234조제2항","status":"ok","carried":false,"rule":false,"ms":2342}
+{"doc":"d014","cite":2,"raw":"제237조 제1항","law":"형사소송법","label":"제237조제1항","status":"ok","carried":false,"rule":false,"ms":2342}
+{"doc":"d014","cite":3,"raw":"제238조(고소, 고발과 사법경찰관의 조치)","law":"형사소송법","label":"제238조","status":"title","carried":false,"rule":false,"ms":2342}
+{"doc":"d014","cite":4,"raw":"제245조의5(사법경찰관의 사건송치 등)","law":"형사소송법","label":"제245조의5","status":"ok","carried":false,"rule":false,"ms":2342}
+{"doc":"d014","cite":5,"raw":"제9조 제1항","law":"공공기관의 정보공개에 관한 법률","label":"제9조제1항","status":"ok","carried":false,"rule":false,"ms":2342}
+{"doc":"d014","cite":6,"raw":"제234조 제2항","law":"형사소송법","label":"제234조제2항","status":"ok","carried":false,"rule":false,"ms":2342}
+{"doc":"d014","cite":7,"raw":"제237조 제1항","law":"형사소송법","label":"제237조제1항","status":"ok","carried":false,"rule":false,"ms":2342}
+{"doc":"d014","cite":8,"raw":"제234조 제2항","law":"형사소송법","label":"제234조제2항","status":"ok","carried":false,"rule":false,"ms":2342}
+{"doc":"d014","cite":9,"raw":"제234조 제2항","law":"형사소송법","label":"제234조제2항","status":"ok","carried":false,"rule":false,"ms":2342}
+{"doc":"d014","cite":10,"raw":"제237조 제1항","law":"형사소송법","label":"제237조제1항","status":"ok","carried":false,"rule":false,"ms":2342}
+{"doc":"d015","cite":1,"raw":"제22조(사용료)","law":"공유재산 및 물품 관리법","label":"제22조","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":2,"raw":"제97조(연체료 등의 징수) 제1항","law":"공유재산 및 물품 관리법","label":"제97조제1항","status":"title","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":3,"raw":"제97조 제2항","law":"공유재산 및 물품 관리법","label":"제97조제2항","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":4,"raw":"제7조(독촉)","law":"지방행정제재ㆍ부과금의 징수 등에 관한 법률","label":"제7조","status":"title","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":5,"raw":"제8조(압류의 요건 등) 제1항","law":"지방행정제재ㆍ부과금의 징수 등에 관한 법률","label":"제8조제1항","status":"title","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":6,"raw":"제19조(「지방세징수법」의 준용)","law":"지방행정제재ㆍ부과금의 징수 등에 관한 법률","label":"제19조","status":"title","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":7,"raw":"제40조(압류금지 재산)","law":"지방세징수법","label":"제40조","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":8,"raw":"제51조(채권 압류의 절차)","law":"지방세징수법","label":"제51조","status":"title","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":9,"raw":"제52조(채권 압류의 효력)","law":"지방세징수법","label":"제52조","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":10,"raw":"제53조(채권 압류의 범위)","law":"지방세징수법","label":"제53조","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":11,"raw":"제82조(금전채권과 채무의 소멸시효) 제1항","law":"지방재정법","label":"제82조제1항","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":12,"raw":"제84조(납입고지 등에 의한 시효중단)","law":"지방재정법","label":"제84조","status":"title","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":13,"raw":"제168조(소멸시효의 중단사유) 제2호","law":"민법","label":"제168조제2호","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":14,"raw":"제178조(중단 후에 시효진행)","law":"민법","label":"제178조","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":15,"raw":"제8조 제1항","law":"지방행정제재ㆍ부과금의 징수 등에 관한 법률","label":"제8조제1항","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":16,"raw":"제4조 제1항","law":"금융실명거래 및 비밀보장에 관한 법률","label":"제4조제1항","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":17,"raw":"제51조","law":"지방세징수법","label":"제51조","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":18,"raw":"제52조","law":"지방세징수법","label":"제52조","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":19,"raw":"제53조","law":"지방세징수법","label":"제53조","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":20,"raw":"제40조","law":"지방세징수법","label":"제40조","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":21,"raw":"제246조 제1항 제8호","law":"민사집행법","label":"제246조제1항제8호","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":22,"raw":"제7조","law":"민사집행법 시행령","label":"제7조","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":23,"raw":"제246조 제1항 제4호","law":"민사집행법","label":"제246조제1항제4호","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":24,"raw":"제35조 제2항","law":"국민기초생활 보장법","label":"제35조제2항","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":25,"raw":"제21조 제2항","law":"기초연금법","label":"제21조제2항","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":26,"raw":"제58조 제2항","law":"국민연금법","label":"제58조제2항","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":27,"raw":"제82조 제1항","law":"지방재정법","label":"제82조제1항","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":28,"raw":"제84조","law":"지방재정법","label":"제84조","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":29,"raw":"제168조 제2호","law":"민법","label":"제168조제2호","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":30,"raw":"제178조 제1항","law":"민법","label":"제178조제1항","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":31,"raw":"제7조","law":"지방행정제재ㆍ부과금의 징수 등에 관한 법률","label":"제7조","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":32,"raw":"제19조","law":"지방행정제재ㆍ부과금의 징수 등에 관한 법률","label":"제19조","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":33,"raw":"제40조","law":"지방세징수법","label":"제40조","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":34,"raw":"제51조","law":"지방세징수법","label":"제51조","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":35,"raw":"제53조","law":"지방세징수법","label":"제53조","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":36,"raw":"제84조","law":"지방재정법","label":"제84조","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d015","cite":37,"raw":"제97조 제2항","law":"공유재산 및 물품 관리법","label":"제97조제2항","status":"ok","carried":false,"rule":false,"ms":3652}
+{"doc":"d016","cite":1,"raw":"제22조(사용료)","law":"공유재산 및 물품 관리법","label":"제22조","status":"ok","carried":false,"rule":false,"ms":1030}
+{"doc":"d016","cite":2,"raw":"제80조(연체료 등의 징수)","law":"공유재산 및 물품 관리법","label":"제80조","status":"title","carried":false,"rule":false,"ms":1030}
+{"doc":"d016","cite":3,"raw":"제97조(과오납금 등의 반환 및 체납처분 등)","law":"공유재산 및 물품 관리법","label":"제97조","status":"title","carried":false,"rule":false,"ms":1030}
+{"doc":"d016","cite":4,"raw":"제82조(금전채권과 채무의 소멸시효)","law":"지방재정법","label":"제82조","status":"ok","carried":false,"rule":false,"ms":1030}
+{"doc":"d016","cite":5,"raw":"제41조(채권의 압류 절차)","law":"국세징수법","label":"제41조","status":"title","carried":false,"rule":false,"ms":1030}
+{"doc":"d016","cite":6,"raw":"제42조(채권 압류의 효력)","law":"국세징수법","label":"제42조","status":"title","carried":false,"rule":false,"ms":1030}
+{"doc":"d016","cite":7,"raw":"제246조(압류금지채권)","law":"민사집행법","label":"제246조","status":"ok","carried":false,"rule":false,"ms":1030}
+{"doc":"d016","cite":8,"raw":"제7조(압류금지 생계비)","law":"민사집행법 시행령","label":"제7조","status":"title","carried":false,"rule":false,"ms":1030}
+{"doc":"d016","cite":9,"raw":"제168조(소멸시효의 중단사유)","law":"민법","label":"제168조","status":"ok","carried":false,"rule":false,"ms":1030}
+{"doc":"d016","cite":10,"raw":"제174조(최고와 시효중단)","law":"민법","label":"제174조","status":"ok","carried":false,"rule":false,"ms":1030}
+{"doc":"d016","cite":11,"raw":"제22조","law":"공유재산 및 물품 관리법","label":"제22조","status":"ok","carried":false,"rule":false,"ms":1030}
+{"doc":"d016","cite":12,"raw":"제80조","law":"공유재산 및 물품 관리법","label":"제80조","status":"ok","carried":false,"rule":false,"ms":1030}
+{"doc":"d016","cite":13,"raw":"제97조","law":"공유재산 및 물품 관리법","label":"제97조","status":"ok","carried":false,"rule":false,"ms":1030}
+{"doc":"d016","cite":14,"raw":"제246조 제1항","law":"민사집행법","label":"제246조제1항","status":"ok","carried":false,"rule":false,"ms":1030}
+{"doc":"d016","cite":15,"raw":"제7조","law":"민사집행법 시행령","label":"제7조","status":"ok","carried":false,"rule":false,"ms":1030}
+{"doc":"d016","cite":16,"raw":"제82조","law":"지방재정법","label":"제82조","status":"ok","carried":false,"rule":false,"ms":1030}
+{"doc":"d016","cite":17,"raw":"제168조","law":"민법","label":"제168조","status":"ok","carried":false,"rule":false,"ms":1030}
+{"doc":"d016","cite":18,"raw":"제97조","law":"공유재산 및 물품 관리법","label":"제97조","status":"ok","carried":false,"rule":false,"ms":1030}
+{"doc":"d016","cite":19,"raw":"제246조","law":"민사집행법","label":"제246조","status":"ok","carried":false,"rule":false,"ms":1030}
+{"doc":"d016","cite":20,"raw":"제82조의 5","law":"지방재정법","label":"제82조의5","status":"none","carried":false,"rule":false,"ms":1030}
+{"doc":"d017","cite":1,"raw":"제34조제1항","law":"개인정보 보호법","label":"제34조제1항","status":"ok","carried":false,"rule":false,"ms":3370}
+{"doc":"d017","cite":2,"raw":"제39조","law":"개인정보 보호법 시행령","label":"제39조","status":"ok","carried":false,"rule":false,"ms":3370}
+{"doc":"d017","cite":3,"raw":"제34조제1항제1호","law":"개인정보 보호법","label":"제34조제1항제1호","status":"ok","carried":false,"rule":false,"ms":3370}
+{"doc":"d017","cite":4,"raw":"제24조의2","law":"개인정보 보호법","label":"제24조의2","status":"ok","carried":false,"rule":false,"ms":3370}
+{"doc":"d017","cite":5,"raw":"제34조제1항제2호","law":"개인정보 보호법","label":"제34조제1항제2호","status":"ok","carried":false,"rule":false,"ms":3370}
+{"doc":"d017","cite":6,"raw":"제34조제1항제3호","law":"개인정보 보호법","label":"제34조제1항제3호","status":"ok","carried":false,"rule":false,"ms":3370}
+{"doc":"d017","cite":7,"raw":"제7조의4제1항제1호","law":"주민등록법","label":"제7조의4제1항제1호","status":"ok","carried":false,"rule":false,"ms":3370}
+{"doc":"d017","cite":8,"raw":"제2호","law":"주민등록법","label":"제7조의4제1항제2호","status":"ok","carried":false,"rule":false,"ms":3370}
+{"doc":"d017","cite":9,"raw":"제35조제1항","law":"개인정보 보호법","label":"제35조제1항","status":"ok","carried":false,"rule":false,"ms":3370}
+{"doc":"d017","cite":10,"raw":"제34조제1항제4호","law":"개인정보 보호법","label":"제34조제1항제4호","status":"ok","carried":false,"rule":false,"ms":3370}
+{"doc":"d017","cite":11,"raw":"제34조제2항","law":"개인정보 보호법","label":"제34조제2항","status":"ok","carried":false,"rule":false,"ms":3370}
+{"doc":"d017","cite":12,"raw":"제39조제1항","law":"개인정보 보호법","label":"제39조제1항","status":"ok","carried":false,"rule":false,"ms":3370}
+{"doc":"d017","cite":13,"raw":"제39조의2제1항","law":"개인정보 보호법","label":"제39조의2제1항","status":"ok","carried":false,"rule":false,"ms":3370}
+{"doc":"d017","cite":14,"raw":"제2조제1항","law":"국가배상법","label":"제2조제1항","status":"ok","carried":false,"rule":false,"ms":3370}
+{"doc":"d017","cite":15,"raw":"제43조제1항","law":"국가배상법","label":"제43조제1항","status":"none","carried":false,"rule":false,"ms":3370}
+{"doc":"d017","cite":16,"raw":"제62조제1항","law":"국가배상법","label":"제62조제1항","status":"none","carried":false,"rule":false,"ms":3370}
+{"doc":"d017","cite":17,"raw":"제34조제1항제5호","law":"국가배상법","label":"제34조제1항제5호","status":"none","carried":false,"rule":false,"ms":3370}
+{"doc":"d017","cite":18,"raw":"제34조제3항","law":"개인정보 보호법","label":"제34조제3항","status":"ok","carried":false,"rule":false,"ms":3370}
+{"doc":"d017","cite":19,"raw":"제40조제1항제2호","law":"개인정보 보호법 시행령","label":"제40조제1항제2호","status":"ok","carried":false,"rule":false,"ms":3370}
+{"doc":"d017","cite":20,"raw":"제39조","law":"개인정보 보호법 시행령","label":"제39조","status":"ok","carried":true,"rule":false,"ms":3370}
+{"doc":"d017","cite":21,"raw":"제40조제1항","law":"개인정보 보호법 시행령","label":"제40조제1항","status":"ok","carried":true,"rule":false,"ms":3370}
+{"doc":"d017","cite":22,"raw":"제7조의4제1항","law":"주민등록법","label":"제7조의4제1항","status":"ok","carried":false,"rule":false,"ms":3370}
+{"doc":"d017","cite":23,"raw":"제40조제1항제2호","law":"주민등록법 시행령","label":"제40조제1항제2호","status":"unknown","carried":true,"rule":false,"ms":3370}
+{"doc":"d018","cite":1,"raw":"제34조","law":"개인정보 보호법","label":"제34조","status":"ok","carried":false,"rule":false,"ms":1058}
+{"doc":"d018","cite":2,"raw":"제34조제1항","law":"개인정보 보호법","label":"제34조제1항","status":"ok","carried":false,"rule":false,"ms":1058}
+{"doc":"d018","cite":3,"raw":"제39조","law":"개인정보 보호법 시행령","label":"제39조","status":"ok","carried":false,"rule":false,"ms":1058}
+{"doc":"d018","cite":4,"raw":"제24조의2","law":"개인정보 보호법","label":"제24조의2","status":"ok","carried":false,"rule":false,"ms":1058}
+{"doc":"d018","cite":5,"raw":"제27조의2","law":"개인정보 보호법 시행령","label":"제27조의2","status":"ok","carried":false,"rule":false,"ms":1058}
+{"doc":"d018","cite":6,"raw":"제43조제1항","law":"개인정보 보호법","label":"제43조제1항","status":"ok","carried":false,"rule":false,"ms":1058}
+{"doc":"d018","cite":7,"raw":"제39조제1항","law":"개인정보 보호법","label":"제39조제1항","status":"ok","carried":false,"rule":false,"ms":1058}
+{"doc":"d018","cite":8,"raw":"제34조제3항","law":"개인정보 보호법","label":"제34조제3항","status":"ok","carried":false,"rule":false,"ms":1058}
+{"doc":"d018","cite":9,"raw":"제39조제1항","law":"개인정보 보호법 시행령","label":"제39조제1항","status":"ok","carried":false,"rule":false,"ms":1058}
+{"doc":"d018","cite":10,"raw":"제34조제1항","law":"개인정보 보호법","label":"제34조제1항","status":"ok","carried":false,"rule":false,"ms":1058}
+{"doc":"d018","cite":11,"raw":"제34조제2항","law":"개인정보 보호법","label":"제34조제2항","status":"ok","carried":false,"rule":false,"ms":1058}
+{"doc":"d018","cite":12,"raw":"제34조제3항","law":"개인정보 보호법","label":"제34조제3항","status":"ok","carried":false,"rule":false,"ms":1058}
+{"doc":"d018","cite":13,"raw":"제39조제1항","law":"개인정보 보호법 시행령","label":"제39조제1항","status":"ok","carried":false,"rule":false,"ms":1058}
+{"doc":"d018","cite":14,"raw":"제39조제1항","law":"개인정보 보호법","label":"제39조제1항","status":"ok","carried":false,"rule":false,"ms":1058}
+{"doc":"d018","cite":15,"raw":"제43조제1항","law":"개인정보 보호법","label":"제43조제1항","status":"ok","carried":false,"rule":false,"ms":1058}
+{"doc":"d018","cite":16,"raw":"제24조의2","law":"개인정보 보호법","label":"제24조의2","status":"ok","carried":false,"rule":false,"ms":1058}
+{"doc":"d018","cite":17,"raw":"제27조의2","law":"개인정보 보호법 시행령","label":"제27조의2","status":"ok","carried":false,"rule":false,"ms":1058}
+{"doc":"d018","cite":18,"raw":"제34조제1항","law":"개인정보 보호법","label":"제34조제1항","status":"ok","carried":false,"rule":false,"ms":1058}
+{"doc":"d019","cite":1,"raw":"제26조","law":"개인정보 보호법","label":"제26조","status":"ok","carried":false,"rule":false,"ms":926}
+{"doc":"d019","cite":2,"raw":"제15조 제1항","law":"개인정보 보호법","label":"제15조제1항","status":"ok","carried":false,"rule":false,"ms":926}
+{"doc":"d019","cite":3,"raw":"제17조 제1항 제1호","law":"개인정보 보호법","label":"제17조제1항제1호","status":"ok","carried":false,"rule":false,"ms":926}
+{"doc":"d019","cite":4,"raw":"제26조 제1항 제1호","law":"개인정보 보호법","label":"제26조제1항제1호","status":"ok","carried":false,"rule":false,"ms":926}
+{"doc":"d019","cite":5,"raw":"제3호","law":"개인정보 보호법","label":"제26조제1항제3호","status":"ok","carried":false,"rule":false,"ms":926}
+{"doc":"d019","cite":6,"raw":"제28조 제1항 제1호","law":"개인정보 보호법 시행령","label":"제28조제1항제1호","status":"ok","carried":false,"rule":false,"ms":926}
+{"doc":"d019","cite":7,"raw":"제5호","law":"개인정보 보호법 시행령","label":"제28조제1항제5호","status":"ok","carried":false,"rule":false,"ms":926}
+{"doc":"d019","cite":8,"raw":"제26조 제1항 제1호","law":"개인정보 보호법","label":"제26조제1항제1호","status":"ok","carried":false,"rule":false,"ms":926}
+{"doc":"d019","cite":9,"raw":"제26조 제1항 제2호","law":"개인정보 보호법","label":"제26조제1항제2호","status":"ok","carried":false,"rule":false,"ms":926}
+{"doc":"d019","cite":10,"raw":"제28조 제1항 제1호","law":"개인정보 보호법 시행령","label":"제28조제1항제1호","status":"ok","carried":true,"rule":false,"ms":926}
+{"doc":"d019","cite":11,"raw":"제28조 제1항 제2호","law":"개인정보 보호법 시행령","label":"제28조제1항제2호","status":"ok","carried":true,"rule":false,"ms":926}
+{"doc":"d019","cite":12,"raw":"제28조 제1항 제3호","law":"개인정보 보호법 시행령","label":"제28조제1항제3호","status":"ok","carried":true,"rule":false,"ms":926}
+{"doc":"d019","cite":13,"raw":"제28조 제1항 제4호","law":"개인정보 보호법 시행령","label":"제28조제1항제4호","status":"ok","carried":true,"rule":false,"ms":926}
+{"doc":"d019","cite":14,"raw":"제28조 제1항 제5호","law":"개인정보 보호법 시행령","label":"제28조제1항제5호","status":"ok","carried":true,"rule":false,"ms":926}
+{"doc":"d019","cite":15,"raw":"제21조 제1항","law":"개인정보 보호법","label":"제21조제1항","status":"ok","carried":false,"rule":false,"ms":926}
+{"doc":"d019","cite":16,"raw":"제34조","law":"개인정보 보호법","label":"제34조","status":"ok","carried":false,"rule":false,"ms":926}
+{"doc":"d019","cite":17,"raw":"제29조","law":"개인정보 보호법","label":"제29조","status":"ok","carried":false,"rule":false,"ms":926}
+{"doc":"d019","cite":18,"raw":"제26조 제2항","law":"개인정보 보호법","label":"제26조제2항","status":"ok","carried":false,"rule":false,"ms":926}
+{"doc":"d019","cite":19,"raw":"제28조 제2항","law":"개인정보 보호법 시행령","label":"제28조제2항","status":"ok","carried":false,"rule":false,"ms":926}
+{"doc":"d019","cite":20,"raw":"제3항","law":"개인정보 보호법 시행령","label":"제28조제3항","status":"ok","carried":false,"rule":false,"ms":926}
+{"doc":"d019","cite":21,"raw":"제30조 제1항 제4호","law":"개인정보 보호법","label":"제30조제1항제4호","status":"ok","carried":false,"rule":false,"ms":926}
+{"doc":"d019","cite":22,"raw":"제28조 제2항","law":"개인정보 보호법 시행령","label":"제28조제2항","status":"ok","carried":true,"rule":false,"ms":926}
+{"doc":"d019","cite":23,"raw":"제28조 제3항","law":"개인정보 보호법 시행령","label":"제28조제3항","status":"ok","carried":true,"rule":false,"ms":926}
+{"doc":"d019","cite":24,"raw":"제30조 제1항 제4호","law":"개인정보 보호법","label":"제30조제1항제4호","status":"ok","carried":false,"rule":false,"ms":926}
+{"doc":"d019","cite":25,"raw":"제26조 제3항","law":"개인정보 보호법","label":"제26조제3항","status":"ok","carried":false,"rule":false,"ms":926}
+{"doc":"d019","cite":26,"raw":"제26조 제4항","law":"개인정보 보호법","label":"제26조제4항","status":"ok","carried":false,"rule":false,"ms":926}
+{"doc":"d019","cite":27,"raw":"제6항","law":"개인정보 보호법","label":"제26조제6항","status":"ok","carried":false,"rule":false,"ms":926}
+{"doc":"d019","cite":28,"raw":"제28조 제6항","law":"개인정보 보호법 시행령","label":"제28조제6항","status":"ok","carried":false,"rule":false,"ms":926}
+{"doc":"d019","cite":29,"raw":"제28조 제6항","law":"개인정보 보호법 시행령","label":"제28조제6항","status":"ok","carried":true,"rule":false,"ms":926}
+{"doc":"d019","cite":30,"raw":"제26조 제5항","law":"개인정보 보호법","label":"제26조제5항","status":"ok","carried":false,"rule":false,"ms":926}
+{"doc":"d019","cite":31,"raw":"제26조 제6항","law":"개인정보 보호법","label":"제26조제6항","status":"ok","carried":false,"rule":false,"ms":926}
+{"doc":"d019","cite":32,"raw":"제29조","law":"개인정보 보호법","label":"제29조","status":"ok","carried":true,"rule":false,"ms":926}
+{"doc":"d019","cite":33,"raw":"제21조","law":"개인정보 보호법","label":"제21조","status":"ok","carried":true,"rule":false,"ms":926}
+{"doc":"d019","cite":34,"raw":"제26조 제8항","law":"개인정보 보호법","label":"제26조제8항","status":"ok","carried":false,"rule":false,"ms":926}
+{"doc":"d019","cite":35,"raw":"제26조 제7항","law":"개인정보 보호법","label":"제26조제7항","status":"ok","carried":false,"rule":false,"ms":926}
+{"doc":"d019","cite":36,"raw":"제71조 제2호","law":"개인정보 보호법","label":"제71조제2호","status":"ok","carried":false,"rule":false,"ms":926}
+{"doc":"d019","cite":37,"raw":"제75조","law":"개인정보 보호법","label":"제75조","status":"ok","carried":false,"rule":false,"ms":926}
+{"doc":"d019","cite":38,"raw":"제26조","law":"개인정보 보호법","label":"제26조","status":"ok","carried":false,"rule":false,"ms":926}
+{"doc":"d019","cite":39,"raw":"제26조 제1항","law":"개인정보 보호법","label":"제26조제1항","status":"ok","carried":false,"rule":false,"ms":926}
+{"doc":"d019","cite":40,"raw":"제28조 제1항","law":"개인정보 보호법 시행령","label":"제28조제1항","status":"ok","carried":false,"rule":false,"ms":926}
+{"doc":"d019","cite":41,"raw":"제30조 제1항 제4호","law":"개인정보 보호법 시행령","label":"제30조제1항제4호","status":"ok","carried":true,"rule":false,"ms":926}
+{"doc":"d019","cite":42,"raw":"제71조 제2호","law":"개인정보 보호법 시행령","label":"제71조제2호","status":"unknown","carried":true,"rule":false,"ms":926}
+{"doc":"d019","cite":43,"raw":"제75조","law":"개인정보 보호법 시행령","label":"제75조","status":"unknown","carried":true,"rule":false,"ms":926}
+{"doc":"d019","cite":44,"raw":"제28조","law":"개인정보 보호법 시행령","label":"제28조","status":"ok","carried":true,"rule":false,"ms":926}
+{"doc":"d020","cite":1,"raw":"제26조 제1항","law":"개인정보 보호법","label":"제26조제1항","status":"ok","carried":false,"rule":false,"ms":8}
+{"doc":"d020","cite":2,"raw":"제26조 제2항","law":"개인정보 보호법","label":"제26조제2항","status":"ok","carried":false,"rule":false,"ms":8}
+{"doc":"d020","cite":3,"raw":"제26조 제3항","law":"개인정보 보호법","label":"제26조제3항","status":"ok","carried":false,"rule":false,"ms":8}
+{"doc":"d020","cite":4,"raw":"제26조 제4항","law":"개인정보 보호법","label":"제26조제4항","status":"ok","carried":false,"rule":false,"ms":8}
+{"doc":"d020","cite":5,"raw":"제26조 제5항","law":"개인정보 보호법","label":"제26조제5항","status":"ok","carried":false,"rule":false,"ms":8}
+{"doc":"d020","cite":6,"raw":"제29조(안전조치의무)","law":"개인정보 보호법","label":"제29조","status":"ok","carried":false,"rule":false,"ms":8}
+{"doc":"d020","cite":7,"raw":"제30조 제1항","law":"개인정보 보호법","label":"제30조제1항","status":"ok","carried":false,"rule":false,"ms":8}
+{"doc":"d020","cite":8,"raw":"제28조 제1항","law":"개인정보 보호법 시행령","label":"제28조제1항","status":"ok","carried":false,"rule":false,"ms":8}
+{"doc":"d020","cite":9,"raw":"제28조 제2항","law":"개인정보 보호법 시행령","label":"제28조제2항","status":"ok","carried":false,"rule":false,"ms":8}
+{"doc":"d020","cite":10,"raw":"제28조 제3항","law":"개인정보 보호법 시행령","label":"제28조제3항","status":"ok","carried":false,"rule":false,"ms":8}
+{"doc":"d020","cite":11,"raw":"제26조 제1항","law":"개인정보 보호법","label":"제26조제1항","status":"ok","carried":false,"rule":false,"ms":8}
+{"doc":"d020","cite":12,"raw":"제26조 제1항","law":"개인정보 보호법","label":"제26조제1항","status":"ok","carried":false,"rule":false,"ms":8}
+{"doc":"d020","cite":13,"raw":"제26조 제2항","law":"개인정보 보호법","label":"제26조제2항","status":"ok","carried":false,"rule":false,"ms":8}
+{"doc":"d020","cite":14,"raw":"제28조 제2항","law":"개인정보 보호법 시행령","label":"제28조제2항","status":"ok","carried":false,"rule":false,"ms":8}
+{"doc":"d020","cite":15,"raw":"제26조 제3항","law":"개인정보 보호법","label":"제26조제3항","status":"ok","carried":false,"rule":false,"ms":8}
+{"doc":"d020","cite":16,"raw":"제26조 제4항","law":"개인정보 보호법","label":"제26조제4항","status":"ok","carried":false,"rule":false,"ms":8}
+{"doc":"d020","cite":17,"raw":"제29조","law":"개인정보 보호법","label":"제29조","status":"ok","carried":false,"rule":false,"ms":8}
+{"doc":"d020","cite":18,"raw":"제26조","law":"개인정보 보호법","label":"제26조","status":"ok","carried":false,"rule":false,"ms":8}
+{"doc":"d020","cite":19,"raw":"제26조 제1항","law":"개인정보 보호법","label":"제26조제1항","status":"ok","carried":false,"rule":false,"ms":8}
+{"doc":"d020","cite":20,"raw":"제28조 제2항","law":"개인정보 보호법 시행령","label":"제28조제2항","status":"ok","carried":false,"rule":false,"ms":8}
+{"doc":"d020","cite":21,"raw":"제26조 제3항","law":"개인정보 보호법","label":"제26조제3항","status":"ok","carried":false,"rule":false,"ms":8}
+{"doc":"d020","cite":22,"raw":"제28조 제3항","law":"개인정보 보호법 시행령","label":"제28조제3항","status":"ok","carried":false,"rule":false,"ms":8}
+{"doc":"d020","cite":23,"raw":"제28조","law":"개인정보 보호법 시행령","label":"제28조","status":"ok","carried":true,"rule":false,"ms":8}
+{"doc":"d021","cite":1,"raw":"제2조제5호","law":"민원 처리에 관한 법률","label":"제2조제5호","status":"ok","carried":false,"rule":false,"ms":582}
+{"doc":"d021","cite":2,"raw":"제31조제1항","law":"민원 처리에 관한 법률","label":"제31조제1항","status":"ok","carried":false,"rule":false,"ms":582}
+{"doc":"d021","cite":3,"raw":"제21조제1항","law":"민원 처리에 관한 법률 시행령","label":"제21조제1항","status":"ok","carried":false,"rule":false,"ms":582}
+{"doc":"d021","cite":4,"raw":"제19조","law":"민원 처리에 관한 법률","label":"제19조","status":"ok","carried":false,"rule":false,"ms":582}
+{"doc":"d021","cite":5,"raw":"제21조제1항","law":"민원 처리에 관한 법률 시행령","label":"제21조제1항","status":"ok","carried":false,"rule":false,"ms":582}
+{"doc":"d021","cite":6,"raw":"제21조","law":"민원 처리에 관한 법률 시행령","label":"제21조","status":"ok","carried":true,"rule":false,"ms":582}
+{"doc":"d021","cite":7,"raw":"제2조","law":"민원 처리에 관한 법률","label":"제2조","status":"ok","carried":false,"rule":false,"ms":582}
+{"doc":"d021","cite":8,"raw":"제19조","law":"민원 처리에 관한 법률","label":"제19조","status":"ok","carried":false,"rule":false,"ms":582}
+{"doc":"d022","cite":1,"raw":"제17조제4항","law":"민원 처리에 관한 법률","label":"제17조제4항","status":"part","carried":false,"rule":false,"ms":54}
+{"doc":"d022","cite":2,"raw":"제21조제1항","law":"민원 처리에 관한 법률 시행령","label":"제21조제1항","status":"ok","carried":false,"rule":false,"ms":54}
+{"doc":"d022","cite":3,"raw":"제17조제4항","law":"민원 처리에 관한 법률","label":"제17조제4항","status":"part","carried":false,"rule":false,"ms":54}
+{"doc":"d022","cite":4,"raw":"제17조제4항","law":"민원 처리에 관한 법률","label":"제17조제4항","status":"part","carried":false,"rule":false,"ms":54}
+{"doc":"d022","cite":5,"raw":"제21조제1항","law":"민원 처리에 관한 법률 시행령","label":"제21조제1항","status":"ok","carried":false,"rule":false,"ms":54}
+{"doc":"d023","cite":1,"raw":"제21조제2항","law":"행정절차법","label":"제21조제2항","status":"ok","carried":false,"rule":false,"ms":3020}
+{"doc":"d023","cite":2,"raw":"제22조제1항제2호","law":"행정절차법","label":"제22조제1항제2호","status":"ok","carried":false,"rule":false,"ms":3020}
+{"doc":"d023","cite":3,"raw":"제44조제2항제4호","law":"식품위생법","label":"제44조제2항제4호","status":"ok","carried":false,"rule":false,"ms":3020}
+{"doc":"d023","cite":4,"raw":"제75조제1항제13호","law":"식품위생법","label":"제75조제1항제13호","status":"ok","carried":false,"rule":false,"ms":3020}
+{"doc":"d023","cite":5,"raw":"제89조","law":"식품위생법 시행규칙","label":"제89조","status":"ok","carried":false,"rule":false,"ms":3020}
+{"doc":"d023","cite":6,"raw":"별표 23","law":"식품위생법 시행규칙","label":"별표 23","status":"ok","carried":false,"rule":false,"ms":3020}
+{"doc":"d023","cite":7,"raw":"제28조제1항","law":"행정절차법","label":"제28조제1항","status":"ok","carried":false,"rule":false,"ms":3020}
+{"doc":"d023","cite":8,"raw":"제29조제2항","law":"행정절차법","label":"제29조제2항","status":"ok","carried":false,"rule":false,"ms":3020}
+{"doc":"d023","cite":9,"raw":"제31조제2항","law":"행정절차법","label":"제31조제2항","status":"ok","carried":false,"rule":false,"ms":3020}
+{"doc":"d023","cite":10,"raw":"제31조제3항","law":"행정절차법","label":"제31조제3항","status":"ok","carried":false,"rule":false,"ms":3020}
+{"doc":"d023","cite":11,"raw":"제12조제1항","law":"행정절차법","label":"제12조제1항","status":"ok","carried":false,"rule":false,"ms":3020}
+{"doc":"d023","cite":12,"raw":"제37조제1항","law":"행정절차법","label":"제37조제1항","status":"ok","carried":false,"rule":false,"ms":3020}
+{"doc":"d023","cite":13,"raw":"제37조제2항","law":"행정절차법","label":"제37조제2항","status":"ok","carried":false,"rule":false,"ms":3020}
+{"doc":"d023","cite":14,"raw":"제30조","law":"행정절차법","label":"제30조","status":"ok","carried":false,"rule":false,"ms":3020}
+{"doc":"d023","cite":15,"raw":"제35조제2항","law":"행정절차법","label":"제35조제2항","status":"ok","carried":false,"rule":false,"ms":3020}
+{"doc":"d023","cite":16,"raw":"제35조제3항","law":"행정절차법","label":"제35조제3항","status":"ok","carried":false,"rule":false,"ms":3020}
+{"doc":"d023","cite":17,"raw":"제9조제1항제6호","law":"공공기관의 정보공개에 관한 법률","label":"제9조제1항제6호","status":"ok","carried":false,"rule":false,"ms":3020}
+{"doc":"d023","cite":18,"raw":"제81조","law":"식품위생법","label":"제81조","status":"ok","carried":false,"rule":false,"ms":3020}
+{"doc":"d023","cite":19,"raw":"제22조제1항제2호","law":"행정절차법","label":"제22조제1항제2호","status":"ok","carried":false,"rule":false,"ms":3020}
+{"doc":"d023","cite":20,"raw":"제12조","law":"공중위생관리법","label":"제12조","status":"ok","carried":false,"rule":false,"ms":3020}
+{"doc":"d023","cite":21,"raw":"제22조제1항제1호","law":"공중위생관리법","label":"제22조제1항제1호","status":"part","carried":false,"rule":false,"ms":3020}
+{"doc":"d023","cite":22,"raw":"제21조제2항","law":"공중위생관리법","label":"제21조제2항","status":"unknown","carried":true,"rule":false,"ms":3020}
+{"doc":"d023","cite":23,"raw":"별표 23","law":"공중위생관리법","label":"별표 23","status":"unknown","carried":true,"rule":false,"ms":3020}
+{"doc":"d023","cite":24,"raw":"제29조제1항","law":"공중위생관리법","label":"제29조제1항","status":"unknown","carried":true,"rule":false,"ms":3020}
+{"doc":"d023","cite":25,"raw":"제28조제3항","law":"공중위생관리법","label":"제28조제3항","status":"unknown","carried":true,"rule":false,"ms":3020}
+{"doc":"d023","cite":26,"raw":"제75조제1항제13호","law":"식품위생법","label":"제75조제1항제13호","status":"ok","carried":false,"rule":false,"ms":3020}
+{"doc":"d023","cite":27,"raw":"제44조제2항제4호","law":"식품위생법","label":"제44조제2항제4호","status":"ok","carried":false,"rule":false,"ms":3020}
+{"doc":"d024","cite":1,"raw":"제21조 제1항","law":"행정절차법","label":"제21조제1항","status":"ok","carried":false,"rule":false,"ms":3677}
+{"doc":"d024","cite":2,"raw":"제2항","law":"행정절차법","label":"제21조제2항","status":"ok","carried":false,"rule":false,"ms":3677}
+{"doc":"d024","cite":3,"raw":"제22조 제1항 제1호","law":"행정절차법","label":"제22조제1항제1호","status":"ok","carried":false,"rule":false,"ms":3677}
+{"doc":"d024","cite":4,"raw":"제35조 제2항","law":"행정절차법","label":"제35조제2항","status":"ok","carried":false,"rule":false,"ms":3677}
+{"doc":"d024","cite":5,"raw":"제37조 제1항","law":"행정절차법","label":"제37조제1항","status":"ok","carried":false,"rule":false,"ms":3677}
+{"doc":"d024","cite":6,"raw":"제21조 제1항","law":"행정절차법","label":"제21조제1항","status":"ok","carried":false,"rule":false,"ms":3677}
+{"doc":"d024","cite":7,"raw":"제2항","law":"행정절차법","label":"제21조제2항","status":"ok","carried":false,"rule":false,"ms":3677}
+{"doc":"d024","cite":8,"raw":"제22조 제1항 제1호","law":"행정절차법","label":"제22조제1항제1호","status":"ok","carried":false,"rule":false,"ms":3677}
+{"doc":"d024","cite":9,"raw":"제35조 제2항","law":"행정절차법","label":"제35조제2항","status":"ok","carried":false,"rule":false,"ms":3677}
+{"doc":"d024","cite":10,"raw":"제37조 제1항","law":"행정절차법","label":"제37조제1항","status":"ok","carried":false,"rule":false,"ms":3677}
+{"doc":"d024","cite":11,"raw":"제21조","law":"행정절차법","label":"제21조","status":"ok","carried":false,"rule":false,"ms":3677}
+{"doc":"d025","cite":1,"raw":"제21조(생활소음과 진동의 규제)","law":"소음ㆍ진동관리법","label":"제21조","status":"ok","carried":false,"rule":false,"ms":6534}
+{"doc":"d025","cite":2,"raw":"제22조(특정공사의 사전신고 등)","law":"소음ㆍ진동관리법","label":"제22조","status":"ok","carried":false,"rule":false,"ms":6534}
+{"doc":"d025","cite":3,"raw":"제23조(생활소음·진동의 규제기준을 초과한 경우의 조치명령 등)","law":"소음ㆍ진동관리법","label":"제23조","status":"title","carried":false,"rule":false,"ms":6534}
+{"doc":"d025","cite":4,"raw":"제20조제3항","law":"소음ㆍ진동관리법 시행규칙","label":"제20조제3항","status":"ok","carried":false,"rule":false,"ms":6534}
+{"doc":"d025","cite":5,"raw":"별표 8","law":"소음ㆍ진동관리법 시행규칙","label":"별표 8","status":"ok","carried":false,"rule":false,"ms":6534}
+{"doc":"d025","cite":6,"raw":"제21조제1항","law":"행정절차법","label":"제21조제1항","status":"ok","carried":false,"rule":false,"ms":6534}
+{"doc":"d025","cite":7,"raw":"제22조제3항","law":"행정절차법","label":"제22조제3항","status":"ok","carried":false,"rule":false,"ms":6534}
+{"doc":"d025","cite":8,"raw":"제23조제1항","law":"소음ㆍ진동관리법","label":"제23조제1항","status":"ok","carried":false,"rule":false,"ms":6534}
+{"doc":"d025","cite":9,"raw":"제22조제1항","law":"소음ㆍ진동관리법","label":"제22조제1항","status":"ok","carried":false,"rule":false,"ms":6534}
+{"doc":"d025","cite":10,"raw":"별표 8","law":"소음ㆍ진동관리법 시행규칙","label":"별표 8","status":"ok","carried":true,"rule":false,"ms":6534}
+{"doc":"d025","cite":11,"raw":"별표 8","law":"소음ㆍ진동관리법 시행규칙","label":"별표 8","status":"ok","carried":false,"rule":false,"ms":6534}
+{"doc":"d025","cite":12,"raw":"제23조제2항","law":"소음ㆍ진동관리법","label":"제23조제2항","status":"ok","carried":false,"rule":false,"ms":6534}
+{"doc":"d025","cite":13,"raw":"제60조제2항제4호","law":"소음ㆍ진동관리법","label":"제60조제2항제4호","status":"ok","carried":false,"rule":false,"ms":6534}
+{"doc":"d025","cite":14,"raw":"제15조","law":"소음ㆍ진동관리법 시행령","label":"제15조","status":"ok","carried":false,"rule":false,"ms":6534}
+{"doc":"d025","cite":15,"raw":"별표 2","law":"소음ㆍ진동관리법 시행령","label":"별표 2","status":"ok","carried":false,"rule":false,"ms":6534}
+{"doc":"d025","cite":16,"raw":"제58조","law":"소음ㆍ진동관리법","label":"제58조","status":"ok","carried":false,"rule":false,"ms":6534}
+{"doc":"d025","cite":17,"raw":"제57조","law":"소음ㆍ진동관리법","label":"제57조","status":"ok","carried":false,"rule":false,"ms":6534}
+{"doc":"d025","cite":18,"raw":"제27조제1항","law":"행정심판법","label":"제27조제1항","status":"ok","carried":false,"rule":false,"ms":6534}
+{"doc":"d025","cite":19,"raw":"제20조제1항","law":"행정소송법","label":"제20조제1항","status":"ok","carried":false,"rule":false,"ms":6534}
+{"doc":"d025","cite":20,"raw":"제21조","law":"행정소송법","label":"제21조","status":"ok","carried":false,"rule":false,"ms":6534}
+{"doc":"d025","cite":21,"raw":"제22조","law":"행정소송법","label":"제22조","status":"ok","carried":false,"rule":false,"ms":6534}
+{"doc":"d025","cite":22,"raw":"제23조제1항","law":"행정소송법","label":"제23조제1항","status":"ok","carried":false,"rule":false,"ms":6534}
+{"doc":"d025","cite":23,"raw":"제20조제3항","law":"행정소송법 시행규칙","label":"제20조제3항","status":"unknown","carried":true,"rule":false,"ms":6534}
+{"doc":"d025","cite":24,"raw":"별표 8","law":"행정소송법 시행규칙","label":"별표 8","status":"unknown","carried":true,"rule":false,"ms":6534}
+{"doc":"d025","cite":25,"raw":"제23조제2항","law":"","label":"제23조제2항","status":"unknown","carried":false,"rule":false,"ms":6534}
+{"doc":"d025","cite":26,"raw":"제60조제2항제4호","law":"","label":"제60조제2항제4호","status":"unknown","carried":false,"rule":false,"ms":6534}
+{"doc":"d025","cite":27,"raw":"제15조","law":"행정소송법 시행령","label":"제15조","status":"unknown","carried":true,"rule":false,"ms":6534}
+{"doc":"d025","cite":28,"raw":"별표 2","law":"행정소송법 시행령","label":"별표 2","status":"unknown","carried":true,"rule":false,"ms":6534}
+{"doc":"d025","cite":29,"raw":"제57조","law":"","label":"제57조","status":"unknown","carried":false,"rule":false,"ms":6534}
+{"doc":"d025","cite":30,"raw":"제58조 (벌칙)","law":"","label":"제58조","status":"unknown","carried":false,"rule":false,"ms":6534}
+{"doc":"d025","cite":31,"raw":"제21조","law":"행정절차법","label":"제21조","status":"ok","carried":false,"rule":false,"ms":6534}
+{"doc":"d025","cite":32,"raw":"제22조","law":"행정절차법","label":"제22조","status":"ok","carried":false,"rule":false,"ms":6534}
+{"doc":"d025","cite":33,"raw":"제27조","law":"행정심판법","label":"제27조","status":"ok","carried":false,"rule":false,"ms":6534}
+{"doc":"d025","cite":34,"raw":"제20조","law":"행정소송법","label":"제20조","status":"ok","carried":false,"rule":false,"ms":6534}
+{"doc":"d026","cite":1,"raw":"제21조 제1항","law":"소음ㆍ진동관리법","label":"제21조제1항","status":"ok","carried":false,"rule":false,"ms":3}
+{"doc":"d026","cite":2,"raw":"제2항","law":"소음ㆍ진동관리법","label":"제21조제2항","status":"ok","carried":false,"rule":false,"ms":3}
+{"doc":"d026","cite":3,"raw":"제20조 제3항","law":"소음ㆍ진동관리법 시행규칙","label":"제20조제3항","status":"ok","carried":false,"rule":false,"ms":3}
+{"doc":"d026","cite":4,"raw":"별표 8","law":"소음ㆍ진동관리법 시행규칙","label":"별표 8","status":"ok","carried":false,"rule":false,"ms":3}
+{"doc":"d026","cite":5,"raw":"제23조(생활소음·진동의 규제기준 초과에 대한 조치명령)","law":"소음ㆍ진동관리법","label":"제23조","status":"title","carried":false,"rule":false,"ms":3}
+{"doc":"d026","cite":6,"raw":"제23조","law":"소음ㆍ진동관리법","label":"제23조","status":"ok","carried":false,"rule":false,"ms":3}
+{"doc":"d026","cite":7,"raw":"별표 8","law":"소음ㆍ진동관리법 시행규칙","label":"별표 8","status":"ok","carried":false,"rule":false,"ms":3}
+{"doc":"d026","cite":8,"raw":"제23조","law":"소음ㆍ진동관리법","label":"제23조","status":"ok","carried":false,"rule":false,"ms":3}
+{"doc":"d027","cite":1,"raw":"제81조제1항","law":"공유재산 및 물품 관리법","label":"제81조제1항","status":"ok","carried":false,"rule":false,"ms":1638}
+{"doc":"d027","cite":2,"raw":"제21조제1항","law":"행정절차법","label":"제21조제1항","status":"ok","carried":false,"rule":false,"ms":1638}
+{"doc":"d027","cite":3,"raw":"제81조제1항","law":"공유재산 및 물품 관리법","label":"제81조제1항","status":"ok","carried":false,"rule":false,"ms":1638}
+{"doc":"d027","cite":4,"raw":"제22조제1항","law":"공유재산 및 물품 관리법","label":"제22조제1항","status":"ok","carried":false,"rule":false,"ms":1638}
+{"doc":"d027","cite":5,"raw":"제14조제1항","law":"공유재산 및 물품 관리법 시행령","label":"제14조제1항","status":"ok","carried":false,"rule":false,"ms":1638}
+{"doc":"d027","cite":6,"raw":"제80조 (연체료의 징수)","law":"공유재산 및 물품 관리법","label":"제80조","status":"ok","carried":false,"rule":false,"ms":1638}
+{"doc":"d027","cite":7,"raw":"제21조제1항","law":"행정절차법","label":"제21조제1항","status":"ok","carried":false,"rule":false,"ms":1638}
+{"doc":"d027","cite":8,"raw":"제3항","law":"행정절차법","label":"제21조제3항","status":"ok","carried":false,"rule":false,"ms":1638}
+{"doc":"d027","cite":9,"raw":"제27조 (의견제출)","law":"행정절차법","label":"제27조","status":"ok","carried":false,"rule":false,"ms":1638}
+{"doc":"d027","cite":10,"raw":"제80조","law":"공유재산 및 물품 관리법","label":"제80조","status":"ok","carried":false,"rule":false,"ms":1638}
+{"doc":"d027","cite":11,"raw":"제81조","law":"공유재산 및 물품 관리법","label":"제81조","status":"ok","carried":false,"rule":false,"ms":1638}
+{"doc":"d027","cite":12,"raw":"제27조","law":"행정절차법","label":"제27조","status":"ok","carried":false,"rule":false,"ms":1638}
+{"doc":"d027","cite":13,"raw":"제27조제1항","law":"행정심판법","label":"제27조제1항","status":"ok","carried":false,"rule":false,"ms":1638}
+{"doc":"d027","cite":14,"raw":"제3항","law":"행정심판법","label":"제27조제3항","status":"ok","carried":false,"rule":false,"ms":1638}
+{"doc":"d027","cite":15,"raw":"제20조제1항","law":"행정소송법","label":"제20조제1항","status":"ok","carried":false,"rule":false,"ms":1638}
+{"doc":"d027","cite":16,"raw":"제2항","law":"행정소송법","label":"제20조제2항","status":"ok","carried":false,"rule":false,"ms":1638}
+{"doc":"d027","cite":17,"raw":"제83조","law":"공유재산 및 물품 관리법","label":"제83조","status":"ok","carried":false,"rule":false,"ms":1638}
+{"doc":"d027","cite":18,"raw":"제21조","law":"행정절차법","label":"제21조","status":"ok","carried":false,"rule":false,"ms":1638}
+{"doc":"d027","cite":19,"raw":"제27조","law":"행정절차법","label":"제27조","status":"ok","carried":false,"rule":false,"ms":1638}
+{"doc":"d027","cite":20,"raw":"제27조","law":"행정심판법","label":"제27조","status":"ok","carried":false,"rule":false,"ms":1638}
+{"doc":"d027","cite":21,"raw":"제20조","law":"행정소송법","label":"제20조","status":"ok","carried":false,"rule":false,"ms":1638}
+{"doc":"d027","cite":22,"raw":"제80조","law":"공유재산 및 물품 관리법","label":"제80조","status":"ok","carried":false,"rule":false,"ms":1638}
+{"doc":"d027","cite":23,"raw":"제83조","law":"공유재산 및 물품 관리법","label":"제83조","status":"ok","carried":false,"rule":false,"ms":1638}
+{"doc":"d027","cite":24,"raw":"제14조","law":"공유재산 및 물품 관리법 시행령","label":"제14조","status":"ok","carried":false,"rule":false,"ms":1638}
+{"doc":"d028","cite":1,"raw":"제6조 제1항","law":"공유재산 및 물품 관리법","label":"제6조제1항","status":"ok","carried":false,"rule":false,"ms":78}
+{"doc":"d028","cite":2,"raw":"제81조 제1항","law":"공유재산 및 물품 관리법","label":"제81조제1항","status":"ok","carried":false,"rule":false,"ms":78}
+{"doc":"d028","cite":3,"raw":"제6조 제1항","law":"공유재산 및 물품 관리법","label":"제6조제1항","status":"ok","carried":false,"rule":false,"ms":78}
+{"doc":"d028","cite":4,"raw":"제81조 제1항","law":"공유재산 및 물품 관리법","label":"제81조제1항","status":"ok","carried":false,"rule":false,"ms":78}
+{"doc":"d028","cite":5,"raw":"제81조 제1항","law":"공유재산 및 물품 관리법 시행령","label":"제81조제1항","status":"ok","carried":false,"rule":false,"ms":78}
+{"doc":"d028","cite":6,"raw":"제20조 제1항","law":"공유재산 및 물품 관리법","label":"제20조제1항","status":"ok","carried":false,"rule":false,"ms":78}
+{"doc":"d028","cite":7,"raw":"제81조 제1항","law":"공유재산 및 물품 관리법","label":"제81조제1항","status":"ok","carried":false,"rule":false,"ms":78}
+{"doc":"d028","cite":8,"raw":"제21조 제1항","law":"행정절차법","label":"제21조제1항","status":"ok","carried":false,"rule":false,"ms":78}
+{"doc":"d028","cite":9,"raw":"제27조 제1항","law":"행정절차법","label":"제27조제1항","status":"ok","carried":false,"rule":false,"ms":78}
+{"doc":"d028","cite":10,"raw":"제83조","law":"공유재산 및 물품 관리법","label":"제83조","status":"ok","carried":false,"rule":false,"ms":78}
+{"doc":"d028","cite":11,"raw":"제27조","law":"행정심판법","label":"제27조","status":"ok","carried":false,"rule":false,"ms":78}
+{"doc":"d028","cite":12,"raw":"제20조","law":"행정소송법","label":"제20조","status":"ok","carried":false,"rule":false,"ms":78}
+{"doc":"d028","cite":13,"raw":"제21조 제3항","law":"행정절차법","label":"제21조제3항","status":"ok","carried":false,"rule":false,"ms":78}
+{"doc":"d028","cite":14,"raw":"제83조","law":"공유재산 및 물품 관리법","label":"제83조","status":"ok","carried":false,"rule":false,"ms":78}
+{"doc":"d029","cite":1,"raw":"제36조제1항","law":"산업안전보건법","label":"제36조제1항","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":2,"raw":"제38조제3항제1호","law":"산업안전보건법","label":"제38조제3항제1호","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":3,"raw":"제51조","law":"산업안전보건법","label":"제51조","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":4,"raw":"제52조","law":"산업안전보건법","label":"제52조","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":5,"raw":"제54조","law":"산업안전보건법","label":"제54조","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":6,"raw":"제63조","law":"산업안전보건법","label":"제63조","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":7,"raw":"제13조","law":"산업안전보건기준에 관한 규칙","label":"제13조","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":8,"raw":"제32조제1항제1호","law":"산업안전보건기준에 관한 규칙","label":"제32조제1항제1호","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":9,"raw":"제2호","law":"산업안전보건기준에 관한 규칙","label":"제32조제1항제2호","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":10,"raw":"제37조제1항","law":"산업안전보건기준에 관한 규칙","label":"제37조제1항","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":11,"raw":"제42조","law":"산업안전보건기준에 관한 규칙","label":"제42조","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":12,"raw":"제43조제1항","law":"산업안전보건기준에 관한 규칙","label":"제43조제1항","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":13,"raw":"제44조제1항","law":"산업안전보건기준에 관한 규칙","label":"제44조제1항","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":14,"raw":"제4조제1항","law":"중대재해 처벌 등에 관한 법률","label":"제4조제1항","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":15,"raw":"제6조","law":"중대재해 처벌 등에 관한 법률","label":"제6조","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":16,"raw":"제7조","law":"중대재해 처벌 등에 관한 법률","label":"제7조","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":17,"raw":"제15조제1항","law":"중대재해 처벌 등에 관한 법률","label":"제15조제1항","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":18,"raw":"제38조제3항제1호","law":"산업안전보건법","label":"제38조제3항제1호","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":19,"raw":"제42조제1항","law":"산업안전보건기준에 관한 규칙","label":"제42조제1항","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":20,"raw":"제42조제2항","law":"산업안전보건기준에 관한 규칙","label":"제42조제2항","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":21,"raw":"제43조제1항","law":"산업안전보건기준에 관한 규칙","label":"제43조제1항","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":22,"raw":"제13조","law":"산업안전보건기준에 관한 규칙","label":"제13조","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":23,"raw":"제44조제1항","law":"산업안전보건기준에 관한 규칙","label":"제44조제1항","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":24,"raw":"제32조제1항제1호","law":"산업안전보건기준에 관한 규칙","label":"제32조제1항제1호","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":25,"raw":"제2호","law":"산업안전보건기준에 관한 규칙","label":"제32조제1항제2호","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":26,"raw":"제36조제1항","law":"산업안전보건법","label":"제36조제1항","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":27,"raw":"제63조","law":"산업안전보건법","label":"제63조","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":28,"raw":"제51조","law":"산업안전보건법","label":"제51조","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":29,"raw":"제52조제1항","law":"산업안전보건법","label":"제52조제1항","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":30,"raw":"제37조제1항","law":"산업안전보건기준에 관한 규칙","label":"제37조제1항","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":31,"raw":"제54조제1항","law":"산업안전보건법","label":"제54조제1항","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":32,"raw":"제55조제1항","law":"산업안전보건법","label":"제55조제1항","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":33,"raw":"제38조제1항","law":"산업안전보건법","label":"제38조제1항","status":"ok","carried":true,"rule":false,"ms":5134}
+{"doc":"d029","cite":34,"raw":"제3항","law":"산업안전보건법","label":"제38조제3항","status":"ok","carried":true,"rule":false,"ms":5134}
+{"doc":"d029","cite":35,"raw":"제168조제1호","law":"산업안전보건법","label":"제168조제1호","status":"ok","carried":true,"rule":false,"ms":5134}
+{"doc":"d029","cite":36,"raw":"제167조제1항","law":"산업안전보건법","label":"제167조제1항","status":"ok","carried":true,"rule":false,"ms":5134}
+{"doc":"d029","cite":37,"raw":"제173조제1호","law":"산업안전보건법","label":"제173조제1호","status":"ok","carried":true,"rule":false,"ms":5134}
+{"doc":"d029","cite":38,"raw":"제4조제1항제1호","law":"중대재해 처벌 등에 관한 법률","label":"제4조제1항제1호","status":"ok","carried":true,"rule":false,"ms":5134}
+{"doc":"d029","cite":39,"raw":"제4호","law":"중대재해 처벌 등에 관한 법률","label":"제4조제1항제4호","status":"ok","carried":true,"rule":false,"ms":5134}
+{"doc":"d029","cite":40,"raw":"제2조제2호가목","law":"중대재해 처벌 등에 관한 법률","label":"제2조제2호가목","status":"ok","carried":true,"rule":false,"ms":5134}
+{"doc":"d029","cite":41,"raw":"제6조제1항","law":"중대재해 처벌 등에 관한 법률","label":"제6조제1항","status":"ok","carried":true,"rule":false,"ms":5134}
+{"doc":"d029","cite":42,"raw":"제2조제2호나목","law":"중대재해 처벌 등에 관한 법률","label":"제2조제2호나목","status":"ok","carried":true,"rule":false,"ms":5134}
+{"doc":"d029","cite":43,"raw":"다목","law":"중대재해 처벌 등에 관한 법률","label":"제2조제2호다목","status":"ok","carried":true,"rule":false,"ms":5134}
+{"doc":"d029","cite":44,"raw":"제6조제2항","law":"중대재해 처벌 등에 관한 법률","label":"제6조제2항","status":"ok","carried":true,"rule":false,"ms":5134}
+{"doc":"d029","cite":45,"raw":"제7조제1호","law":"중대재해 처벌 등에 관한 법률","label":"제7조제1호","status":"ok","carried":true,"rule":false,"ms":5134}
+{"doc":"d029","cite":46,"raw":"제7조제2호","law":"중대재해 처벌 등에 관한 법률","label":"제7조제2호","status":"ok","carried":true,"rule":false,"ms":5134}
+{"doc":"d029","cite":47,"raw":"제15조제1항","law":"중대재해 처벌 등에 관한 법률","label":"제15조제1항","status":"ok","carried":true,"rule":false,"ms":5134}
+{"doc":"d029","cite":48,"raw":"제3조","law":"중대재해 처벌 등에 관한 법률","label":"제3조","status":"ok","carried":true,"rule":false,"ms":5134}
+{"doc":"d029","cite":49,"raw":"제31조제1항","law":"지방자치단체를 당사자로 하는 계약에 관한 법률","label":"제31조제1항","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":50,"raw":"제42조제1항","law":"산업안전보건기준에 관한 규칙","label":"제42조제1항","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":51,"raw":"제42조제2항","law":"산업안전보건기준에 관한 규칙","label":"제42조제2항","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":52,"raw":"제43조제1항","law":"산업안전보건기준에 관한 규칙","label":"제43조제1항","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":53,"raw":"제13조","law":"산업안전보건기준에 관한 규칙","label":"제13조","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":54,"raw":"제44조제1항","law":"산업안전보건기준에 관한 규칙","label":"제44조제1항","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":55,"raw":"제32조제1항제1호","law":"산업안전보건기준에 관한 규칙","label":"제32조제1항제1호","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":56,"raw":"제2호","law":"산업안전보건기준에 관한 규칙","label":"제32조제1항제2호","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":57,"raw":"제36조제1항","law":"산업안전보건법","label":"제36조제1항","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":58,"raw":"제37조제1항","law":"산업안전보건기준에 관한 규칙","label":"제37조제1항","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":59,"raw":"제51조","law":"산업안전보건법","label":"제51조","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":60,"raw":"제52조","law":"산업안전보건법","label":"제52조","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":61,"raw":"제54조","law":"산업안전보건법","label":"제54조","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":62,"raw":"제168조제1호","law":"산업안전보건법","label":"제168조제1호","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":63,"raw":"제173조제1호","law":"산업안전보건법","label":"제173조제1호","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":64,"raw":"제31조제1항","law":"지방자치단체를 당사자로 하는 계약에 관한 법률","label":"제31조제1항","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d029","cite":65,"raw":"제51조","law":"산업안전보건법","label":"제51조","status":"ok","carried":false,"rule":false,"ms":5134}
+{"doc":"d030","cite":1,"raw":"제38조 제1항","law":"산업안전보건법","label":"제38조제1항","status":"ok","carried":false,"rule":false,"ms":1370}
+{"doc":"d030","cite":2,"raw":"제2항 제1호","law":"산업안전보건법","label":"제38조제2항제1호","status":"part","carried":false,"rule":false,"ms":1370}
+{"doc":"d030","cite":3,"raw":"제42조(추락의 방지)","law":"산업안전보건기준에 관한 규칙","label":"제42조","status":"ok","carried":false,"rule":false,"ms":1370}
+{"doc":"d030","cite":4,"raw":"제43조 제1항","law":"산업안전보건기준에 관한 규칙","label":"제43조제1항","status":"ok","carried":false,"rule":false,"ms":1370}
+{"doc":"d030","cite":5,"raw":"제51조(사업주의 작업중지)","law":"산업안전보건법","label":"제51조","status":"ok","carried":false,"rule":false,"ms":1370}
+{"doc":"d030","cite":6,"raw":"제52조 제1항","law":"산업안전보건법","label":"제52조제1항","status":"ok","carried":false,"rule":false,"ms":1370}
+{"doc":"d030","cite":7,"raw":"제2항","law":"산업안전보건법","label":"제52조제2항","status":"ok","carried":false,"rule":false,"ms":1370}
+{"doc":"d030","cite":8,"raw":"제4조 제1항","law":"중대재해 처벌 등에 관한 법률","label":"제4조제1항","status":"ok","carried":false,"rule":false,"ms":1370}
+{"doc":"d030","cite":9,"raw":"제5조","law":"중대재해 처벌 등에 관한 법률","label":"제5조","status":"ok","carried":false,"rule":false,"ms":1370}
+{"doc":"d030","cite":10,"raw":"제6조 제1항","law":"중대재해 처벌 등에 관한 법률","label":"제6조제1항","status":"ok","carried":false,"rule":false,"ms":1370}
+{"doc":"d030","cite":11,"raw":"제38조 제1항","law":"산업안전보건법","label":"제38조제1항","status":"ok","carried":false,"rule":false,"ms":1370}
+{"doc":"d030","cite":12,"raw":"제2항 제1호","law":"산업안전보건법","label":"제38조제2항제1호","status":"part","carried":false,"rule":false,"ms":1370}
+{"doc":"d030","cite":13,"raw":"제51조","law":"산업안전보건법","label":"제51조","status":"ok","carried":false,"rule":false,"ms":1370}
+{"doc":"d030","cite":14,"raw":"제52조 제1항","law":"산업안전보건법","label":"제52조제1항","status":"ok","carried":false,"rule":false,"ms":1370}
+{"doc":"d030","cite":15,"raw":"제2항","law":"산업안전보건법","label":"제52조제2항","status":"ok","carried":false,"rule":false,"ms":1370}
+{"doc":"d030","cite":16,"raw":"제42조","law":"산업안전보건기준에 관한 규칙","label":"제42조","status":"ok","carried":false,"rule":false,"ms":1370}
+{"doc":"d030","cite":17,"raw":"제43조 제1항","law":"산업안전보건기준에 관한 규칙","label":"제43조제1항","status":"ok","carried":false,"rule":false,"ms":1370}
+{"doc":"d030","cite":18,"raw":"제4조 제1항","law":"중대재해 처벌 등에 관한 법률","label":"제4조제1항","status":"ok","carried":false,"rule":false,"ms":1370}
+{"doc":"d030","cite":19,"raw":"제5조","law":"중대재해 처벌 등에 관한 법률","label":"제5조","status":"ok","carried":false,"rule":false,"ms":1370}
+{"doc":"d030","cite":20,"raw":"제6조 제1항","law":"중대재해 처벌 등에 관한 법률","label":"제6조제1항","status":"ok","carried":false,"rule":false,"ms":1370}
+{"doc":"d030","cite":21,"raw":"제5조","law":"중대재해 처벌 등에 관한 법률","label":"제5조","status":"ok","carried":true,"rule":false,"ms":1370}
