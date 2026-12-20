@@ -67,14 +67,13 @@ C는 A의 맞는 인용 하나를 바꾸고 `"from":"d001"`을 단다.
 
 ## 3. 도구 돌리기 · 채점
 
-```
-node --experimental-strip-types --import ./scripts/ts-hooks.mjs scripts/eval-law.mjs run
-node --experimental-strip-types --import ./scripts/ts-hooks.mjs scripts/eval-law.mjs score
-```
+도구와 채점 스크립트는 이 레포에 없다. 여기에는 결과만 둔다.\
+`tool.jsonl`은 `docs.jsonl`의 문서마다 도구가 낸 답이다(모델 없음).\
+`score.md`는 `gold.csv`와 `tool.jsonl`을 견준 성적이다.\
+기준일은 2026-12-20이다.
 
-`run`은 `docs.jsonl`을 읽어 `tool.jsonl`을 쓴다(모델 없음).\
-`score`는 `gold.csv`와 `tool.jsonl`을 견줘 `score.md`를 쓴다.\
-기준일은 `--today 2026-12-22`처럼 정한다. 없으면 오늘이다.
+같은 문서를 법령 맞춤 사이트에 올리면 도구의 답을 다시 볼 수 있다.\
+법령이 그 뒤에 바뀌었으면 답이 다를 수 있다.
 
 ## 4. 기준선 물음
 
@@ -105,11 +104,7 @@ node --experimental-strip-types --import ./scripts/ts-hooks.mjs scripts/eval-law
 `{"doc","cite","raw","law","model","label","asked","n"}`로 넣는다.\
 「모름」은 기권으로 센다.
 
-```
-node --experimental-strip-types --import ./scripts/ts-hooks.mjs scripts/eval-law.mjs baseline
-```
-
-`baseline`은 세 세트의 답을 정답과 이어 `baseline/baseline-score.md`를 쓴다.\
+`baseline/baseline-score.md`는 세 세트의 답을 정답과 이은 성적이다.\
 도구의 성적도 같은 표에 나란히 둔다.
 
 ⚠ 모델은 법령 이름이 풀린 표를 받는다.\
