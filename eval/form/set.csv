@@ -1,0 +1,31 @@
+doc,topic,level,planted
+f001,t3,4,trace:3 hang:3 lead:3 look:3
+f002,t2,3,hang:2 trace:2
+f003,t1,1,lead:1
+f004,t3,3,lead:2 glyph:2
+f005,t1,0,
+f006,t3,1,hang:1
+f007,t2,2,glyph:3
+f008,t5,2,trace:3
+f009,t1,2,line:3
+f010,t6,3,lead:2 line:2
+f011,t6,2,cell:3
+f012,t3,2,look:3
+f013,t4,1,trace:1
+f014,t5,0,
+f015,t3,0,
+f016,t5,4,lead:3 glyph:3 trace:3 hang:3
+f017,t5,3,look:2 hang:2
+f018,t4,2,hang:3
+f019,t1,3,glyph:2 cell:2
+f020,t6,0,
+f021,t2,4,lead:3 cell:3 look:3 glyph:3
+f022,t2,1,cell:1
+f023,t5,1,glyph:1
+f024,t6,1,look:1
+f025,t4,3,line:2 look:2
+f026,t1,4,look:3 hang:3 line:3 trace:3
+f027,t6,4,hang:3 trace:3 cell:3 glyph:3
+f028,t2,0,
+f029,t4,4,glyph:3 cell:3 line:3 lead:3
+f030,t4,0,
